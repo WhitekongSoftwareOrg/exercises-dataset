@@ -4,11 +4,11 @@
 
 <p>
   <img src="videos/0025-EIeI8Vf.gif" width="120" alt="barbell bench press" />
-  <img src="videos/0043-qXTaZnJ.gif" width="120" alt="barbell full squat" />
-  <img src="videos/0032-ila4NZS.gif" width="120" alt="barbell deadlift" />
+  <img src="3D%20Models/gifs/0043.gif" width="120" alt="barbell full squat" />
+  <img src="3D%20Models/gifs/0032.gif" width="120" alt="barbell deadlift" />
   <img src="videos/0652-lBDjFxJ.gif" width="120" alt="pull-up" />
-  <img src="videos/0294-NbVPDMW.gif" width="120" alt="dumbbell biceps curl" />
-  <img src="videos/0334-DsgkuIt.gif" width="120" alt="dumbbell lateral raise" />
+  <img src="3D%20Models/gifs/0294.gif" width="120" alt="dumbbell biceps curl" />
+  <img src="3D%20Models/gifs/0334.gif" width="120" alt="dumbbell lateral raise" />
 </p>
 
 **A comprehensive, ready-to-use fitness exercise dataset with 1,324 exercises — each with an animation GIF, 180×180 thumbnail image, category, body-part, equipment, target and muscle-group data, and step-by-step instructions in 10 languages (English, Spanish, Italian, Turkish, Russian, Chinese, Hindi, Polish, Korean, French).**
@@ -21,6 +21,13 @@
 [![License](https://img.shields.io/badge/License-MIT%20%2B%20media%20terms-blue?style=flat-square)](LICENSE)
 
 </div>
+
+## 3D Models
+
+Este fork conserva los 1.324 GIF originales en `videos/`. Los ejercicios convertidos tienen un GIF 3D por defecto en `data/exercises.json` y enlaces al original, al MP4 y a su modelo interactivo. Los demás siguen mostrando su GIF original.
+
+[Guía para abrir la galería y generar ejercicios](3D%20Models/README.md) · [GIF nuevos](3D%20Models/gifs) · [Vídeos MP4](3D%20Models/mp4) · [Modelo de Blender y recursos](3D%20Models/assets)
+
 
 > **📱 Powers the [LogPress](https://github.com/hasaneyldrm/logpress-public) app** — an AI-assisted workout tracker; this dataset is its exercise data layer. Building your own fitness app? Drop it straight into your backend.
 

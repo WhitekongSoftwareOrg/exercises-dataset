@@ -1,6 +1,6 @@
 # Media Attribution & License
 
-The exercise **media** (thumbnail images and animation GIFs) in this repository
+The original exercise **media** (thumbnail images in `images/` and animation GIFs in `videos/`)
 is the property of **Gym visual** and is redistributed here **with permission**.
 
 > **© Gym visual — https://gymvisual.com/**
@@ -37,3 +37,11 @@ allow** — cloning this repo is not a license.
 The exercise **data** (names, categories, body parts, equipment, targets,
 muscle groups, and multilingual instructions) is separate from the media and
 is released under the MIT License — see [`LICENSE`](LICENSE).
+
+## 3D Models
+
+The editable Blender rig includes anatomical geometry from BodyParts3D, © The Database Center for Life Science. The model adapts these surfaces to the character by reducing polygons, fitting proportions, reflecting bilateral structures and deforming them with the rig. The Blender file retains the FMA identifiers and attribution. Its source notice cites [DBCLS](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html) and [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). It also distributes the adapted anatomical meshes under the historical [CC BY-SA 2.1 Japan](https://creativecommons.org/licenses/by-sa/2.1/jp/) terms recorded by the [source mesh repository](https://github.com/Kevin-Mattheus-Moerman/BodyParts3D).
+
+The comparison videos include the original exercise reference at its source resolution, credited to Gym visual. The replacement GIFs show the rendered character.
+
+The three Google MediaPipe model bundles used for pose extraction are included in [assets/detectors](3D%20Models/assets/detectors). Their upstream files are [Pose Landmarker Full](https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_full/float16/1/pose_landmarker_full.task), [Pose Landmarker Heavy](https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_heavy/float16/1/pose_landmarker_heavy.task) and [Hand Landmarker](https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task).

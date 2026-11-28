@@ -122,8 +122,22 @@
         },
         "gif_url": {
           "type": "string",
-          "description": "Path to the 180x180 animation GIF (e.g. \"videos/0001-2gPfomN.gif\").",
+          "description": "Preferred animation GIF for the exercise.",
+          "pattern": "^(videos/.+|3D Models/gifs/[0-9]{4})\\.gif$"
+        },
+        "original_gif_url": {
+          "type": "string",
+          "description": "Original reference GIF for a converted exercise.",
           "pattern": "^videos/.+\\.gif$"
+        },
+        "mp4_url": {
+          "type": "string",
+          "pattern": "^3D Models/mp4/[0-9]{4}\\.mp4$"
+        },
+        "model_url": {
+          "type": "string",
+          "description": "Interactive 3D viewer for this exercise.",
+          "pattern": "^3D Models/index\\.html#[0-9]{4}$"
         },
         "attribution": {
           "type": "string",

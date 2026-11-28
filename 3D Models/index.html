@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3D Models · Biblioteca de ejercicios</title><link rel="stylesheet" href="galeria.css"></head>
+<body><header><img src="visor/marca.png" width="54" height="54" alt="DO"><h1>3D Models</h1></header>
+<main><section class="focus"><div class="stage"><canvas aria-label="Modelo de ejercicio. Arrastra para girar y usa la rueda para acercarte." tabindex="0"></canvas><video controls loop playsinline hidden></video></div>
+<div class="info"><small id="tag"></small><h2 id="title"></h2><div class="controls"><button id="mode" type="button">Ver vídeo</button><button id="pause" type="button">Pausar</button><button id="reset" type="button">Restablecer vista</button></div><p id="hint" role="status">Arrastra para girar. Usa la rueda para acercarte.</p><a id="mp4" download>Descargar MP4</a> · <a id="gif" download>Descargar GIF 3D</a> · <a id="ref">Abrir GIF original</a> · <a href="https://gymvisual.com/">© Gym visual</a></div></section>
+<nav aria-label="Filtrar por equipo" id="filters"></nav>
+<label class="buscar">Buscar ejercicio <input id="buscar" type="search" placeholder="Nombre o número" autocomplete="off"></label>
+<p id="sinResultados" role="status" hidden>Ningún ejercicio coincide con la búsqueda y el filtro.</p><div class="grid" id="grid"></div></main>
+<script src="visor/materiales.js"></script><script src="visor/shaders.js"></script><script src="visor/catalogo.js"></script><script src="visor.js"></script></body></html>

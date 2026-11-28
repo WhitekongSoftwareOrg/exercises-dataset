@@ -6,3 +6,8 @@ __pycache__/
 
 # Claude Code local settings (do not publish)
 .claude/
+
+.ruff_cache/
+*.blend1
+*.part.mp4
+*.part.gif

@@ -1,0 +1,93 @@
+﻿Fila CSV;Ejercicio de la aplicación;ID del visor;Material;Nombre del dataset;GIF de referencia
+9;Aperturas con mancuernas en banco inclinado;0319;Mancuernas;dumbbell incline fly;videos/0319-ESOd5Pl.gif
+10;Aperturas con mancuernas en banco plano;0308;Mancuernas;dumbbell fly;videos/0308-yz9nUhF.gif
+19;Curl de bíceps con barra;0031;Barra;barbell curl;videos/0031-25GPyDY.gif
+21;Curl de bíceps con mancuernas;0294;Mancuernas;dumbbell biceps curl;videos/0294-NbVPDMW.gif
+22;Curl de biceps con mancuernas alterno;0285;Mancuernas;dumbbell alternate biceps curl;videos/0285-BU15nH4.gif
+23;Curl de bíceps en banco inclinado con mancuernas;0315;Mancuernas;dumbbell incline biceps curl;videos/0315-F3xgbjF.gif
+26;Curl en banco Scott con barra Z;1627;Barra Z;ez barbell close grip preacher curl;videos/1627-hacCyUv.gif
+27;Curl en banco Scott con mancuerna;0372;Mancuernas;dumbbell preacher curl;videos/0372-jivWf8n.gif
+30;Curl femoral con mancuerna tumbado;0339;Mancuernas;dumbbell lying femoral;videos/0339-FkBIE6a.gif
+35;Curl martillo con mancuernas;0313;Mancuernas;dumbbell hammer curl;videos/0313-slDvUAU.gif
+36;Curl martillo en banco inclinado;0320;Mancuernas;dumbbell incline hammer curl;videos/0320-ByX0WxV.gif
+44;Elevación de talones con mancuerna;0417;Mancuernas;dumbbell standing calf raise;videos/0417-dPmaUaU.gif
+50;Elevación frontal con barra;0041;Barra;barbell front raise;videos/0041-b2Uoz54.gif
+52;Elevación frontal con disco;0834;Disco;weighted front raise;videos/0834-e4aFmFY.gif
+55;Elevación lateral sentado con mancuernas;0396;Mancuernas;dumbbell seated lateral raise;videos/0396-hxyTtWj.gif
+57;Encogimiento de hombros con barra;0095;Barra;barbell shrug;videos/0095-dG7tG5y.gif
+68;Extensión de tríceps tumbado con mancuernas;0351;Mancuernas;dumbbell lying triceps extension;videos/0351-mpKZGWz.gif
+70;Extensión trasnuca con mancuerna;2188;Mancuernas;dumbbell seated triceps extension;videos/2188-kont8Ut.gif
+74;Farmer walk con mancuernas;2133;Mancuernas;farmers walk;videos/2133-qPEzJjA.gif
+104;Patada de tríceps con mancuerna;0333;Mancuernas;dumbbell kickback;videos/0333-W6PxUkg.gif
+106;Peso muerto con barra;0032;Barra;barbell deadlift;videos/0032-ila4NZS.gif
+107;Peso muerto con mancuernas;0300;Mancuernas;dumbbell deadlift;videos/0300-nUwVh7b.gif
+110;Peso muerto rumano con barra;0085;Barra;barbell romanian deadlift;videos/0085-wQ2c4XD.gif
+119;Plancha con remo;0521;Kettlebell;kettlebell alternating renegade row;videos/0521-b9kqlBy.gif
+121;Predicador a una mano con mancuerna;0372;Mancuernas;dumbbell preacher curl;videos/0372-jivWf8n.gif
+126;Press Arnold con mancuernas;2137;Mancuernas;dumbbell arnold press;videos/2137-Xy4jlWA.gif
+127;Press banca agarre cerrado;0030;Barra;barbell close-grip bench press;videos/0030-J6Dx1Mu.gif
+129;Press declinado con barra;0033;Barra;barbell decline bench press;videos/0033-GrO65fd.gif
+130;Press declinado con mancuernas;0301;Mancuernas;dumbbell decline bench press;videos/0301-DwhEmmE.gif
+135;Press francés con barra recta;0060;Barra;barbell lying triceps extension skull crusher;videos/0060-h8LFzo9.gif
+137;Press militar con barra de pie;1457;Barra;barbell standing wide military press;videos/1457-Kyd9Rz5.gif
+138;press militar con mancuernas;0426;Mancuernas;dumbbell standing overhead press;videos/0426-A6wtbuL.gif
+139;Press militar sentado con mancuernas;0405;Mancuernas;dumbbell seated shoulder press;videos/0405-znQUdHY.gif
+142;Puente de glúteos con barra;1409;Barra;barbell glute bridge;videos/1409-qKBpF7I.gif
+144;Pull over con barra Z;3010;Barra Z;ez bar lying bent arms pullover;videos/3010-nDK1HJ0.gif
+149;Remo al mentón con barra;0120;Barra;barbell upright row;videos/0120-UDlhcO8.gif
+151;Remo al mentón con mancuernas;0437;Mancuernas;dumbbell upright row;videos/0437-ainizkb.gif
+153;Remo con barra;0027;Barra;barbell bent over row;videos/0027-eZyBC3j.gif
+154;Remo con mancuerna a una mano;0292;Mancuernas;dumbbell one arm bent-over row;videos/0292-C0MA9bC.gif
+160;Russian twist con disco;0846;Disco;weighted russian twist;videos/0846-fZFZ704.gif
+161;Sentadilla búlgara con barra;0099;Barra;barbell single leg split squat;videos/0099-gGNQmVt.gif
+162;Sentadilla búlgara con mancuernas;0410;Mancuernas;dumbbell single leg split squat;videos/0410-qx4fgX7.gif
+163;sentadilla con mancuernas;0413;Mancuernas;dumbbell squat;videos/0413-HsvHqgf.gif
+165;Sentadilla frontal con barra;0042;Barra;barbell front squat;videos/0042-zG0zs85.gif
+167;Sentadilla goblet con mancuerna;1760;Mancuernas;dumbbell goblet squat;videos/1760-yn8yg1r.gif
+169;Sentadilla sissy con peso;0851;Disco;weighted sissy squat;videos/0851-0lQnxMZ.gif
+176;Subidas al cajón con barra;0114;Barra;barbell step-up;videos/0114-Kxquu2E.gif
+177;Subidas al cajón con mancuernas;0431;Mancuernas;dumbbell step-up;videos/0431-aXtJhlg.gif
+178;Vuelos traseros con mancuerna;0380;Mancuernas;dumbbell rear lateral raise;videos/0380-v1qBec9.gif
+181;Zancadas con barra;0054;Barra;barbell lunge;videos/0054-t8iSghb.gif
+182;Zancadas con mancuernas;0336;Mancuernas;dumbbell lunge;videos/0336-RRWFUcw.gif
+193;Curl araña con barra Z;0454;Barra Z;ez barbell spider curl;videos/0454-Ye5Qxb0.gif
+196;Curl bíceps;0294;Mancuernas;dumbbell biceps curl;videos/0294-NbVPDMW.gif
+197;Curl bíceps barra Z;0447;Barra Z;ez barbell curl;videos/0447-6TG6x2w.gif
+198;Curl bíceps en banco scott barra Z;1627;Barra Z;ez barbell close grip preacher curl;videos/1627-hacCyUv.gif
+200;Curl bíceps mancuerna alterno;0285;Mancuernas;dumbbell alternate biceps curl;videos/0285-BU15nH4.gif
+205;Curl de biceps con mancuernas;0294;Mancuernas;dumbbell biceps curl;videos/0294-NbVPDMW.gif
+207;Curl de biceps en banco scott con mancuerna unilateral;0372;Mancuernas;dumbbell preacher curl;videos/0372-jivWf8n.gif
+209;Curl martillo;0313;Mancuernas;dumbbell hammer curl;videos/0313-slDvUAU.gif
+210;Curl martillo mancuerna alterno;0313;Mancuernas;dumbbell hammer curl;videos/0313-slDvUAU.gif
+211;Predicador 1 mano con mancuerna;0372;Mancuernas;dumbbell preacher curl;videos/0372-jivWf8n.gif
+237;Encogimiento de hombros con mancuernas;0406;Mancuernas;dumbbell shrug;videos/0406-NJzBsGJ.gif
+249;Pull over con mancuerna;0375;Mancuernas;dumbbell pullover;videos/0375-9XjtHvS.gif
+251;Rack pull;0074;Barra;barbell rack pull;videos/0074-za9Ni4z.gif
+252;Remo 1 mano con barra;0064;Barra;barbell one arm bent over row;videos/0064-Jsgsc27.gif
+253;Remo 1 mano con mancuerna;0292;Mancuernas;dumbbell one arm bent-over row;videos/0292-C0MA9bC.gif
+255;Remo al cuello mancuernas;0437;Mancuernas;dumbbell upright row;videos/0437-ainizkb.gif
+265;Remo en T libre;0574;Barra;lever bent over row;videos/0574-X3cqyXz.gif
+273;Peso muerto rumano mancuerna;1459;Mancuernas;dumbbell romanian deadlift;videos/1459-rR0LJzx.gif
+277;Sóleo con mancuerna;1379;Mancuernas;dumbbell seated calf raise;videos/1379-r29jP7S.gif
+297;Peso muerto sumo barra;0117;Barra;barbell sumo deadlift;videos/0117-KgI0tqW.gif
+302;Step up con lastre;0431;Mancuernas;dumbbell step-up;videos/0431-aXtJhlg.gif
+303;Deltoides posterior ocn mancuerna;0380;Mancuernas;dumbbell rear lateral raise;videos/0380-v1qBec9.gif
+304;Elevación frontal mancuerna;0310;Mancuernas;dumbbell front raise;videos/0310-3eGE2JC.gif
+306;Elevación lateral con mancuernas sentado;0396;Mancuernas;dumbbell seated lateral raise;videos/0396-hxyTtWj.gif
+310;Elevación laterales de pie;0334;Mancuernas;dumbbell lateral raise;videos/0334-DsgkuIt.gif
+311;Elevación unilateral mancuerna en banco inclinado;0323;Mancuernas;dumbbell incline one arm lateral raise;videos/0323-aTNKZiC.gif
+322;Press militar mancuerna;0426;Mancuernas;dumbbell standing overhead press;videos/0426-A6wtbuL.gif
+328;Farmer walk;2133;Mancuernas;farmers walk;videos/2133-qPEzJjA.gif
+331;Aperturas con mancuerna;0308;Mancuernas;dumbbell fly;videos/0308-yz9nUhF.gif
+332;Aperturas con mancuernas inclinadas;0319;Mancuernas;dumbbell incline fly;videos/0319-ESOd5Pl.gif
+343;Press banca con barra;0025;Barra;barbell bench press;videos/0025-EIeI8Vf.gif
+344;Press banca con barra;0025;Barra;barbell bench press;videos/0025-EIeI8Vf.gif
+349;Press inclinado con barra;0047;Barra;barbell incline bench press;videos/0047-3TZduzM.gif
+350;Press inclinado con mancuernas;0314;Mancuernas;dumbbell incline bench press;videos/0314-ns0SIbU.gif
+353;Press plano mancuerna;0289;Mancuernas;dumbbell bench press;videos/0289-SpYC0Kp.gif
+354;Sentadilla con barra;0043;Barra;barbell full squat;videos/0043-qXTaZnJ.gif
+355;Peso muerto piernas rigidas;0116;Barra;barbell straight leg deadlift;videos/0116-hrVQWvE.gif
+364;Extensión a una mano con mancuerna por detrás de la cabeza;0423;Mancuernas;dumbbell standing one arm extension;videos/0423-BCUR88E.gif
+366;Extension de triceps copa;2188;Mancuernas;dumbbell seated triceps extension;videos/2188-kont8Ut.gif
+377;Press frances con barra Z;1748;Barra Z;ez bar lying close grip triceps extension behind head;videos/1748-6CKUx7o.gif
+378;Press frances con mancuernas;0351;Mancuernas;dumbbell lying triceps extension;videos/0351-mpKZGWz.gif

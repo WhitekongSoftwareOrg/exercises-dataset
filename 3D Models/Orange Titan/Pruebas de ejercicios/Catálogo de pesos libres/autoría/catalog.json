@@ -1,0 +1,980 @@
+{
+  "0319": {
+    "id": "0319",
+    "name": "Aperturas con mancuernas en banco inclinado",
+    "equipment": "dumbbell",
+    "source": "videos/0319-ESOd5Pl.gif",
+    "english": "dumbbell incline fly",
+    "rows": [
+      9,
+      332
+    ],
+    "names": [
+      "Aperturas con mancuernas en banco inclinado",
+      "Aperturas con mancuernas inclinadas"
+    ]
+  },
+  "0308": {
+    "id": "0308",
+    "name": "Aperturas con mancuernas en banco plano",
+    "equipment": "dumbbell",
+    "source": "videos/0308-yz9nUhF.gif",
+    "english": "dumbbell fly",
+    "rows": [
+      10,
+      331
+    ],
+    "names": [
+      "Aperturas con mancuernas en banco plano",
+      "Aperturas con mancuerna"
+    ]
+  },
+  "0031": {
+    "id": "0031",
+    "name": "Curl de bíceps con barra",
+    "equipment": "barbell",
+    "source": "3D Models/gifs/0031.gif",
+    "english": "barbell curl",
+    "rows": [
+      19
+    ],
+    "names": [
+      "Curl de bíceps con barra"
+    ],
+    "original": "videos/0031-25GPyDY.gif"
+  },
+  "0294": {
+    "id": "0294",
+    "name": "Curl de bíceps con mancuernas",
+    "equipment": "dumbbell",
+    "source": "3D Models/gifs/0294.gif",
+    "english": "dumbbell biceps curl",
+    "rows": [
+      21,
+      196,
+      205
+    ],
+    "names": [
+      "Curl de bíceps con mancuernas",
+      "Curl bíceps",
+      "Curl de biceps con mancuernas"
+    ],
+    "original": "videos/0294-NbVPDMW.gif"
+  },
+  "0285": {
+    "id": "0285",
+    "name": "Curl de biceps con mancuernas alterno",
+    "equipment": "dumbbell",
+    "source": "3D Models/gifs/0285.gif",
+    "english": "dumbbell alternate biceps curl",
+    "rows": [
+      22,
+      200
+    ],
+    "names": [
+      "Curl de biceps con mancuernas alterno",
+      "Curl bíceps mancuerna alterno"
+    ],
+    "original": "videos/0285-BU15nH4.gif"
+  },
+  "0315": {
+    "id": "0315",
+    "name": "Curl de bíceps en banco inclinado con mancuernas",
+    "equipment": "dumbbell",
+    "source": "videos/0315-F3xgbjF.gif",
+    "english": "dumbbell incline biceps curl",
+    "rows": [
+      23
+    ],
+    "names": [
+      "Curl de bíceps en banco inclinado con mancuernas"
+    ]
+  },
+  "1627": {
+    "id": "1627",
+    "name": "Curl en banco Scott con barra Z",
+    "equipment": "ez barbell",
+    "source": "videos/1627-hacCyUv.gif",
+    "english": "ez barbell close grip preacher curl",
+    "rows": [
+      26,
+      198
+    ],
+    "names": [
+      "Curl en banco Scott con barra Z",
+      "Curl bíceps en banco scott barra Z"
+    ]
+  },
+  "0372": {
+    "id": "0372",
+    "name": "Curl en banco Scott con mancuerna",
+    "equipment": "dumbbell",
+    "source": "videos/0372-jivWf8n.gif",
+    "english": "dumbbell preacher curl",
+    "rows": [
+      27,
+      121,
+      207,
+      211
+    ],
+    "names": [
+      "Curl en banco Scott con mancuerna",
+      "Predicador a una mano con mancuerna",
+      "Curl de biceps en banco scott con mancuerna unilateral",
+      "Predicador 1 mano con mancuerna"
+    ]
+  },
+  "0339": {
+    "id": "0339",
+    "name": "Curl femoral con mancuerna tumbado",
+    "equipment": "dumbbell",
+    "source": "videos/0339-FkBIE6a.gif",
+    "english": "dumbbell lying femoral",
+    "rows": [
+      30
+    ],
+    "names": [
+      "Curl femoral con mancuerna tumbado"
+    ]
+  },
+  "0313": {
+    "id": "0313",
+    "name": "Curl martillo con mancuernas",
+    "equipment": "dumbbell",
+    "source": "3D Models/gifs/0313.gif",
+    "english": "dumbbell hammer curl",
+    "rows": [
+      35,
+      209,
+      210
+    ],
+    "names": [
+      "Curl martillo con mancuernas",
+      "Curl martillo",
+      "Curl martillo mancuerna alterno"
+    ],
+    "original": "videos/0313-slDvUAU.gif"
+  },
+  "0320": {
+    "id": "0320",
+    "name": "Curl martillo en banco inclinado",
+    "equipment": "dumbbell",
+    "source": "videos/0320-ByX0WxV.gif",
+    "english": "dumbbell incline hammer curl",
+    "rows": [
+      36
+    ],
+    "names": [
+      "Curl martillo en banco inclinado"
+    ]
+  },
+  "0417": {
+    "id": "0417",
+    "name": "Elevación de talones con mancuerna",
+    "equipment": "dumbbell",
+    "source": "videos/0417-dPmaUaU.gif",
+    "english": "dumbbell standing calf raise",
+    "rows": [
+      44
+    ],
+    "names": [
+      "Elevación de talones con mancuerna"
+    ]
+  },
+  "0041": {
+    "id": "0041",
+    "name": "Elevación frontal con barra",
+    "equipment": "barbell",
+    "source": "3D Models/gifs/0041.gif",
+    "english": "barbell front raise",
+    "rows": [
+      50
+    ],
+    "names": [
+      "Elevación frontal con barra"
+    ],
+    "original": "videos/0041-b2Uoz54.gif"
+  },
+  "0834": {
+    "id": "0834",
+    "name": "Elevación frontal con disco",
+    "equipment": "weighted",
+    "source": "videos/0834-e4aFmFY.gif",
+    "english": "weighted front raise",
+    "rows": [
+      52
+    ],
+    "names": [
+      "Elevación frontal con disco"
+    ]
+  },
+  "0396": {
+    "id": "0396",
+    "name": "Elevación lateral sentado con mancuernas",
+    "equipment": "dumbbell",
+    "source": "3D Models/gifs/0396.gif",
+    "english": "dumbbell seated lateral raise",
+    "rows": [
+      55,
+      306
+    ],
+    "names": [
+      "Elevación lateral sentado con mancuernas",
+      "Elevación lateral con mancuernas sentado"
+    ],
+    "original": "videos/0396-hxyTtWj.gif"
+  },
+  "0095": {
+    "id": "0095",
+    "name": "Encogimiento de hombros con barra",
+    "equipment": "barbell",
+    "source": "3D Models/gifs/0095.gif",
+    "english": "barbell shrug",
+    "rows": [
+      57
+    ],
+    "names": [
+      "Encogimiento de hombros con barra"
+    ],
+    "original": "videos/0095-dG7tG5y.gif"
+  },
+  "0351": {
+    "id": "0351",
+    "name": "Extensión de tríceps tumbado con mancuernas",
+    "equipment": "dumbbell",
+    "source": "videos/0351-mpKZGWz.gif",
+    "english": "dumbbell lying triceps extension",
+    "rows": [
+      68,
+      378
+    ],
+    "names": [
+      "Extensión de tríceps tumbado con mancuernas",
+      "Press frances con mancuernas"
+    ]
+  },
+  "2188": {
+    "id": "2188",
+    "name": "Extensión trasnuca con mancuerna",
+    "equipment": "dumbbell",
+    "source": "videos/2188-kont8Ut.gif",
+    "english": "dumbbell seated triceps extension",
+    "rows": [
+      70,
+      366
+    ],
+    "names": [
+      "Extensión trasnuca con mancuerna",
+      "Extension de triceps copa"
+    ]
+  },
+  "2133": {
+    "id": "2133",
+    "name": "Farmer walk con mancuernas",
+    "equipment": "dumbbell",
+    "source": "videos/2133-qPEzJjA.gif",
+    "english": "farmers walk",
+    "rows": [
+      74,
+      328
+    ],
+    "names": [
+      "Farmer walk con mancuernas",
+      "Farmer walk"
+    ]
+  },
+  "0333": {
+    "id": "0333",
+    "name": "Patada de tríceps con mancuerna",
+    "equipment": "dumbbell",
+    "source": "videos/0333-W6PxUkg.gif",
+    "english": "dumbbell kickback",
+    "rows": [
+      104
+    ],
+    "names": [
+      "Patada de tríceps con mancuerna"
+    ]
+  },
+  "0032": {
+    "id": "0032",
+    "name": "Peso muerto con barra",
+    "equipment": "barbell",
+    "source": "3D Models/gifs/0032.gif",
+    "english": "barbell deadlift",
+    "rows": [
+      106
+    ],
+    "names": [
+      "Peso muerto con barra"
+    ],
+    "original": "videos/0032-ila4NZS.gif"
+  },
+  "0300": {
+    "id": "0300",
+    "name": "Peso muerto con mancuernas",
+    "equipment": "dumbbell",
+    "source": "videos/0300-nUwVh7b.gif",
+    "english": "dumbbell deadlift",
+    "rows": [
+      107
+    ],
+    "names": [
+      "Peso muerto con mancuernas"
+    ]
+  },
+  "0085": {
+    "id": "0085",
+    "name": "Peso muerto rumano con barra",
+    "equipment": "barbell",
+    "source": "videos/0085-wQ2c4XD.gif",
+    "english": "barbell romanian deadlift",
+    "rows": [
+      110
+    ],
+    "names": [
+      "Peso muerto rumano con barra"
+    ]
+  },
+  "0521": {
+    "id": "0521",
+    "name": "Plancha con remo",
+    "equipment": "kettlebell",
+    "source": "videos/0521-b9kqlBy.gif",
+    "english": "kettlebell alternating renegade row",
+    "rows": [
+      119
+    ],
+    "names": [
+      "Plancha con remo"
+    ]
+  },
+  "2137": {
+    "id": "2137",
+    "name": "Press Arnold con mancuernas",
+    "equipment": "dumbbell",
+    "source": "videos/2137-Xy4jlWA.gif",
+    "english": "dumbbell arnold press",
+    "rows": [
+      126
+    ],
+    "names": [
+      "Press Arnold con mancuernas"
+    ]
+  },
+  "0030": {
+    "id": "0030",
+    "name": "Press banca agarre cerrado",
+    "equipment": "barbell",
+    "source": "videos/0030-J6Dx1Mu.gif",
+    "english": "barbell close-grip bench press",
+    "rows": [
+      127
+    ],
+    "names": [
+      "Press banca agarre cerrado"
+    ]
+  },
+  "0033": {
+    "id": "0033",
+    "name": "Press declinado con barra",
+    "equipment": "barbell",
+    "source": "videos/0033-GrO65fd.gif",
+    "english": "barbell decline bench press",
+    "rows": [
+      129
+    ],
+    "names": [
+      "Press declinado con barra"
+    ]
+  },
+  "0301": {
+    "id": "0301",
+    "name": "Press declinado con mancuernas",
+    "equipment": "dumbbell",
+    "source": "videos/0301-DwhEmmE.gif",
+    "english": "dumbbell decline bench press",
+    "rows": [
+      130
+    ],
+    "names": [
+      "Press declinado con mancuernas"
+    ]
+  },
+  "0060": {
+    "id": "0060",
+    "name": "Press francés con barra recta",
+    "equipment": "barbell",
+    "source": "videos/0060-h8LFzo9.gif",
+    "english": "barbell lying triceps extension skull crusher",
+    "rows": [
+      135
+    ],
+    "names": [
+      "Press francés con barra recta"
+    ]
+  },
+  "1457": {
+    "id": "1457",
+    "name": "Press militar con barra de pie",
+    "equipment": "barbell",
+    "source": "3D Models/gifs/1457.gif",
+    "english": "barbell standing wide military press",
+    "rows": [
+      137
+    ],
+    "names": [
+      "Press militar con barra de pie"
+    ],
+    "original": "videos/1457-Kyd9Rz5.gif"
+  },
+  "0426": {
+    "id": "0426",
+    "name": "press militar con mancuernas",
+    "equipment": "dumbbell",
+    "source": "videos/0426-A6wtbuL.gif",
+    "english": "dumbbell standing overhead press",
+    "rows": [
+      138,
+      322
+    ],
+    "names": [
+      "press militar con mancuernas",
+      "Press militar mancuerna"
+    ]
+  },
+  "0405": {
+    "id": "0405",
+    "name": "Press militar sentado con mancuernas",
+    "equipment": "dumbbell",
+    "source": "videos/0405-znQUdHY.gif",
+    "english": "dumbbell seated shoulder press",
+    "rows": [
+      139
+    ],
+    "names": [
+      "Press militar sentado con mancuernas"
+    ]
+  },
+  "1409": {
+    "id": "1409",
+    "name": "Puente de glúteos con barra",
+    "equipment": "barbell",
+    "source": "videos/1409-qKBpF7I.gif",
+    "english": "barbell glute bridge",
+    "rows": [
+      142
+    ],
+    "names": [
+      "Puente de glúteos con barra"
+    ]
+  },
+  "3010": {
+    "id": "3010",
+    "name": "Pull over con barra Z",
+    "equipment": "ez barbell",
+    "source": "videos/3010-nDK1HJ0.gif",
+    "english": "ez bar lying bent arms pullover",
+    "rows": [
+      144
+    ],
+    "names": [
+      "Pull over con barra Z"
+    ]
+  },
+  "0120": {
+    "id": "0120",
+    "name": "Remo al mentón con barra",
+    "equipment": "barbell",
+    "source": "videos/0120-UDlhcO8.gif",
+    "english": "barbell upright row",
+    "rows": [
+      149
+    ],
+    "names": [
+      "Remo al mentón con barra"
+    ]
+  },
+  "0437": {
+    "id": "0437",
+    "name": "Remo al mentón con mancuernas",
+    "equipment": "dumbbell",
+    "source": "3D Models/gifs/0437.gif",
+    "english": "dumbbell upright row",
+    "rows": [
+      151,
+      255
+    ],
+    "names": [
+      "Remo al mentón con mancuernas",
+      "Remo al cuello mancuernas"
+    ],
+    "original": "videos/0437-ainizkb.gif"
+  },
+  "0027": {
+    "id": "0027",
+    "name": "Remo con barra",
+    "equipment": "barbell",
+    "source": "videos/0027-eZyBC3j.gif",
+    "english": "barbell bent over row",
+    "rows": [
+      153
+    ],
+    "names": [
+      "Remo con barra"
+    ]
+  },
+  "0292": {
+    "id": "0292",
+    "name": "Remo con mancuerna a una mano",
+    "equipment": "dumbbell",
+    "source": "videos/0292-C0MA9bC.gif",
+    "english": "dumbbell one arm bent-over row",
+    "rows": [
+      154,
+      253
+    ],
+    "names": [
+      "Remo con mancuerna a una mano",
+      "Remo 1 mano con mancuerna"
+    ]
+  },
+  "0846": {
+    "id": "0846",
+    "name": "Russian twist con disco",
+    "equipment": "weighted",
+    "source": "videos/0846-fZFZ704.gif",
+    "english": "weighted russian twist",
+    "rows": [
+      160
+    ],
+    "names": [
+      "Russian twist con disco"
+    ]
+  },
+  "0099": {
+    "id": "0099",
+    "name": "Sentadilla búlgara con barra",
+    "equipment": "barbell",
+    "source": "videos/0099-gGNQmVt.gif",
+    "english": "barbell single leg split squat",
+    "rows": [
+      161
+    ],
+    "names": [
+      "Sentadilla búlgara con barra"
+    ]
+  },
+  "0410": {
+    "id": "0410",
+    "name": "Sentadilla búlgara con mancuernas",
+    "equipment": "dumbbell",
+    "source": "videos/0410-qx4fgX7.gif",
+    "english": "dumbbell single leg split squat",
+    "rows": [
+      162
+    ],
+    "names": [
+      "Sentadilla búlgara con mancuernas"
+    ]
+  },
+  "0413": {
+    "id": "0413",
+    "name": "sentadilla con mancuernas",
+    "equipment": "dumbbell",
+    "source": "videos/0413-HsvHqgf.gif",
+    "english": "dumbbell squat",
+    "rows": [
+      163
+    ],
+    "names": [
+      "sentadilla con mancuernas"
+    ]
+  },
+  "0042": {
+    "id": "0042",
+    "name": "Sentadilla frontal con barra",
+    "equipment": "barbell",
+    "source": "videos/0042-zG0zs85.gif",
+    "english": "barbell front squat",
+    "rows": [
+      165
+    ],
+    "names": [
+      "Sentadilla frontal con barra"
+    ]
+  },
+  "1760": {
+    "id": "1760",
+    "name": "Sentadilla goblet con mancuerna",
+    "equipment": "dumbbell",
+    "source": "videos/1760-yn8yg1r.gif",
+    "english": "dumbbell goblet squat",
+    "rows": [
+      167
+    ],
+    "names": [
+      "Sentadilla goblet con mancuerna"
+    ]
+  },
+  "0851": {
+    "id": "0851",
+    "name": "Sentadilla sissy con peso",
+    "equipment": "weighted",
+    "source": "videos/0851-0lQnxMZ.gif",
+    "english": "weighted sissy squat",
+    "rows": [
+      169
+    ],
+    "names": [
+      "Sentadilla sissy con peso"
+    ]
+  },
+  "0114": {
+    "id": "0114",
+    "name": "Subidas al cajón con barra",
+    "equipment": "barbell",
+    "source": "videos/0114-Kxquu2E.gif",
+    "english": "barbell step-up",
+    "rows": [
+      176
+    ],
+    "names": [
+      "Subidas al cajón con barra"
+    ]
+  },
+  "0431": {
+    "id": "0431",
+    "name": "Subidas al cajón con mancuernas",
+    "equipment": "dumbbell",
+    "source": "videos/0431-aXtJhlg.gif",
+    "english": "dumbbell step-up",
+    "rows": [
+      177,
+      302
+    ],
+    "names": [
+      "Subidas al cajón con mancuernas",
+      "Step up con lastre"
+    ]
+  },
+  "0380": {
+    "id": "0380",
+    "name": "Vuelos traseros con mancuerna",
+    "equipment": "dumbbell",
+    "source": "videos/0380-v1qBec9.gif",
+    "english": "dumbbell rear lateral raise",
+    "rows": [
+      178,
+      303
+    ],
+    "names": [
+      "Vuelos traseros con mancuerna",
+      "Deltoides posterior ocn mancuerna"
+    ]
+  },
+  "0054": {
+    "id": "0054",
+    "name": "Zancadas con barra",
+    "equipment": "barbell",
+    "source": "videos/0054-t8iSghb.gif",
+    "english": "barbell lunge",
+    "rows": [
+      181
+    ],
+    "names": [
+      "Zancadas con barra"
+    ]
+  },
+  "0336": {
+    "id": "0336",
+    "name": "Zancadas con mancuernas",
+    "equipment": "dumbbell",
+    "source": "videos/0336-RRWFUcw.gif",
+    "english": "dumbbell lunge",
+    "rows": [
+      182
+    ],
+    "names": [
+      "Zancadas con mancuernas"
+    ]
+  },
+  "0454": {
+    "id": "0454",
+    "name": "Curl araña con barra Z",
+    "equipment": "ez barbell",
+    "source": "videos/0454-Ye5Qxb0.gif",
+    "english": "ez barbell spider curl",
+    "rows": [
+      193
+    ],
+    "names": [
+      "Curl araña con barra Z"
+    ]
+  },
+  "0447": {
+    "id": "0447",
+    "name": "Curl bíceps barra Z",
+    "equipment": "ez barbell",
+    "source": "videos/0447-6TG6x2w.gif",
+    "english": "ez barbell curl",
+    "rows": [
+      197
+    ],
+    "names": [
+      "Curl bíceps barra Z"
+    ]
+  },
+  "0406": {
+    "id": "0406",
+    "name": "Encogimiento de hombros con mancuernas",
+    "equipment": "dumbbell",
+    "source": "videos/0406-NJzBsGJ.gif",
+    "english": "dumbbell shrug",
+    "rows": [
+      237
+    ],
+    "names": [
+      "Encogimiento de hombros con mancuernas"
+    ]
+  },
+  "0375": {
+    "id": "0375",
+    "name": "Pull over con mancuerna",
+    "equipment": "dumbbell",
+    "source": "videos/0375-9XjtHvS.gif",
+    "english": "dumbbell pullover",
+    "rows": [
+      249
+    ],
+    "names": [
+      "Pull over con mancuerna"
+    ]
+  },
+  "0074": {
+    "id": "0074",
+    "name": "Rack pull",
+    "equipment": "barbell",
+    "source": "videos/0074-za9Ni4z.gif",
+    "english": "barbell rack pull",
+    "rows": [
+      251
+    ],
+    "names": [
+      "Rack pull"
+    ]
+  },
+  "0064": {
+    "id": "0064",
+    "name": "Remo 1 mano con barra",
+    "equipment": "barbell",
+    "source": "videos/0064-Jsgsc27.gif",
+    "english": "barbell one arm bent over row",
+    "rows": [
+      252
+    ],
+    "names": [
+      "Remo 1 mano con barra"
+    ]
+  },
+  "0574": {
+    "id": "0574",
+    "name": "Remo en T libre",
+    "equipment": "barbell",
+    "source": "videos/0574-X3cqyXz.gif",
+    "english": "lever bent over row",
+    "rows": [
+      265
+    ],
+    "names": [
+      "Remo en T libre"
+    ]
+  },
+  "1459": {
+    "id": "1459",
+    "name": "Peso muerto rumano mancuerna",
+    "equipment": "dumbbell",
+    "source": "videos/1459-rR0LJzx.gif",
+    "english": "dumbbell romanian deadlift",
+    "rows": [
+      273
+    ],
+    "names": [
+      "Peso muerto rumano mancuerna"
+    ]
+  },
+  "1379": {
+    "id": "1379",
+    "name": "Sóleo con mancuerna",
+    "equipment": "dumbbell",
+    "source": "videos/1379-r29jP7S.gif",
+    "english": "dumbbell seated calf raise",
+    "rows": [
+      277
+    ],
+    "names": [
+      "Sóleo con mancuerna"
+    ]
+  },
+  "0117": {
+    "id": "0117",
+    "name": "Peso muerto sumo barra",
+    "equipment": "barbell",
+    "source": "videos/0117-KgI0tqW.gif",
+    "english": "barbell sumo deadlift",
+    "rows": [
+      297
+    ],
+    "names": [
+      "Peso muerto sumo barra"
+    ]
+  },
+  "0310": {
+    "id": "0310",
+    "name": "Elevación frontal mancuerna",
+    "equipment": "dumbbell",
+    "source": "3D Models/gifs/0310.gif",
+    "english": "dumbbell front raise",
+    "rows": [
+      304
+    ],
+    "names": [
+      "Elevación frontal mancuerna"
+    ],
+    "original": "videos/0310-3eGE2JC.gif"
+  },
+  "0334": {
+    "id": "0334",
+    "name": "Elevación laterales de pie",
+    "equipment": "dumbbell",
+    "source": "3D Models/gifs/0334.gif",
+    "english": "dumbbell lateral raise",
+    "rows": [
+      310
+    ],
+    "names": [
+      "Elevación laterales de pie"
+    ],
+    "original": "videos/0334-DsgkuIt.gif"
+  },
+  "0323": {
+    "id": "0323",
+    "name": "Elevación unilateral mancuerna en banco inclinado",
+    "equipment": "dumbbell",
+    "source": "videos/0323-aTNKZiC.gif",
+    "english": "dumbbell incline one arm lateral raise",
+    "rows": [
+      311
+    ],
+    "names": [
+      "Elevación unilateral mancuerna en banco inclinado"
+    ]
+  },
+  "0025": {
+    "id": "0025",
+    "name": "Press banca con barra",
+    "equipment": "barbell",
+    "source": "videos/0025-EIeI8Vf.gif",
+    "english": "barbell bench press",
+    "rows": [
+      343,
+      344
+    ],
+    "names": [
+      "Press banca con barra"
+    ]
+  },
+  "0047": {
+    "id": "0047",
+    "name": "Press inclinado con barra",
+    "equipment": "barbell",
+    "source": "videos/0047-3TZduzM.gif",
+    "english": "barbell incline bench press",
+    "rows": [
+      349
+    ],
+    "names": [
+      "Press inclinado con barra"
+    ]
+  },
+  "0314": {
+    "id": "0314",
+    "name": "Press inclinado con mancuernas",
+    "equipment": "dumbbell",
+    "source": "videos/0314-ns0SIbU.gif",
+    "english": "dumbbell incline bench press",
+    "rows": [
+      350
+    ],
+    "names": [
+      "Press inclinado con mancuernas"
+    ]
+  },
+  "0289": {
+    "id": "0289",
+    "name": "Press plano mancuerna",
+    "equipment": "dumbbell",
+    "source": "videos/0289-SpYC0Kp.gif",
+    "english": "dumbbell bench press",
+    "rows": [
+      353
+    ],
+    "names": [
+      "Press plano mancuerna"
+    ]
+  },
+  "0043": {
+    "id": "0043",
+    "name": "Sentadilla con barra",
+    "equipment": "barbell",
+    "source": "3D Models/gifs/0043.gif",
+    "english": "barbell full squat",
+    "rows": [
+      354
+    ],
+    "names": [
+      "Sentadilla con barra"
+    ],
+    "original": "videos/0043-qXTaZnJ.gif"
+  },
+  "0116": {
+    "id": "0116",
+    "name": "Peso muerto piernas rigidas",
+    "equipment": "barbell",
+    "source": "videos/0116-hrVQWvE.gif",
+    "english": "barbell straight leg deadlift",
+    "rows": [
+      355
+    ],
+    "names": [
+      "Peso muerto piernas rigidas"
+    ]
+  },
+  "0423": {
+    "id": "0423",
+    "name": "Extensión a una mano con mancuerna por detrás de la cabeza",
+    "equipment": "dumbbell",
+    "source": "3D Models/gifs/0423.gif",
+    "english": "dumbbell standing one arm extension",
+    "rows": [
+      364
+    ],
+    "names": [
+      "Extensión a una mano con mancuerna por detrás de la cabeza"
+    ],
+    "original": "videos/0423-BCUR88E.gif"
+  },
+  "1748": {
+    "id": "1748",
+    "name": "Press frances con barra Z",
+    "equipment": "ez barbell",
+    "source": "videos/1748-6CKUx7o.gif",
+    "english": "ez bar lying close grip triceps extension behind head",
+    "rows": [
+      377
+    ],
+    "names": [
+      "Press frances con barra Z"
+    ]
+  }
+}

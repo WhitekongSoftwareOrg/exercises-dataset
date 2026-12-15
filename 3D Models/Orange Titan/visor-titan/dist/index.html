@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#121416"><title>WhiteKong · Ejercicios en 3D</title><link rel="icon" href="assets/marca.svg"><link rel="stylesheet" href="style.css"></head>
+<body>
+<aside>
+<header><img src="assets/marca.svg" alt="" width="43" height="43"><strong>WHITEKONG</strong></header>
+<div class="library"><h1>Ejercicios en 3D</h1><nav aria-label="Ejercicios">
+<button data-id="0285" aria-pressed="true"><img src="assets/0285.webp" alt=""><span>Curl alterno<small>Unilateral · Mancuernas</small></span></button>
+<button data-id="0334" aria-pressed="false"><img src="assets/0334.webp" alt=""><span>Elevación lateral<small>Bilateral · Mancuernas</small></span></button>
+<button data-id="0043" aria-pressed="false"><img src="assets/0043.webp" alt=""><span>Sentadilla con barra<small>Compuesto · Barra</small></span></button>
+</nav></div>
+<div class="guide"><h2>Controles</h2><p><i data-icon="orbit"></i>Arrastra para girar</p><p><i data-icon="zoom"></i>Usa la rueda para acercarte</p><p><i data-icon="move"></i>Botón derecho para desplazar</p><p><kbd>Espacio</kbd> Reproducir o pausar</p></div>
+<footer>Orange Titan <button id="info" aria-label="Información del visor" title="Información del visor" data-icon="info"></button></footer>
+</aside>
+<main id="viewer">
+<div id="stage"><canvas tabindex="0" aria-label="Modelo 3D. Arrastra para girar, usa la rueda para ampliar o las flechas del teclado para rotar."></canvas><img id="poster" src="assets/0285.webp" alt="Vista de Blender"><div id="loading" role="status">Cargando modelo 3D…</div></div>
+<div class="top">
+<div class="views" role="group" aria-label="Ángulo de cámara"><button data-angle="0">Frente</button><button data-angle="90">Perfil</button><button data-angle="180">Espalda</button></div>
+<div class="actions"><button id="reset" title="Restablecer cámara (R)" aria-label="Restablecer cámara" data-icon="reset"></button><button id="full" title="Pantalla completa" aria-label="Pantalla completa" data-icon="full"></button></div>
+</div>
+<div class="bottom"><div class="transport">
+<button id="play" aria-label="Pausar" title="Pausar" data-icon="pause"></button>
+<output id="time">0,0 s</output><input type="range" id="seek" min="0" max="1000" value="0" aria-label="Posición en la repetición"><span id="duration">6,0 s</span>
+<label class="speed"><select id="speed" aria-label="Velocidad de reproducción"><option value=".25">0,25×</option><option value=".5">0,5×</option><option value="1" selected>1×</option><option value="1.5">1,5×</option><option value="2">2×</option></select></label>
+</div><div class="touch">Arrastra para girar · Usa dos dedos para ampliar o desplazar</div></div>
+</main>
+<dialog><form method="dialog"><button aria-label="Cerrar" data-icon="close"></button></form><h2>Orange Titan</h2><p>El personaje de Jalón al pecho se mueve en bucle. Puedes pausar en cualquier postura y girar la cámara para revisar el movimiento.</p><p>Las poses se estimaron con MediaPipe a partir de los GIF originales. Las transiciones, los agarres y los apoyos se ajustaron en Blender. En el curl, cada brazo vuelve al reposo antes de que suba el otro.</p><p>El visor reproduce la geometría animada sobre una panorámica del gimnasio. El sombreado en tiempo real es una aproximación al render de Blender.</p><p>Referencias de movimiento © <a href="https://gymvisual.com/" target="_blank" rel="noopener">Gym visual</a>. Visor con <a href="three-license.txt" target="_blank">Three.js</a>.</p></dialog>
+<script src="app.js" defer></script></body></html>

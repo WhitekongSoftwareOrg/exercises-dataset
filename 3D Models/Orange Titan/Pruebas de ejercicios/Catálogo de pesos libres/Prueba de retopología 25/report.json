@@ -1,0 +1,222 @@
+{
+  "input": "shoulder.obj",
+  "use": "ANIMATION",
+  "detail_asked": 1.5,
+  "reduce_to": null,
+  "source_faces": 29282,
+  "blender": "5.3.0",
+  "addon": "curiomesh",
+  "ok": true,
+  "detail": 1.5,
+  "output": "QUADS",
+  "out_file": "/tmp/wk25/shoulder-quads.obj",
+  "out_object": "shoulder_Retopo",
+  "view_changed_pct": 1.16,
+  "parts": 3,
+  "notes": [
+    "Quadriflow did not work on a part (QuadriFlow made nothing): Auto was used there"
+  ],
+  "seconds": 24.2,
+  "issues": {
+    "totals": {
+      "inward": 5,
+      "folded_over": 10,
+      "sliver": 251,
+      "pole": 632,
+      "crossing": 7,
+      "overlap": 29,
+      "pinched": 21,
+      "bent": 3,
+      "concave": 3
+    },
+    "spots": 86,
+    "per_part": {
+      "0": {
+        "inward": 5,
+        "folded_over": 10,
+        "sliver": 250,
+        "pole": 632,
+        "crossing": 7,
+        "overlap": 29,
+        "pinched": 21
+      },
+      "1": {
+        "bent": 2,
+        "sliver": 1,
+        "concave": 2
+      },
+      "2": {
+        "bent": 1,
+        "concave": 1
+      }
+    },
+    "worst": [
+      {
+        "part": 0,
+        "kinds": {
+          "inward": 3,
+          "folded_over": 6,
+          "sliver": 2,
+          "pole": 2
+        },
+        "face_count": 6,
+        "score": 64.699,
+        "center": [
+          0.112605,
+          -1.526051,
+          -0.003605
+        ],
+        "radius": 0.013227
+      },
+      {
+        "part": 0,
+        "kinds": {
+          "crossing": 1,
+          "folded_over": 4,
+          "overlap": 1,
+          "sliver": 5
+        },
+        "face_count": 5,
+        "score": 48.322,
+        "center": [
+          0.197037,
+          -1.381448,
+          -0.029684
+        ],
+        "radius": 0.013227
+      },
+      {
+        "part": 0,
+        "kinds": {
+          "crossing": 2,
+          "overlap": 2,
+          "sliver": 1
+        },
+        "face_count": 2,
+        "score": 31.0,
+        "center": [
+          -0.000226,
+          -1.333667,
+          0.124174
+        ],
+        "radius": 0.013227
+      },
+      {
+        "part": 0,
+        "kinds": {
+          "crossing": 2,
+          "overlap": 2
+        },
+        "face_count": 2,
+        "score": 30.0,
+        "center": [
+          0.175199,
+          -1.416858,
+          -0.011737
+        ],
+        "radius": 0.013227
+      },
+      {
+        "part": 0,
+        "kinds": {
+          "crossing": 1,
+          "overlap": 4,
+          "sliver": 2
+        },
+        "face_count": 4,
+        "score": 27.0,
+        "center": [
+          0.194718,
+          -1.375107,
+          -0.031249
+        ],
+        "radius": 0.013227
+      },
+      {
+        "part": 0,
+        "kinds": {
+          "overlap": 5,
+          "sliver": 2
+        },
+        "face_count": 5,
+        "score": 18.61,
+        "center": [
+          0.178724,
+          -1.306195,
+          -0.01428
+        ],
+        "radius": 0.013227
+      },
+      {
+        "part": 0,
+        "kinds": {
+          "overlap": 5,
+          "sliver": 2
+        },
+        "face_count": 5,
+        "score": 18.61,
+        "center": [
+          0.184263,
+          -1.344322,
+          -0.030455
+        ],
+        "radius": 0.013227
+      },
+      {
+        "part": 0,
+        "kinds": {
+          "sliver": 51,
+          "pinched": 6,
+          "pole": 101
+        },
+        "face_count": 146,
+        "score": 14.086,
+        "center": [
+          0.167196,
+          -1.361927,
+          -0.022601
+        ],
+        "radius": 0.113929
+      },
+      {
+        "part": 0,
+        "kinds": {
+          "overlap": 3
+        },
+        "face_count": 3,
+        "score": 12.925,
+        "center": [
+          0.005549,
+          -1.396277,
+          -0.12853
+        ],
+        "radius": 0.013227
+      },
+      {
+        "part": 0,
+        "kinds": {
+          "overlap": 3
+        },
+        "face_count": 3,
+        "score": 12.925,
+        "center": [
+          0.080442,
+          -1.731217,
+          -9.4e-05
+        ],
+        "radius": 0.013227
+      }
+    ]
+  },
+  "faces": 7409,
+  "quads": 7409,
+  "tris": 0,
+  "ngons": 0,
+  "quad_pct": 100.0,
+  "verdict": {
+    "ok": false,
+    "problems": [
+      "54 defect faces is more than 0.5% of 7409"
+    ]
+  }
+}

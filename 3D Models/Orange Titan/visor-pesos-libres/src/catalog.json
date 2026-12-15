@@ -1,0 +1,1108 @@
+[
+  {
+    "id": "0319",
+    "name": "Aperturas con mancuernas en banco inclinado",
+    "equipment": "Mancuernas",
+    "aliases": [
+      "Aperturas con mancuernas en banco inclinado",
+      "Aperturas con mancuernas inclinadas"
+    ],
+    "rows": [
+      9,
+      332
+    ],
+    "unilateral": false,
+    "compound": false,
+    "mirror": false,
+    "duration": 3.0
+  },
+  {
+    "id": "0308",
+    "name": "Aperturas con mancuernas en banco plano",
+    "equipment": "Mancuernas",
+    "aliases": [
+      "Aperturas con mancuernas en banco plano",
+      "Aperturas con mancuerna"
+    ],
+    "rows": [
+      10,
+      331
+    ],
+    "unilateral": false,
+    "compound": false,
+    "mirror": false,
+    "duration": 3.0
+  },
+  {
+    "id": "0031",
+    "name": "Curl de bíceps con barra",
+    "equipment": "Barra",
+    "aliases": [
+      "Curl de bíceps con barra"
+    ],
+    "rows": [
+      19
+    ],
+    "unilateral": false,
+    "compound": false,
+    "mirror": false,
+    "duration": 3.0
+  },
+  {
+    "id": "0294",
+    "name": "Curl de bíceps con mancuernas",
+    "equipment": "Mancuernas",
+    "aliases": [
+      "Curl de bíceps con mancuernas",
+      "Curl bíceps",
+      "Curl de biceps con mancuernas"
+    ],
+    "rows": [
+      21,
+      196,
+      205
+    ],
+    "unilateral": false,
+    "compound": false,
+    "mirror": false,
+    "duration": 3.0
+  },
+  {
+    "id": "0285",
+    "name": "Curl de bíceps con mancuernas alterno",
+    "equipment": "Mancuernas",
+    "aliases": [
+      "Curl de biceps con mancuernas alterno",
+      "Curl bíceps mancuerna alterno"
+    ],
+    "rows": [
+      22,
+      200
+    ],
+    "unilateral": true,
+    "compound": false,
+    "mirror": false,
+    "duration": 6
+  },
+  {
+    "id": "0315",
+    "name": "Curl de bíceps en banco inclinado con mancuernas",
+    "equipment": "Mancuernas",
+    "aliases": [
+      "Curl de bíceps en banco inclinado con mancuernas"
+    ],
+    "rows": [
+      23
+    ],
+    "unilateral": false,
+    "compound": false,
+    "mirror": false,
+    "duration": 3.0
+  },
+  {
+    "id": "1627",
+    "name": "Curl en banco Scott con barra Z",
+    "equipment": "Barra Z",
+    "aliases": [
+      "Curl en banco Scott con barra Z",
+      "Curl bíceps en banco scott barra Z"
+    ],
+    "rows": [
+      26,
+      198
+    ],
+    "unilateral": false,
+    "compound": false,
+    "mirror": false,
+    "duration": 3.0
+  },
+  {
+    "id": "0372",
+    "name": "Curl en banco Scott con mancuerna",
+    "equipment": "Mancuernas",
+    "aliases": [
+      "Curl en banco Scott con mancuerna",
+      "Predicador a una mano con mancuerna",
+      "Curl de biceps en banco scott con mancuerna unilateral",
+      "Predicador 1 mano con mancuerna"
+    ],
+    "rows": [
+      27,
+      121,
+      207,
+      211
+    ],
+    "unilateral": true,
+    "compound": false,
+    "mirror": true,
+    "duration": 6.0
+  },
+  {
+    "id": "0339",
+    "name": "Curl femoral con mancuerna tumbado",
+    "equipment": "Mancuernas",
+    "aliases": [
+      "Curl femoral con mancuerna tumbado"
+    ],
+    "rows": [
+      30
+    ],
+    "unilateral": false,
+    "compound": false,
+    "mirror": false,
+    "duration": 3.0
+  },
+  {
+    "id": "0313",
+    "name": "Curl martillo con mancuernas",
+    "equipment": "Mancuernas",
+    "aliases": [
+      "Curl martillo con mancuernas",
+      "Curl martillo",
+      "Curl martillo mancuerna alterno"
+    ],
+    "rows": [
+      35,
+      209,
+      210
+    ],
+    "unilateral": true,
+    "compound": false,
+    "mirror": false,
+    "duration": 4.0
+  },
+  {
+    "id": "0320",
+    "name": "Curl martillo en banco inclinado",
+    "equipment": "Mancuernas",
+    "aliases": [
+      "Curl martillo en banco inclinado"
+    ],
+    "rows": [
+      36
+    ],
+    "unilateral": false,
+    "compound": false,
+    "mirror": false,
+    "duration": 3.0
+  },
+  {
+    "id": "0417",
+    "name": "Elevación de talones con mancuerna",
+    "equipment": "Mancuernas",
+    "aliases": [
+      "Elevación de talones con mancuerna"
+    ],
+    "rows": [
+      44
+    ],
+    "unilateral": false,
+    "compound": false,
+    "mirror": false,
+    "duration": 3.0
+  },
+  {
+    "id": "0041",
+    "name": "Elevación frontal con barra",
+    "equipment": "Barra",
+    "aliases": [
+      "Elevación frontal con barra"
+    ],
+    "rows": [
+      50
+    ],
+    "unilateral": false,
+    "compound": false,
+    "mirror": false,
+    "duration": 3.0
+  },
+  {
+    "id": "0834",
+    "name": "Elevación frontal con disco",
+    "equipment": "Disco",
+    "aliases": [
+      "Elevación frontal con disco"
+    ],
+    "rows": [
+      52
+    ],
+    "unilateral": false,
+    "compound": false,
+    "mirror": false,
+    "duration": 3.8
+  },
+  {
+    "id": "0396",
+    "name": "Elevación lateral sentado con mancuernas",
+    "equipment": "Mancuernas",
+    "aliases": [
+      "Elevación lateral sentado con mancuernas",
+      "Elevación lateral con mancuernas sentado"
+    ],
+    "rows": [
+      55,
+      306
+    ],
+    "unilateral": false,
+    "compound": false,
+    "mirror": false,
+    "duration": 3.0
+  },
+  {
+    "id": "0095",
+    "name": "Encogimiento de hombros con barra",
+    "equipment": "Barra",
+    "aliases": [
+      "Encogimiento de hombros con barra"
+    ],
+    "rows": [
+      57
+    ],
+    "unilateral": false,
+    "compound": false,
+    "mirror": false,
+    "duration": 3.0
+  },
+  {
+    "id": "0351",
+    "name": "Extensión de tríceps tumbado con mancuernas",
+    "equipment": "Mancuernas",
+    "aliases": [
+      "Extensión de tríceps tumbado con mancuernas",
+      "Press frances con mancuernas"
+    ],
+    "rows": [
+      68,
+      378
+    ],
+    "unilateral": false,
+    "compound": false,
+    "mirror": false,
+    "duration": 3.0
+  },
+  {
+    "id": "2188",
+    "name": "Extensión trasnuca con mancuerna",
+    "equipment": "Mancuernas",
+    "aliases": [
+      "Extensión trasnuca con mancuerna",
+      "Extension de triceps copa"
+    ],
+    "rows": [
+      70,
+      366
+    ],
+    "unilateral": false,
+    "compound": false,
+    "mirror": false,
+    "duration": 3.0
+  },
+  {
+    "id": "2133",
+    "name": "Farmer walk con mancuernas",
+    "equipment": "Mancuernas",
+    "aliases": [
+      "Farmer walk con mancuernas",
+      "Farmer walk"
+    ],
+    "rows": [
+      74,
+      328
+    ],
+    "unilateral": false,
+    "compound": true,
+    "mirror": false,
+    "duration": 2.8
+  },
+  {
+    "id": "0333",
+    "name": "Patada de tríceps con mancuerna",
+    "equipment": "Mancuernas",
+    "aliases": [
+      "Patada de tríceps con mancuerna"
+    ],
+    "rows": [
+      104
+    ],
+    "unilateral": true,
+    "compound": false,
+    "mirror": true,
+    "duration": 6.0
+  },
+  {
+    "id": "0032",
+    "name": "Peso muerto con barra",
+    "equipment": "Barra",
+    "aliases": [
+      "Peso muerto con barra"
+    ],
+    "rows": [
+      106
+    ],
+    "unilateral": false,
+    "compound": true,
+    "mirror": false,
+    "duration": 3.0
+  },
+  {
+    "id": "0300",
+    "name": "Peso muerto con mancuernas",
+    "equipment": "Mancuernas",
+    "aliases": [
+      "Peso muerto con mancuernas"
+    ],
+    "rows": [
+      107
+    ],
+    "unilateral": false,
+    "compound": true,
+    "mirror": false,
+    "duration": 3.8
+  },
+  {
+    "id": "0085",
+    "name": "Peso muerto rumano con barra",
+    "equipment": "Barra",
+    "aliases": [
+      "Peso muerto rumano con barra"
+    ],
+    "rows": [
+      110
+    ],
+    "unilateral": false,
+    "compound": true,
+    "mirror": false,
+    "duration": 3.8
+  },
+  {
+    "id": "0521",
+    "name": "Plancha con remo",
+    "equipment": "Kettlebell",
+    "aliases": [
+      "Plancha con remo"
+    ],
+    "rows": [
+      119
+    ],
+    "unilateral": true,
+    "compound": true,
+    "mirror": false,
+    "duration": 7
+  },
+  {
+    "id": "2137",
+    "name": "Press Arnold con mancuernas",
+    "equipment": "Mancuernas",
+    "aliases": [
+      "Press Arnold con mancuernas"
+    ],
+    "rows": [
+      126
+    ],
+    "unilateral": false,
+    "compound": true,
+    "mirror": false,
+    "duration": 3.8
+  },
+  {
+    "id": "0030",
+    "name": "Press banca agarre cerrado",
+    "equipment": "Barra",
+    "aliases": [
+      "Press banca agarre cerrado"
+    ],
+    "rows": [
+      127
+    ],
+    "unilateral": false,
+    "compound": true,
+    "mirror": false,
+    "duration": 3.8
+  },
+  {
+    "id": "0033",
+    "name": "Press declinado con barra",
+    "equipment": "Barra",
+    "aliases": [
+      "Press declinado con barra"
+    ],
+    "rows": [
+      129
+    ],
+    "unilateral": false,
+    "compound": true,
+    "mirror": false,
+    "duration": 3.8
+  },
+  {
+    "id": "0301",
+    "name": "Press declinado con mancuernas",
+    "equipment": "Mancuernas",
+    "aliases": [
+      "Press declinado con mancuernas"
+    ],
+    "rows": [
+      130
+    ],
+    "unilateral": false,
+    "compound": true,
+    "mirror": false,
+    "duration": 3.8
+  },
+  {
+    "id": "0060",
+    "name": "Press francés con barra recta",
+    "equipment": "Barra",
+    "aliases": [
+      "Press francés con barra recta"
+    ],
+    "rows": [
+      135
+    ],
+    "unilateral": false,
+    "compound": false,
+    "mirror": false,
+    "duration": 3.8
+  },
+  {
+    "id": "1457",
+    "name": "Press militar con barra de pie",
+    "equipment": "Barra",
+    "aliases": [
+      "Press militar con barra de pie"
+    ],
+    "rows": [
+      137
+    ],
+    "unilateral": false,
+    "compound": true,
+    "mirror": false,
+    "duration": 3.8
+  },
+  {
+    "id": "0426",
+    "name": "Press militar con mancuernas",
+    "equipment": "Mancuernas",
+    "aliases": [
+      "press militar con mancuernas",
+      "Press militar mancuerna"
+    ],
+    "rows": [
+      138,
+      322
+    ],
+    "unilateral": false,
+    "compound": true,
+    "mirror": false,
+    "duration": 3.8
+  },
+  {
+    "id": "0405",
+    "name": "Press militar sentado con mancuernas",
+    "equipment": "Mancuernas",
+    "aliases": [
+      "Press militar sentado con mancuernas"
+    ],
+    "rows": [
+      139
+    ],
+    "unilateral": false,
+    "compound": true,
+    "mirror": false,
+    "duration": 3.8
+  },
+  {
+    "id": "1409",
+    "name": "Puente de glúteos con barra",
+    "equipment": "Barra",
+    "aliases": [
+      "Puente de glúteos con barra"
+    ],
+    "rows": [
+      142
+    ],
+    "unilateral": false,
+    "compound": true,
+    "mirror": false,
+    "duration": 3.8
+  },
+  {
+    "id": "3010",
+    "name": "Pull over con barra Z",
+    "equipment": "Barra Z",
+    "aliases": [
+      "Pull over con barra Z"
+    ],
+    "rows": [
+      144
+    ],
+    "unilateral": false,
+    "compound": false,
+    "mirror": false,
+    "duration": 3.8
+  },
+  {
+    "id": "0120",
+    "name": "Remo al mentón con barra",
+    "equipment": "Barra",
+    "aliases": [
+      "Remo al mentón con barra"
+    ],
+    "rows": [
+      149
+    ],
+    "unilateral": false,
+    "compound": true,
+    "mirror": false,
+    "duration": 3.8
+  },
+  {
+    "id": "0437",
+    "name": "Remo al mentón con mancuernas",
+    "equipment": "Mancuernas",
+    "aliases": [
+      "Remo al mentón con mancuernas",
+      "Remo al cuello mancuernas"
+    ],
+    "rows": [
+      151,
+      255
+    ],
+    "unilateral": false,
+    "compound": true,
+    "mirror": false,
+    "duration": 3.8
+  },
+  {
+    "id": "0027",
+    "name": "Remo con barra",
+    "equipment": "Barra",
+    "aliases": [
+      "Remo con barra"
+    ],
+    "rows": [
+      153
+    ],
+    "unilateral": false,
+    "compound": true,
+    "mirror": false,
+    "duration": 3.8
+  },
+  {
+    "id": "0292",
+    "name": "Remo con mancuerna a una mano",
+    "equipment": "Mancuernas",
+    "aliases": [
+      "Remo con mancuerna a una mano",
+      "Remo 1 mano con mancuerna"
+    ],
+    "rows": [
+      154,
+      253
+    ],
+    "unilateral": true,
+    "compound": true,
+    "mirror": true,
+    "duration": 7
+  },
+  {
+    "id": "0846",
+    "name": "Russian twist con disco",
+    "equipment": "Disco",
+    "aliases": [
+      "Russian twist con disco"
+    ],
+    "rows": [
+      160
+    ],
+    "unilateral": false,
+    "compound": false,
+    "mirror": false,
+    "duration": 3.8
+  },
+  {
+    "id": "0099",
+    "name": "Sentadilla búlgara con barra",
+    "equipment": "Barra",
+    "aliases": [
+      "Sentadilla búlgara con barra"
+    ],
+    "rows": [
+      161
+    ],
+    "unilateral": true,
+    "compound": true,
+    "mirror": false,
+    "duration": 18.0
+  },
+  {
+    "id": "0410",
+    "name": "Sentadilla búlgara con mancuernas",
+    "equipment": "Mancuernas",
+    "aliases": [
+      "Sentadilla búlgara con mancuernas"
+    ],
+    "rows": [
+      162
+    ],
+    "unilateral": true,
+    "compound": true,
+    "mirror": false,
+    "duration": 18
+  },
+  {
+    "id": "0413",
+    "name": "Sentadilla con mancuernas",
+    "equipment": "Mancuernas",
+    "aliases": [
+      "sentadilla con mancuernas"
+    ],
+    "rows": [
+      163
+    ],
+    "unilateral": false,
+    "compound": true,
+    "mirror": false,
+    "duration": 3.8
+  },
+  {
+    "id": "0042",
+    "name": "Sentadilla frontal con barra",
+    "equipment": "Barra",
+    "aliases": [
+      "Sentadilla frontal con barra"
+    ],
+    "rows": [
+      165
+    ],
+    "unilateral": false,
+    "compound": true,
+    "mirror": false,
+    "duration": 3.8
+  },
+  {
+    "id": "1760",
+    "name": "Sentadilla goblet con mancuerna",
+    "equipment": "Mancuernas",
+    "aliases": [
+      "Sentadilla goblet con mancuerna"
+    ],
+    "rows": [
+      167
+    ],
+    "unilateral": false,
+    "compound": true,
+    "mirror": false,
+    "duration": 3.8
+  },
+  {
+    "id": "0851",
+    "name": "Sentadilla sissy con peso",
+    "equipment": "Disco",
+    "aliases": [
+      "Sentadilla sissy con peso"
+    ],
+    "rows": [
+      169
+    ],
+    "unilateral": false,
+    "compound": false,
+    "mirror": false,
+    "duration": 3.8
+  },
+  {
+    "id": "0114",
+    "name": "Subidas al cajón con barra",
+    "equipment": "Barra",
+    "aliases": [
+      "Subidas al cajón con barra"
+    ],
+    "rows": [
+      176
+    ],
+    "unilateral": true,
+    "compound": true,
+    "mirror": false,
+    "duration": 7
+  },
+  {
+    "id": "0431",
+    "name": "Subidas al cajón con mancuernas",
+    "equipment": "Mancuernas",
+    "aliases": [
+      "Subidas al cajón con mancuernas",
+      "Step up con lastre"
+    ],
+    "rows": [
+      177,
+      302
+    ],
+    "unilateral": true,
+    "compound": true,
+    "mirror": false,
+    "duration": 7
+  },
+  {
+    "id": "0380",
+    "name": "Vuelos traseros con mancuerna",
+    "equipment": "Mancuernas",
+    "aliases": [
+      "Vuelos traseros con mancuerna",
+      "Deltoides posterior ocn mancuerna"
+    ],
+    "rows": [
+      178,
+      303
+    ],
+    "unilateral": false,
+    "compound": false,
+    "mirror": false,
+    "duration": 3.8
+  },
+  {
+    "id": "0054",
+    "name": "Zancadas con barra",
+    "equipment": "Barra",
+    "aliases": [
+      "Zancadas con barra"
+    ],
+    "rows": [
+      181
+    ],
+    "unilateral": true,
+    "compound": true,
+    "mirror": false,
+    "duration": 16
+  },
+  {
+    "id": "0336",
+    "name": "Zancadas con mancuernas",
+    "equipment": "Mancuernas",
+    "aliases": [
+      "Zancadas con mancuernas"
+    ],
+    "rows": [
+      182
+    ],
+    "unilateral": true,
+    "compound": true,
+    "mirror": false,
+    "duration": 7
+  },
+  {
+    "id": "0454",
+    "name": "Curl araña con barra Z",
+    "equipment": "Barra Z",
+    "aliases": [
+      "Curl araña con barra Z"
+    ],
+    "rows": [
+      193
+    ],
+    "unilateral": false,
+    "compound": false,
+    "mirror": false,
+    "duration": 3.8
+  },
+  {
+    "id": "0447",
+    "name": "Curl bíceps barra Z",
+    "equipment": "Barra Z",
+    "aliases": [
+      "Curl bíceps barra Z"
+    ],
+    "rows": [
+      197
+    ],
+    "unilateral": false,
+    "compound": false,
+    "mirror": false,
+    "duration": 3.8
+  },
+  {
+    "id": "0406",
+    "name": "Encogimiento de hombros con mancuernas",
+    "equipment": "Mancuernas",
+    "aliases": [
+      "Encogimiento de hombros con mancuernas"
+    ],
+    "rows": [
+      237
+    ],
+    "unilateral": false,
+    "compound": false,
+    "mirror": false,
+    "duration": 3.8
+  },
+  {
+    "id": "0375",
+    "name": "Pull over con mancuerna",
+    "equipment": "Mancuernas",
+    "aliases": [
+      "Pull over con mancuerna"
+    ],
+    "rows": [
+      249
+    ],
+    "unilateral": false,
+    "compound": false,
+    "mirror": false,
+    "duration": 3.8
+  },
+  {
+    "id": "0074",
+    "name": "Rack pull",
+    "equipment": "Barra",
+    "aliases": [
+      "Rack pull"
+    ],
+    "rows": [
+      251
+    ],
+    "unilateral": false,
+    "compound": true,
+    "mirror": false,
+    "duration": 3.8
+  },
+  {
+    "id": "0064",
+    "name": "Remo 1 mano con barra",
+    "equipment": "Barra",
+    "aliases": [
+      "Remo 1 mano con barra"
+    ],
+    "rows": [
+      252
+    ],
+    "unilateral": true,
+    "compound": true,
+    "mirror": false,
+    "duration": 7
+  },
+  {
+    "id": "0574",
+    "name": "Remo en T libre",
+    "equipment": "Barra",
+    "aliases": [
+      "Remo en T libre"
+    ],
+    "rows": [
+      265
+    ],
+    "unilateral": false,
+    "compound": true,
+    "mirror": false,
+    "duration": 3.8
+  },
+  {
+    "id": "1459",
+    "name": "Peso muerto rumano mancuerna",
+    "equipment": "Mancuernas",
+    "aliases": [
+      "Peso muerto rumano mancuerna"
+    ],
+    "rows": [
+      273
+    ],
+    "unilateral": false,
+    "compound": true,
+    "mirror": false,
+    "duration": 3.8
+  },
+  {
+    "id": "1379",
+    "name": "Sóleo con mancuerna",
+    "equipment": "Mancuernas",
+    "aliases": [
+      "Sóleo con mancuerna"
+    ],
+    "rows": [
+      277
+    ],
+    "unilateral": false,
+    "compound": false,
+    "mirror": false,
+    "duration": 3.8
+  },
+  {
+    "id": "0117",
+    "name": "Peso muerto sumo barra",
+    "equipment": "Barra",
+    "aliases": [
+      "Peso muerto sumo barra"
+    ],
+    "rows": [
+      297
+    ],
+    "unilateral": false,
+    "compound": true,
+    "mirror": false,
+    "duration": 3.8
+  },
+  {
+    "id": "0310",
+    "name": "Elevación frontal mancuerna",
+    "equipment": "Mancuernas",
+    "aliases": [
+      "Elevación frontal mancuerna"
+    ],
+    "rows": [
+      304
+    ],
+    "unilateral": false,
+    "compound": false,
+    "mirror": false,
+    "duration": 3.8
+  },
+  {
+    "id": "0334",
+    "name": "Elevación laterales de pie",
+    "equipment": "Mancuernas",
+    "aliases": [
+      "Elevación laterales de pie"
+    ],
+    "rows": [
+      310
+    ],
+    "unilateral": false,
+    "compound": false,
+    "mirror": false,
+    "duration": 3.5
+  },
+  {
+    "id": "0323",
+    "name": "Elevación unilateral mancuerna en banco inclinado",
+    "equipment": "Mancuernas",
+    "aliases": [
+      "Elevación unilateral mancuerna en banco inclinado"
+    ],
+    "rows": [
+      311
+    ],
+    "unilateral": true,
+    "compound": false,
+    "mirror": false,
+    "duration": 7
+  },
+  {
+    "id": "0025",
+    "name": "Press banca con barra",
+    "equipment": "Barra",
+    "aliases": [
+      "Press banca con barra"
+    ],
+    "rows": [
+      343,
+      344
+    ],
+    "unilateral": false,
+    "compound": true,
+    "mirror": false,
+    "duration": 3.8
+  },
+  {
+    "id": "0047",
+    "name": "Press inclinado con barra",
+    "equipment": "Barra",
+    "aliases": [
+      "Press inclinado con barra"
+    ],
+    "rows": [
+      349
+    ],
+    "unilateral": false,
+    "compound": true,
+    "mirror": false,
+    "duration": 3.8
+  },
+  {
+    "id": "0314",
+    "name": "Press inclinado con mancuernas",
+    "equipment": "Mancuernas",
+    "aliases": [
+      "Press inclinado con mancuernas"
+    ],
+    "rows": [
+      350
+    ],
+    "unilateral": false,
+    "compound": true,
+    "mirror": false,
+    "duration": 3.8
+  },
+  {
+    "id": "0289",
+    "name": "Press plano mancuerna",
+    "equipment": "Mancuernas",
+    "aliases": [
+      "Press plano mancuerna"
+    ],
+    "rows": [
+      353
+    ],
+    "unilateral": false,
+    "compound": true,
+    "mirror": false,
+    "duration": 3.8
+  },
+  {
+    "id": "0043",
+    "name": "Sentadilla con barra",
+    "equipment": "Barra",
+    "aliases": [
+      "Sentadilla con barra"
+    ],
+    "rows": [
+      354
+    ],
+    "unilateral": false,
+    "compound": true,
+    "mirror": false,
+    "duration": 4
+  },
+  {
+    "id": "0116",
+    "name": "Peso muerto piernas rigidas",
+    "equipment": "Barra",
+    "aliases": [
+      "Peso muerto piernas rigidas"
+    ],
+    "rows": [
+      355
+    ],
+    "unilateral": false,
+    "compound": true,
+    "mirror": false,
+    "duration": 3.8
+  },
+  {
+    "id": "0423",
+    "name": "Extensión a una mano con mancuerna por detrás de la cabeza",
+    "equipment": "Mancuernas",
+    "aliases": [
+      "Extensión a una mano con mancuerna por detrás de la cabeza"
+    ],
+    "rows": [
+      364
+    ],
+    "unilateral": true,
+    "compound": false,
+    "mirror": true,
+    "duration": 7
+  },
+  {
+    "id": "1748",
+    "name": "Press frances con barra Z",
+    "equipment": "Barra Z",
+    "aliases": [
+      "Press frances con barra Z"
+    ],
+    "rows": [
+      377
+    ],
+    "unilateral": false,
+    "compound": false,
+    "mirror": false,
+    "duration": 3.8
+  }
+]

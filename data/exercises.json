@@ -146032,5 +146032,259 @@
     "media_id": "bd5b860",
     "created_at": "2026-03-18T12:31:32.906631+00:00",
     "attribution": "© Gym visual — https://gymvisual.com/"
+  },
+  {
+    "id": "9001",
+    "name": "incline seated cable triceps extension",
+    "category": "upper arms",
+    "body_part": "upper arms",
+    "equipment": "cable",
+    "instructions": {
+      "en": "Set the pulley high behind an incline bench. Sit with your back supported and both feet flat. Grip the short bar with both hands. Keep your upper arms pointing forward and bend your elbows to bring the bar near your face. Extend your elbows to move the bar forward, then return slowly without swinging your upper arms.",
+      "es": "Coloca la polea alta detrás de un banco inclinado. Siéntate con la espalda apoyada y ambos pies en el suelo. Sujeta la barra corta con ambas manos. Mantén los brazos orientados hacia delante y flexiona los codos para acercar la barra a la cara. Extiende los codos para llevar la barra hacia delante y vuelve despacio sin balancear los brazos.",
+      "it": "Posiziona la carrucola in alto dietro una panca inclinata. Siediti con la schiena appoggiata e i piedi a terra. Afferra la barra corta con entrambe le mani. Tieni la parte superiore delle braccia rivolta in avanti e fletti i gomiti per avvicinare la barra al viso. Estendi i gomiti per spostare la barra in avanti, poi torna lentamente senza oscillare con le braccia.",
+      "tr": "Yüksek makarayı eğimli sehpanın arkasına konumlandır. Sırtını yasla ve iki ayağını yere bas. Kısa barı iki elinle kavra. Üst kolların öne bakarken dirseklerini bükerek barı yüzüne yaklaştır. Dirseklerini açarak barı öne götür, ardından üst kollarını sallamadan yavaşça geri dön.",
+      "ru": "Установите верхний блок за наклонной скамьёй. Сядьте, опираясь спиной на спинку и поставив обе стопы на пол. Возьмите короткую рукоять обеими руками. Направьте плечи вперёд и согните локти, приближая рукоять к лицу. Разогните локти, перемещая рукоять вперёд, затем медленно вернитесь, не раскачивая плечи.",
+      "zh": "将高位滑轮设在上斜训练凳后方。坐好，背部靠住靠垫，双脚踩实地面。 双手握住短杆，上臂朝前，屈肘将短杆拉近面部。 伸肘将短杆向前推出，然后缓慢还原，保持上臂稳定。",
+      "hi": "ऊँची पुली को झुकी हुई बेंच के पीछे रखें। पीठ टिकाकर बैठें और दोनों पैर ज़मीन पर रखें। छोटी बार को दोनों हाथों से पकड़ें। ऊपरी बाँहें आगे रखें और कोहनियाँ मोड़कर बार को चेहरे के पास लाएँ। कोहनियाँ सीधी करके बार को आगे ले जाएँ, फिर ऊपरी बाँहें हिलाए बिना धीरे-धीरे लौटें।",
+      "pl": "Ustaw górny wyciąg za ławką skośną. Usiądź z podpartymi plecami i oprzyj obie stopy o podłogę. Chwyć krótki drążek obiema rękami. Skieruj ramiona do przodu i zegnij łokcie, zbliżając drążek do twarzy. Wyprostuj łokcie, przesuwając drążek do przodu, a następnie wróć powoli, bez kołysania ramionami.",
+      "ko": "하이 풀리를 인클라인 벤치 뒤에 배치합니다. 등을 기대고 두 발을 바닥에 둡니다. 짧은 바를 양손으로 잡습니다. 위팔을 앞으로 향하게 하고 팔꿈치를 구부려 바를 얼굴 가까이 가져옵니다. 팔꿈치를 펴 바를 앞으로 밀고, 위팔을 흔들지 않으면서 천천히 돌아옵니다.",
+      "fr": "Placez la poulie haute derrière un banc incliné. Asseyez-vous, le dos appuyé et les deux pieds au sol. Saisissez la barre courte à deux mains. Orientez les bras vers l’avant et fléchissez les coudes pour rapprocher la barre du visage. Tendez les coudes pour avancer la barre, puis revenez lentement en gardant le haut des bras stable."
+    },
+    "instruction_steps": {
+      "en": [
+        "Set the pulley high behind an incline bench. Sit with your back supported and both feet flat.",
+        "Grip the short bar with both hands. Keep your upper arms pointing forward and bend your elbows to bring the bar near your face.",
+        "Extend your elbows to move the bar forward, then return slowly without swinging your upper arms."
+      ],
+      "es": [
+        "Coloca la polea alta detrás de un banco inclinado. Siéntate con la espalda apoyada y ambos pies en el suelo.",
+        "Sujeta la barra corta con ambas manos. Mantén los brazos orientados hacia delante y flexiona los codos para acercar la barra a la cara.",
+        "Extiende los codos para llevar la barra hacia delante y vuelve despacio sin balancear los brazos."
+      ],
+      "it": [
+        "Posiziona la carrucola in alto dietro una panca inclinata. Siediti con la schiena appoggiata e i piedi a terra.",
+        "Afferra la barra corta con entrambe le mani. Tieni la parte superiore delle braccia rivolta in avanti e fletti i gomiti per avvicinare la barra al viso.",
+        "Estendi i gomiti per spostare la barra in avanti, poi torna lentamente senza oscillare con le braccia."
+      ],
+      "tr": [
+        "Yüksek makarayı eğimli sehpanın arkasına konumlandır. Sırtını yasla ve iki ayağını yere bas.",
+        "Kısa barı iki elinle kavra. Üst kolların öne bakarken dirseklerini bükerek barı yüzüne yaklaştır.",
+        "Dirseklerini açarak barı öne götür, ardından üst kollarını sallamadan yavaşça geri dön."
+      ],
+      "ru": [
+        "Установите верхний блок за наклонной скамьёй. Сядьте, опираясь спиной на спинку и поставив обе стопы на пол.",
+        "Возьмите короткую рукоять обеими руками. Направьте плечи вперёд и согните локти, приближая рукоять к лицу.",
+        "Разогните локти, перемещая рукоять вперёд, затем медленно вернитесь, не раскачивая плечи."
+      ],
+      "zh": [
+        "将高位滑轮设在上斜训练凳后方。坐好，背部靠住靠垫，双脚踩实地面。",
+        "双手握住短杆，上臂朝前，屈肘将短杆拉近面部。",
+        "伸肘将短杆向前推出，然后缓慢还原，保持上臂稳定。"
+      ],
+      "hi": [
+        "ऊँची पुली को झुकी हुई बेंच के पीछे रखें। पीठ टिकाकर बैठें और दोनों पैर ज़मीन पर रखें।",
+        "छोटी बार को दोनों हाथों से पकड़ें। ऊपरी बाँहें आगे रखें और कोहनियाँ मोड़कर बार को चेहरे के पास लाएँ।",
+        "कोहनियाँ सीधी करके बार को आगे ले जाएँ, फिर ऊपरी बाँहें हिलाए बिना धीरे-धीरे लौटें।"
+      ],
+      "pl": [
+        "Ustaw górny wyciąg za ławką skośną. Usiądź z podpartymi plecami i oprzyj obie stopy o podłogę.",
+        "Chwyć krótki drążek obiema rękami. Skieruj ramiona do przodu i zegnij łokcie, zbliżając drążek do twarzy.",
+        "Wyprostuj łokcie, przesuwając drążek do przodu, a następnie wróć powoli, bez kołysania ramionami."
+      ],
+      "ko": [
+        "하이 풀리를 인클라인 벤치 뒤에 배치합니다. 등을 기대고 두 발을 바닥에 둡니다.",
+        "짧은 바를 양손으로 잡습니다. 위팔을 앞으로 향하게 하고 팔꿈치를 구부려 바를 얼굴 가까이 가져옵니다.",
+        "팔꿈치를 펴 바를 앞으로 밀고, 위팔을 흔들지 않으면서 천천히 돌아옵니다."
+      ],
+      "fr": [
+        "Placez la poulie haute derrière un banc incliné. Asseyez-vous, le dos appuyé et les deux pieds au sol.",
+        "Saisissez la barre courte à deux mains. Orientez les bras vers l’avant et fléchissez les coudes pour rapprocher la barre du visage.",
+        "Tendez les coudes pour avancer la barre, puis revenez lentement en gardant le haut des bras stable."
+      ]
+    },
+    "muscle_group": "shoulders",
+    "secondary_muscles": [
+      "shoulders"
+    ],
+    "target": "triceps",
+    "image": "images/9001-mocap.jpg",
+    "gif_url": "3D Models/gifs/9001.gif",
+    "media_id": "mocap-9001",
+    "created_at": "2026-11-30T12:00:00+00:00",
+    "attribution": "Referencia de vídeo aportada para este ejercicio. Animación generada para 3D Models.",
+    "original_gif_url": "videos/9001-referencia.gif",
+    "mp4_url": "3D Models/mp4/9001.mp4",
+    "model_url": "3D Models/index.html#9001"
+  },
+  {
+    "id": "9002",
+    "name": "vertical machine hip thrust",
+    "category": "upper legs",
+    "body_part": "upper legs",
+    "equipment": "leverage machine",
+    "instructions": {
+      "en": "Place both feet on the platform, hold the vertical handles and position the pad in front of your pelvis. Drive your hips forward and up by squeezing your glutes. Keep your feet planted and use the handles for balance. Lower your hips under control to return to the starting position.",
+      "es": "Apoya los pies en la plataforma, sujeta los agarres verticales y coloca el rodillo delante de la pelvis. Lleva la cadera hacia delante y arriba contrayendo los glúteos. Mantén los pies apoyados y usa los agarres para estabilizarte. Baja la cadera de forma controlada hasta volver a la posición inicial.",
+      "it": "Appoggia i piedi sulla pedana, afferra le maniglie verticali e posiziona il cuscinetto davanti al bacino. Spingi il bacino in avanti e verso l’alto contraendo i glutei. Tieni i piedi appoggiati e usa le maniglie per mantenere l’equilibrio. Abbassa il bacino lentamente fino alla posizione iniziale.",
+      "tr": "Ayaklarını platforma bas, dikey tutamakları tut ve pedi leğen kemiğinin önüne yerleştir. Kalça kaslarını sıkarak kalçanı öne ve yukarı it. Ayaklarını sabit tut ve denge için tutamakları kullan. Kalçanı kontrollü biçimde başlangıç konumuna indir.",
+      "ru": "Поставьте стопы на платформу, возьмитесь за вертикальные рукоятки и расположите валик перед тазом. Напрягите ягодицы и направьте таз вперёд и вверх. Сохраняйте опору на стопы и держитесь за рукоятки для равновесия. Плавно опустите таз в исходное положение.",
+      "zh": "双脚踩在踏板上，扶住竖直把手，将垫辊置于骨盆前方。 收紧臀肌，将髋部向前上方推。保持双脚踩实，双手扶把维持平衡。 控制髋部下落，回到起始位置。",
+      "hi": "दोनों पैर प्लेटफ़ॉर्म पर रखें, सीधे हैंडल पकड़ें और पैड को श्रोणि के सामने रखें। नितंबों की मांसपेशियों को कसकर कूल्हों को आगे और ऊपर धकेलें। पैर टिकाए रखें और संतुलन के लिए हैंडल पकड़ें। कूल्हों को नियंत्रित ढंग से शुरुआती स्थिति में नीचे लाएँ।",
+      "pl": "Oprzyj stopy na platformie, chwyć pionowe uchwyty i ustaw wałek przed miednicą. Napnij pośladki i wypchnij biodra do przodu oraz w górę. Oprzyj stopy na platformie i trzymaj uchwyty dla równowagi. Opuść biodra w kontrolowany sposób do pozycji wyjściowej.",
+      "ko": "발을 발판에 올리고 수직 손잡이를 잡은 뒤 패드를 골반 앞에 둡니다. 엉덩이 근육에 힘을 주어 골반을 앞쪽 위로 밀어 올립니다. 발은 발판에 고정하고 손잡이로 균형을 잡습니다. 골반을 천천히 내려 시작 자세로 돌아갑니다.",
+      "fr": "Posez les pieds sur la plateforme, tenez les poignées verticales et placez le rouleau devant le bassin. Contractez les fessiers pour pousser le bassin vers l’avant et vers le haut. Gardez les pieds en appui et utilisez les poignées pour vous stabiliser. Redescendez le bassin de façon contrôlée jusqu’à la position initiale."
+    },
+    "instruction_steps": {
+      "en": [
+        "Place both feet on the platform, hold the vertical handles and position the pad in front of your pelvis.",
+        "Drive your hips forward and up by squeezing your glutes. Keep your feet planted and use the handles for balance.",
+        "Lower your hips under control to return to the starting position."
+      ],
+      "es": [
+        "Apoya los pies en la plataforma, sujeta los agarres verticales y coloca el rodillo delante de la pelvis.",
+        "Lleva la cadera hacia delante y arriba contrayendo los glúteos. Mantén los pies apoyados y usa los agarres para estabilizarte.",
+        "Baja la cadera de forma controlada hasta volver a la posición inicial."
+      ],
+      "it": [
+        "Appoggia i piedi sulla pedana, afferra le maniglie verticali e posiziona il cuscinetto davanti al bacino.",
+        "Spingi il bacino in avanti e verso l’alto contraendo i glutei. Tieni i piedi appoggiati e usa le maniglie per mantenere l’equilibrio.",
+        "Abbassa il bacino lentamente fino alla posizione iniziale."
+      ],
+      "tr": [
+        "Ayaklarını platforma bas, dikey tutamakları tut ve pedi leğen kemiğinin önüne yerleştir.",
+        "Kalça kaslarını sıkarak kalçanı öne ve yukarı it. Ayaklarını sabit tut ve denge için tutamakları kullan.",
+        "Kalçanı kontrollü biçimde başlangıç konumuna indir."
+      ],
+      "ru": [
+        "Поставьте стопы на платформу, возьмитесь за вертикальные рукоятки и расположите валик перед тазом.",
+        "Напрягите ягодицы и направьте таз вперёд и вверх. Сохраняйте опору на стопы и держитесь за рукоятки для равновесия.",
+        "Плавно опустите таз в исходное положение."
+      ],
+      "zh": [
+        "双脚踩在踏板上，扶住竖直把手，将垫辊置于骨盆前方。",
+        "收紧臀肌，将髋部向前上方推。保持双脚踩实，双手扶把维持平衡。",
+        "控制髋部下落，回到起始位置。"
+      ],
+      "hi": [
+        "दोनों पैर प्लेटफ़ॉर्म पर रखें, सीधे हैंडल पकड़ें और पैड को श्रोणि के सामने रखें।",
+        "नितंबों की मांसपेशियों को कसकर कूल्हों को आगे और ऊपर धकेलें। पैर टिकाए रखें और संतुलन के लिए हैंडल पकड़ें।",
+        "कूल्हों को नियंत्रित ढंग से शुरुआती स्थिति में नीचे लाएँ।"
+      ],
+      "pl": [
+        "Oprzyj stopy na platformie, chwyć pionowe uchwyty i ustaw wałek przed miednicą.",
+        "Napnij pośladki i wypchnij biodra do przodu oraz w górę. Oprzyj stopy na platformie i trzymaj uchwyty dla równowagi.",
+        "Opuść biodra w kontrolowany sposób do pozycji wyjściowej."
+      ],
+      "ko": [
+        "발을 발판에 올리고 수직 손잡이를 잡은 뒤 패드를 골반 앞에 둡니다.",
+        "엉덩이 근육에 힘을 주어 골반을 앞쪽 위로 밀어 올립니다. 발은 발판에 고정하고 손잡이로 균형을 잡습니다.",
+        "골반을 천천히 내려 시작 자세로 돌아갑니다."
+      ],
+      "fr": [
+        "Posez les pieds sur la plateforme, tenez les poignées verticales et placez le rouleau devant le bassin.",
+        "Contractez les fessiers pour pousser le bassin vers l’avant et vers le haut. Gardez les pieds en appui et utilisez les poignées pour vous stabiliser.",
+        "Redescendez le bassin de façon contrôlée jusqu’à la position initiale."
+      ]
+    },
+    "muscle_group": "hamstrings",
+    "secondary_muscles": [
+      "hamstrings",
+      "quadriceps"
+    ],
+    "target": "glutes",
+    "image": "images/9002-mocap.jpg",
+    "gif_url": "3D Models/gifs/9002.gif",
+    "media_id": "mocap-9002",
+    "created_at": "2026-11-30T12:40:00+00:00",
+    "attribution": "Referencia de vídeo aportada para este ejercicio. Animación generada para 3D Models.",
+    "original_gif_url": "videos/9002-referencia.gif",
+    "mp4_url": "3D Models/mp4/9002.mp4",
+    "model_url": "3D Models/index.html#9002"
+  },
+  {
+    "id": "9003",
+    "name": "standing crossed cable reverse fly",
+    "category": "shoulders",
+    "body_part": "shoulders",
+    "equipment": "cable",
+    "target": "delts",
+    "muscle_group": "trapezius",
+    "secondary_muscles": [
+      "trapezius",
+      "rhomboids"
+    ],
+    "instruction_steps": {
+      "en": [
+        "Stand facing the high pulleys and take each opposite handle so the cables cross.",
+        "With softly bent elbows, open your arms out to the sides near shoulder height.",
+        "Return the handles to the front slowly, keeping your torso steady."
+      ],
+      "es": [
+        "Colócate de pie frente a las poleas altas y toma el agarre del lado opuesto con cada mano para cruzar los cables.",
+        "Con los codos ligeramente flexionados, abre los brazos hacia los lados cerca de la altura de los hombros.",
+        "Vuelve despacio con los agarres al frente y mantén el torso estable."
+      ],
+      "it": [
+        "Mettiti in piedi di fronte alle pulegge alte e afferra con ogni mano la maniglia opposta, incrociando i cavi.",
+        "Tieni i gomiti leggermente piegati e apri le braccia ai lati all’altezza delle spalle.",
+        "Riporta lentamente le maniglie in avanti senza muovere il busto."
+      ],
+      "tr": [
+        "Yüksek makaralara dön ve kablolar çapraz olacak şekilde karşı taraftaki tutamakları tut.",
+        "Dirseklerini hafif bükerek kollarını omuz hizasına yakın şekilde iki yana aç.",
+        "Gövdeni sabit tutarak tutamakları yavaşça öne getir."
+      ],
+      "ru": [
+        "Встаньте лицом к верхним блокам и возьмите противоположные рукоятки, скрестив тросы.",
+        "Слегка согните локти и разведите руки в стороны примерно на уровне плеч.",
+        "Плавно верните рукоятки вперёд, сохраняя корпус неподвижным."
+      ],
+      "zh": [
+        "面向高位滑轮站立，双手分别握住对侧把手，让拉索交叉。",
+        "肘部微屈，将双臂向两侧打开至接近肩高。",
+        "保持躯干稳定，慢慢将把手带回前方。"
+      ],
+      "hi": [
+        "ऊँची पुलियों की ओर खड़े हों और विपरीत हैंडल पकड़ें ताकि केबल आपस में क्रॉस हों।",
+        "कोहनियाँ हल्की मोड़कर बाँहों को कंधों की ऊँचाई के पास दोनों ओर खोलें।",
+        "धड़ स्थिर रखते हुए हैंडल धीरे-धीरे सामने लाएँ।"
+      ],
+      "pl": [
+        "Stań przodem do górnych wyciągów i chwyć przeciwległe uchwyty, aby linki się skrzyżowały.",
+        "Lekko ugnij łokcie i rozłóż ręce na boki mniej więcej na wysokości barków.",
+        "Powoli przenieś uchwyty z powrotem do przodu, utrzymując tułów nieruchomo."
+      ],
+      "ko": [
+        "높은 풀리를 마주 보고 서서 양손으로 반대쪽 손잡이를 잡아 케이블을 교차시킵니다.",
+        "팔꿈치를 살짝 굽힌 채 양팔을 어깨 높이 부근에서 옆으로 벌립니다.",
+        "몸통을 고정하고 손잡이를 천천히 앞으로 되돌립니다."
+      ],
+      "fr": [
+        "Placez-vous face aux poulies hautes et saisissez les poignées opposées pour croiser les câbles.",
+        "Gardez les coudes légèrement fléchis et ouvrez les bras sur les côtés, près de la hauteur des épaules.",
+        "Ramenez lentement les poignées devant vous en gardant le buste stable."
+      ]
+    },
+    "instructions": {
+      "en": "Stand facing the high pulleys and take each opposite handle so the cables cross. With softly bent elbows, open your arms out to the sides near shoulder height. Return the handles to the front slowly, keeping your torso steady.",
+      "es": "Colócate de pie frente a las poleas altas y toma el agarre del lado opuesto con cada mano para cruzar los cables. Con los codos ligeramente flexionados, abre los brazos hacia los lados cerca de la altura de los hombros. Vuelve despacio con los agarres al frente y mantén el torso estable.",
+      "it": "Mettiti in piedi di fronte alle pulegge alte e afferra con ogni mano la maniglia opposta, incrociando i cavi. Tieni i gomiti leggermente piegati e apri le braccia ai lati all’altezza delle spalle. Riporta lentamente le maniglie in avanti senza muovere il busto.",
+      "tr": "Yüksek makaralara dön ve kablolar çapraz olacak şekilde karşı taraftaki tutamakları tut. Dirseklerini hafif bükerek kollarını omuz hizasına yakın şekilde iki yana aç. Gövdeni sabit tutarak tutamakları yavaşça öne getir.",
+      "ru": "Встаньте лицом к верхним блокам и возьмите противоположные рукоятки, скрестив тросы. Слегка согните локти и разведите руки в стороны примерно на уровне плеч. Плавно верните рукоятки вперёд, сохраняя корпус неподвижным.",
+      "zh": "面向高位滑轮站立，双手分别握住对侧把手，让拉索交叉。 肘部微屈，将双臂向两侧打开至接近肩高。 保持躯干稳定，慢慢将把手带回前方。",
+      "hi": "ऊँची पुलियों की ओर खड़े हों और विपरीत हैंडल पकड़ें ताकि केबल आपस में क्रॉस हों। कोहनियाँ हल्की मोड़कर बाँहों को कंधों की ऊँचाई के पास दोनों ओर खोलें। धड़ स्थिर रखते हुए हैंडल धीरे-धीरे सामने लाएँ।",
+      "pl": "Stań przodem do górnych wyciągów i chwyć przeciwległe uchwyty, aby linki się skrzyżowały. Lekko ugnij łokcie i rozłóż ręce na boki mniej więcej na wysokości barków. Powoli przenieś uchwyty z powrotem do przodu, utrzymując tułów nieruchomo.",
+      "ko": "높은 풀리를 마주 보고 서서 양손으로 반대쪽 손잡이를 잡아 케이블을 교차시킵니다. 팔꿈치를 살짝 굽힌 채 양팔을 어깨 높이 부근에서 옆으로 벌립니다. 몸통을 고정하고 손잡이를 천천히 앞으로 되돌립니다.",
+      "fr": "Placez-vous face aux poulies hautes et saisissez les poignées opposées pour croiser les câbles. Gardez les coudes légèrement fléchis et ouvrez les bras sur les côtés, près de la hauteur des épaules. Ramenez lentement les poignées devant vous en gardant le buste stable."
+    },
+    "image": "images/9003-mocap.jpg",
+    "gif_url": "3D Models/gifs/9003.gif",
+    "media_id": "mocap-9003",
+    "created_at": "2026-11-30T12:44:00+00:00",
+    "attribution": "Referencia: BETWEEN IRONS fitnes club · https://www.youtube.com/shorts/eVWaq9YHbTQ",
+    "original_gif_url": "videos/9003-referencia.gif",
+    "mp4_url": "3D Models/mp4/9003.mp4",
+    "model_url": "3D Models/index.html#9003"
   }
 ]

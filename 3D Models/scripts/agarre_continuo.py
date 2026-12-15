@@ -103,7 +103,9 @@ def solve_cycle(rig, doc, fps):
         n = "Antebrazo" + s
         fore.append((rig.names.index(n), unit(rig.t[n] - rig.h[n])))
     bones = [rig.pose(*f, doc) for f in frames]
-    if doc["equipment"] == "body weight" and doc["id"] != "1689":
+    if doc.get("perfil_video") in {"inclinado", "hip-thrust-vertical", "apertura-inversa"} or (
+        doc["equipment"] == "body weight" and doc["id"] != "1689"
+    ):
         return bones
     if doc["id"] in MAQUINAS:
         return bones

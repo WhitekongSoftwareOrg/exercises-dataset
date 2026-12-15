@@ -39,3 +39,51 @@ El visor y el render por lotes usan [modelo.npz](assets/modelo.npz). Para recons
 Para incorporar otro ejercicio, localiza su ID en [exercises.json](../data/exercises.json) y añade el ID y el título a [seleccion.tsv](scripts/seleccion.tsv), separados por un tabulador. Revisa su familia de movimiento, agarres y apoyos en [perfiles.py](scripts/perfiles.py) y [movimiento.py](scripts/movimiento.py). Las máquinas también usan [maquinas.py](scripts/maquinas.py) y [bastidores.py](scripts/bastidores.py). Genera primero en una salida aparte y compara el ciclo con el GIF original. Los fotogramas entre las posturas observadas se estiman con el rig.
 
 [Comprobación.csv](Comprobaci%C3%B3n.csv) reúne las medidas del vídeo, el movimiento y la referencia. [Revisión de deformaciones.csv](Revisi%C3%B3n%20de%20deformaciones.csv) señala intervalos de compresión o estiramiento para inspección visual. Consulta también la [procedencia de los recursos](../NOTICE.md).
+
+## Importar un vídeo de perfil
+
+El [ejercicio 9001](index.html#9001) usa una repetición del vídeo aportado. Se tomó el intervalo de 1 a 4,75 segundos y se recortó un área de 860 × 850 píxeles desde `(120, 530)` en la toma vertical. El archivo [Blender](blender/9001.blend) incluye la acción del personaje y el equipo animado.
+
+Desde la raíz del repositorio, en Linux con Blender 5.2, FFmpeg y EGL, se puede repetir la captura con estos comandos. La versión de MediaPipe indicada es la que se probó para esta importación.
+
+```bash
+python3.12 -m venv .venv
+.venv/bin/pip install 'mediapipe==0.10.32' scipy pillow moderngl glcontext
+
+.venv/bin/python '3D Models/scripts/detectar_video.py' /ruta/al/video.mp4 \
+  --id 9001 --nombre 'incline seated cable triceps extension' --equipo cable \
+  --inicio 1 --fin 4.75 --recorte 120 530 860 850 --lado-visible derecho \
+  --perfil inclinado --referencia videos/9001-referencia.gif \
+  --salida '3D Models/poses/9001.json'
+
+.venv/bin/python '3D Models/scripts/generar_lote.py' --ids 9001 --blender-datos /tmp/9001-pista.json
+
+blender -b '3D Models/assets/3D Models.blend' --python-exit-code 1 \
+  --python '3D Models/scripts/exportar_blender.py' -- \
+  /tmp/9001-pista.json '3D Models/blender/9001.blend'
+
+.venv/bin/python '3D Models/scripts/verificar_lote.py' --ids 9001
+.venv/bin/python '3D Models/scripts/actualizar_coleccion.py'
+```
+
+Para otro ejercicio, asigna un ID libre, añade su nombre a `scripts/seleccion.tsv` y registra su ficha en el JSON con la ruta a la referencia y una miniatura de 180 × 180. El archivo de poses registra los 33 puntos y la confianza para cada muestra, el intervalo y el recorte. El perfil `inclinado` se diseñó para extensiones bilaterales de codo sobre banco inclinado vistas de lado. Mantiene el apoyo de piernas, suaviza la rotación del antebrazo visible y reconstruye el brazo ocluido por simetría. La flexión de muñeca se estima con los puntos del índice y del meñique, y los nudillos se alinean con la barra para mantener el agarre prono. Para otros movimientos se puede reutilizar la detección y definir un perfil de retargeting apropiado.
+
+El [ejercicio 9002](index.html#9002) es un hip thrust vertical en máquina. Para regenerarlo, cambia el identificador y las rutas de salida a `9002` y sustituye los argumentos de captura por los siguientes:
+
+```bash
+--id 9002 --nombre 'vertical machine hip thrust' --equipo 'leverage machine' \
+  --inicio 20.5 --fin 25.5 --pre-roll 2.5 --recorte 140 330 775 1160 \
+  --lado-visible derecho --perfil hip-thrust-vertical
+```
+
+El perfil fija ambos pies en la plataforma y las manos en los agarres verticales, con los pulgares hacia arriba. El ascenso y el avance de la pelvis en la toma lateral marcan la fase de la repetición. La flexión de rodillas se reduce de forma gradual hasta el punto más alto y el rodillo acompaña a la pelvis.
+
+El [ejercicio 9003](index.html#9003) reconstruye una apertura inversa con poleas cruzadas a partir del [Short de BETWEEN IRONS fitnes club](https://www.youtube.com/shorts/eVWaq9YHbTQ). Para regenerarlo desde una copia local del vídeo, usa el mismo flujo con las rutas de salida de `9003` y estos argumentos de captura:
+
+```bash
+--id 9003 --nombre 'standing crossed cable reverse fly' --equipo cable \
+  --inicio 0.42 --fin 4.5 --recorte 15 350 580 485 --perfil apertura-inversa \
+  --fuente-url 'https://www.youtube.com/shorts/eVWaq9YHbTQ' --credito 'BETWEEN IRONS fitnes club'
+```
+
+El perfil reconstruye por separado los segmentos hombro–codo y codo–muñeca de cada brazo. Usa los puntos 3D para el plano horizontal y la imagen para la elevación. Las poleas quedan por encima de la cabeza y cada cable se une al agarre de la mano contraria.

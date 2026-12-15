@@ -127,6 +127,17 @@ def main():
             target = folder / (code + ".json")
             digest = hashlib.sha256(path.read_bytes()).hexdigest()
             old = json.loads(target.read_text("utf8")) if target.exists() else {}
+            canonical = OUTPUT / "poses" / target.name
+            if not old and canonical != target.resolve() and canonical.is_file():
+                saved = json.loads(canonical.read_text("utf8"))
+                if saved.get("captura"):
+                    old = saved
+            if old.get("captura"):
+                if old["sha256"] != digest:
+                    raise ValueError(f"{code}: vuelve a extraer la captura con detectar_video.py")
+                if not target.exists():
+                    target.write_text(json.dumps(old, separators=(",", ":")), encoding="utf8")
+                continue
             if old.get("sha256") == digest and old.get("hand_version") == 2:
                 continue
             frames = []

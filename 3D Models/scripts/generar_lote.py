@@ -17,9 +17,9 @@ from scipy.spatial.transform import Rotation as R
 
 from agarre_continuo import solve_cycle
 from auditar_giros import tracks as unpack_track
-from bastidores import apparatus, barra_peso_muerto
+from bastidores import apparatus, maquina_hip_thrust, banco_polea, barra_peso_muerto, poleas_cruzadas
 from correctivo_hombros import corregir
-from escena import BGFRAG, BGVERT, FRAG, VERT, bounds, mesh, palette
+from escena import BGFRAG, BGVERT, FRAG, VERT, PROPS, bounds, mesh, palette
 from maquinas import MAQUINAS
 from movimiento import Rig, unit
 
@@ -75,7 +75,7 @@ def geometry_bytes(vertices, indices):
 
 class Studio:
     def __init__(self, asset, folder):
-        self.ctx = ctx = gl.create_standalone_context()
+        self.ctx = ctx = gl.create_standalone_context(backend="egl") if os.name == "posix" else gl.create_standalone_context()
         self.fb = ctx.simple_framebuffer(SIZE)
         self.draw_fb = (
             ctx.simple_framebuffer(SIZE, samples=min(4, ctx.max_samples))
@@ -197,11 +197,25 @@ class Studio:
         ).transpose(Image.Transpose.FLIP_TOP_BOTTOM)
 
 
-def label(title, code, equip):
+def reference_size(size, captured):
+    if not captured:
+        return size
+    width, height = size
+    factor = min(206 * SCALE / width, 190 * SCALE / height)
+    return round(width * factor), round(height * factor)
+
+
+def label(title, code, attribution):
     fonts = Path(os.environ.get("WINDIR", "C:/Windows")) / "Fonts"
 
     def font(n, size):
-        return ImageFont.truetype(str(fonts / n), size * SCALE)
+        font_path = fonts / n
+        if not font_path.is_file():
+            font_path = "LiberationSans-Bold.ttf" if n == "segoeuib.ttf" else "LiberationSans-Regular.ttf"
+        try:
+            return ImageFont.truetype(str(font_path), size * SCALE)
+        except OSError:
+            return ImageFont.load_default(size * SCALE)
 
     body = Image.new("RGB", scaled(250, 480), "#191b1f")
     d = ImageDraw.Draw(body)
@@ -237,16 +251,17 @@ def label(title, code, equip):
     )
     d.text(
         scaled(22, 434),
-        "© Gym visual · gymvisual.com",
+        attribution,
         font=font("segoeui.ttf", 13),
         fill="#b7b3ad",
     )
     return body
 
 
-def process(code, title, studio, rig, asset, out, folder):
+def process(code, title, studio, rig, asset, out, folder, blender_datos=None):
     doc = json.loads((out / "poses" / (code + ".json")).read_text("utf8"))
-    pals = np.array([palette(*pose) for pose in solve_cycle(rig, doc, FPS)])
+    motion = solve_cycle(rig, doc, FPS)
+    pals = np.array([palette(*pose) for pose in motion])
     if (
         not np.isfinite(pals).all()
         or np.ptp(pals[:, 0, : len(rig.names)], axis=0).max() < 0.005
@@ -285,9 +300,22 @@ def process(code, title, studio, rig, asset, out, folder):
     if code in {"0032", "0043", "0662"}:
         eye = [0.90, -0.74, 0.21] if code != "0662" else [-0.80, -0.59, 0.16]
     machine_id = None
-    if code in MAQUINAS or code == "0032":
+    incline = doc.get("perfil_video") == "inclinado"
+    supported = doc.get("perfil_video") == "hip-thrust-vertical"
+    fly = doc.get("perfil_video") == "apertura-inversa"
+    custom = incline or supported or fly
+    if code in MAQUINAS or code == "0032" or custom:
         q, shift = unpack_track(pals)
-        if code == "0032":
+        if incline:
+            machine_id = "maquina-" + code
+            geometry = banco_polea(rig, **doc["aparato_video"])
+        elif fly:
+            machine_id = "maquina-" + code
+            geometry = poleas_cruzadas(rig)
+        elif supported:
+            machine_id = "maquina-" + code
+            geometry = maquina_hip_thrust(rig)
+        elif code == "0032":
             machine_id = "barra-" + code
             radius = shift[:, len(rig.names), 2].min() + 0.952
             geometry = barra_peso_muerto(rig, radius)
@@ -316,7 +344,7 @@ def process(code, title, studio, rig, asset, out, folder):
         )
         lo = np.minimum(body.min(0), surface.min(0))
         hi = np.maximum(body.max(0), surface.max(0))
-        eye = {
+        eye = [-0.25, -1.0, 0.12] if fly else [-1.0, -0.21, 0.12] if custom else {
             "0032": [0.95, -0.55, 0.23],
             "0585": [0.91, -0.73, 0.21],
             "0576": [0.75, -1, 0.21],
@@ -326,15 +354,50 @@ def process(code, title, studio, rig, asset, out, folder):
     else:
         studio.set_machine(None)
     cam = camera(eye, lo, hi)
-    label_panel = label(title, code, doc["equipment"])
+    if blender_datos:
+        transforms = []
+        for rot, shift, _ in motion:
+            mat = np.repeat(np.eye(4)[None], len(rig.names), axis=0)
+            mat[:, :3, :3] = R.from_quat([r.as_quat() for r in rot]).as_matrix()
+            mat[:, :3, 3] = shift
+            transforms.append(mat)
+        props = None
+        if custom:
+            v, idx = geometry
+            props = {
+                "name": "Poleas cruzadas" if fly else "Máquina de hip thrust vertical" if supported else "Banco y polea",
+                "vertices": v[:, :3].tolist(), "triangles": idx.reshape(-1, 3).tolist(),
+                "slots": (v[:, 9] - len(rig.names)).astype(int).tolist(),
+                "materials": v[idx.reshape(-1, 3)[:, 0], 8].astype(int).tolist(),
+                "motion": {
+                    int(slot): [
+                        {
+                            "shift": np.asarray(fixed[PROPS[slot]][0]).tolist(),
+                            "rotation": fixed[PROPS[slot]][1].as_matrix().tolist(),
+                        }
+                        for _, _, fixed in motion
+                    ]
+                    for slot in sorted(set(v[:, 9].astype(int) - len(rig.names)) - {0})
+                },
+            }
+        blender_datos.parent.mkdir(parents=True, exist_ok=True)
+        blender_datos.write_text(json.dumps({
+            "id": code, "title": title, "fps": FPS, "names": rig.names,
+            "frames": np.round(transforms, 6).tolist(), "props": props,
+            "camera": {k: np.asarray(v).tolist() for k, v in cam.items()},
+        }), encoding="utf8")
+    label_panel = label(title, code, doc.get("credito") or ("Vídeo aportado" if doc.get("captura") else "© Gym visual · gymvisual.com"))
     gif = []
     ref = ROOT / doc["source"]
     with Image.open(ref) as im:
         for i in range(im.n_frames):
             im.seek(i)
-            gif.append(
-                im.convert("RGB")
-            )
+            frame = im.convert("RGB")
+            if doc.get("captura"):
+                frame = frame.resize(reference_size(frame.size, True), Image.Resampling.LANCZOS)
+            gif.append(frame)
+    if len(gif) != len(doc["ms"]):
+        raise ValueError(f"{code}: los tiempos registrados no coinciden con el GIF")
     movie = out / "mp4" / (code + ".mp4")
     tmp = movie.with_suffix(".part.mp4")
     timing = np.cumsum(doc["ms"])
@@ -438,6 +501,10 @@ def process(code, title, studio, rig, asset, out, folder):
         "cam": {k: np.asarray(v).tolist() for k, v in cam.items()},
         "anclas": len(doc["poses"]),
         "palmas": sum(h is not None for a in doc["poses"] for h in a["hands"]),
+        **({"referenciaAportada": True} if doc.get("captura") else {}),
+        **({"credito": doc["credito"], "fuenteUrl": doc["fuente_url"]} if doc.get("fuente_url") else {}),
+        **({"blender": f"blender/{code}.blend"}
+           if blender_datos or (out / "blender" / f"{code}.blend").is_file() else {}),
     }
 
 
@@ -445,7 +512,10 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--salida", type=Path, default=OUT)
     ap.add_argument("--ids", nargs="+")
+    ap.add_argument("--blender-datos", type=Path, help="Exporta las matrices de una captura para Blender")
     args = ap.parse_args()
+    if args.blender_datos and len(args.ids or []) != 1:
+        ap.error("--blender-datos requiere un único ID")
     out = args.salida
     folder = out / "visor"
     folder.mkdir(exist_ok=True, parents=True)
@@ -469,7 +539,7 @@ def main():
         }
     )
     for code in args.ids or selected:
-        rows[code] = process(code, selected[code], studio, rig, asset, out, folder)
+        rows[code] = process(code, selected[code], studio, rig, asset, out, folder, args.blender_datos)
         temp = catalog.with_suffix(".tmp")
         temp.write_text(
             "const catalogo="

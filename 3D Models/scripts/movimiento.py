@@ -67,6 +67,19 @@ def ik(origin, target, pole, l1, l2):
 
 
 def timeline(doc, fps):
+    if doc.get("perfil_video") == "inclinado":
+        yield from timeline_inclinado(doc, fps)
+        return
+    if doc.get("perfil_video") == "hip-thrust-vertical":
+        from captura_hip_thrust import timeline_hip_thrust
+
+        yield from timeline_hip_thrust(doc, fps)
+        return
+    if doc.get("perfil_video") == "apertura-inversa":
+        from captura_apertura import timeline_apertura
+
+        yield from timeline_apertura(doc, fps)
+        return
     rows = doc["poses"]
     ms = np.array(doc["ms"])
     indices = np.array([a["index"] for a in rows])
@@ -145,6 +158,66 @@ def timeline(doc, fps):
         )
 
 
+def timeline_inclinado(doc, fps):
+    """Reconstruye una extensión bilateral grabada de perfil a partir del brazo visible."""
+    from scipy.ndimage import gaussian_filter1d
+
+    capture = np.asarray([row["body"] for row in doc["poses"]])
+    index = np.asarray([row["index"] for row in doc["poses"]])
+    side = {"izquierdo": 0, "derecho": 1}.get(doc.get("lado_visible"))
+    if side is None:
+        side = int(np.argmax(capture[:, [15, 16], 5].mean(0)))
+    screen = capture[:, :, 3:5]
+    facing = np.sign(np.median(screen[:, 25 + side, 0] - screen[:, 23 + side, 0]))
+    if not facing:
+        raise ValueError("No se puede determinar hacia dónde mira la persona.")
+
+    def direction(start, stop):
+        v = screen[:, stop + side] - screen[:, start + side]
+        return np.arctan2(-v[:, 1], facing * v[:, 0])
+
+    torso = np.median(direction(23, 11))
+    upper = np.median(direction(11, 13))
+    lower = gaussian_filter1d(np.unwrap(direction(13, 15)), 0.9, mode="wrap")
+    count = round(sum(doc["ms"]) * fps / 1000)
+    phases = np.arange(count) * len(doc["ms"]) / count
+    hand_tracks = screen[:, [17 + side, 19 + side]].mean(1) - screen[:, 15 + side]
+    hand_angle = np.arctan2(-hand_tracks[:, 1], facing * hand_tracks[:, 0])
+    fore_angle = direction(13, 15)
+    difference = np.arctan2(np.sin(hand_angle - fore_angle), np.cos(hand_angle - fore_angle))
+    confident = capture[:, [15 + side, 17 + side, 19 + side], 5].min(1) >= 0.65
+    flex = np.zeros(len(index))
+    if confident.any():
+        flex = np.interp(index, index[confident], difference[confident], period=len(doc["ms"]))
+    flex = gaussian_filter1d(np.clip(flex, -np.deg2rad(28), np.deg2rad(28)), 1.1, mode="wrap")
+    flex = np.interp(phases, index, flex, period=len(doc["ms"]))
+    lower = np.interp(phases, index, lower, period=len(doc["ms"]))
+
+    def sagittal(angle):
+        return np.array([0, -np.cos(angle), np.sin(angle)])
+
+    for i, angle in enumerate(lower):
+        p = np.zeros((33, 3))
+        for j, sign in enumerate((1, -1)):
+            p[23 + j] = [sign * 0.09, 0, 0]
+            p[11 + j] = [sign * 0.19, 0, 0] + 0.47 * sagittal(torso)
+            p[13 + j] = p[11 + j] + 0.28 * sagittal(upper)
+            p[15 + j] = p[13 + j] + 0.25 * sagittal(angle)
+            p[19 + j] = p[15 + j] + sagittal(angle + flex[i])
+        yield p, np.zeros((2, 3)), 0, np.zeros(2), i
+
+
+def grip_offset(sign):
+    return np.array([-0.021 * sign, -0.022, -0.078])
+
+
+def support_grip(head, side):
+    index = head["Índice 1" + side]
+    pinky = head["Meñique 1" + side]
+    rest = basis(pinky - index, 0.5 * (index + pinky) - head["Mano" + side])
+    return basis(-Z, -Y) * rest.inv()
+
+
 class Rig:
     def __init__(self, asset):
         self.names = list(asset["names"])
@@ -158,7 +231,10 @@ class Rig:
     def pose(self, p, palms, jump, params, phase, doc, wrist_rotations=None):
         code = doc["id"]
         name = doc["name"]
-        seated = "seated" in name
+        incline = doc.get("perfil_video") == "inclinado"
+        supported = doc.get("perfil_video") == "hip-thrust-vertical"
+        fly = doc.get("perfil_video") == "apertura-inversa"
+        seated = "seated" in name or incline
         bodyweight = doc["equipment"] == "body weight"
         bar = doc["equipment"] == "barbell"
         lower = code in {"0432", "0514", "3221", "0795", "1759"}
@@ -197,7 +273,7 @@ class Rig:
             )
         ) and code not in ALTERNATE | UNILATERAL | {"1689", "3221", "0361", "0388"}
         p = p.copy()
-        if bilateral:
+        if bilateral and not fly:
             mirror = np.array([-1.0, 1.0, 1.0])
             for j in [13, 15]:
                 vec = 0.5 * ((p[j] - p[11]) + (p[j + 1] - p[12]) * mirror)
@@ -210,7 +286,7 @@ class Rig:
             if code in UNILATERAL | {"0795"}
             else basis(across, axis)
         )
-        if code not in {"0432", "0794", "1689", "1759", "0514", "3221"}:
+        if not (incline or supported) and code not in {"0432", "0794", "1689", "1759", "0514", "3221"}:
             torso = mid(I, torso, 0.40)
         bend = float(params.mean())
         if code == "0432":
@@ -234,13 +310,29 @@ class Rig:
             if lower
             else 0.14,
         )
-        if code == "1689":
+        if code == "1689" or incline:
             hiprot = I
         is_machine = code in machine.MAQUINAS
         if is_machine:
             torso = machine.rx(-machine.lean(code))
             hiprot = machine.rx(-0.8 * machine.lean(code)) if code == "0739" else I
         put("Pelvis", None, hiprot)
+        if supported:
+            support_root = p[[23, 24]].mean(0) - head["Pelvis"]
+            # Con el tobillo fijo, la ley de cosenos convierte la flexión
+            # progresiva de rodilla en altura de pelvis para este rig.
+            thigh, shin = "Muslo.L", "Pierna.L"
+            l1 = np.linalg.norm(t[thigh] - h[thigh])
+            l2 = np.linalg.norm(t[shin] - h[shin])
+            angle = np.deg2rad(78 + 86 * params[0] ** 1.35)
+            distance_sq = l1**2 + l2**2 - 2 * l1 * l2 * np.cos(angle)
+            offset = head["Pelvis"] + hiprot.apply(h[thigh] - h["Pelvis"])
+            ankle = p[27]
+            xy = offset[:2] + support_root[:2] - ankle[:2]
+            height_sq = distance_sq - xy @ xy
+            if height_sq <= 0:
+                raise ValueError("La pelvis queda fuera del alcance del apoyo de los pies.")
+            support_root[2] = ankle[2] - offset[2] + np.sqrt(height_sq)
         for n, parent, s in [
             ("Lumbar", "Pelvis", 0.55),
             ("Dorsal", "Lumbar", 0.8),
@@ -253,7 +345,12 @@ class Rig:
         for j, side in enumerate((".L", ".R")):
             a, b, f = "Muslo" + side, "Pierna" + side, "Pie" + side
             sgn = 1 - 2 * j
-            if code == "0377":
+            if supported:
+                origin = head["Pelvis"] + support_root + hiprot.apply(h[a] - h["Pelvis"])
+                knee, ankle = ik(origin, p[27 + j], p[25 + j],
+                                 np.linalg.norm(t[a] - h[a]), np.linalg.norm(t[b] - h[b]))
+                va, vb = knee - origin, ankle - knee
+            elif code == "0377":
                 va = (
                     np.array([sgn * 0.28, -0.14, -0.98])
                     if j == 0
@@ -323,6 +420,8 @@ class Rig:
             root[2] = -0.835 - ankles[:, 2].mean()
         if is_machine:
             root = machine.hip(code) - h["Pelvis"]
+        if supported:
+            root = support_root
         targets = []
         elbows = []
         shoulders = []
@@ -341,7 +440,7 @@ class Rig:
                     else unit(np.array([0.01, -0.35, -0.98]))
                 )
                 lower_arm = unit(np.array([0.03, -0.11, -0.99]))
-            extra = max(0, up[2] + 0.25) * 0.24
+            extra = 0 if incline or fly else max(0, up[2] + 0.25) * 0.24
             if code == "0095":
                 extra = np.deg2rad(15) * params[j]
             if code == "0109":
@@ -413,7 +512,17 @@ class Rig:
                     ]
                 )
                 ell = sh + np.array([sg * 0.17, 0.14, -0.036])
-            elif not bar and not bodyweight:
+            elif supported:
+                rotation = support_grip(h, side)
+                from captura_hip_thrust import GRIP_HALF_WIDTH, GRIP_Y, GRIP_Z
+
+                center = np.array([sg * GRIP_HALF_WIDTH, GRIP_Y, GRIP_Z])
+                end = center - rotation.apply(grip_offset(sg)) - root
+                ell = p[13 + j] - root
+            elif fly:
+                end = sh + p[15 + j] - p[11 + j]
+                ell = sh + p[13 + j] - p[11 + j]
+            elif not incline and not bar and not bodyweight:
                 clearance = ease((0.32 - end[2]) / 0.12) * ease(
                     (0.25 - abs(end[1])) / 0.12
                 )
@@ -433,6 +542,7 @@ class Rig:
             targets = [center + X * width, center - X * width]
         grips = []
         axes = []
+        handle_axes = []
         for j, side in enumerate((".L", ".R")):
             sg = 1 - 2 * j
             a = "Brazo" + side
@@ -465,6 +575,22 @@ class Rig:
             griprot = q[b]
             if wrist_rotations is not None and wrist_rotations[j] is not None:
                 griprot = wrist_rotations[j]
+            if supported:
+                griprot = support_grip(h, side)
+            if fly:
+                index, pinky = h["Índice 1" + side], h["Meñique 1" + side]
+                rest = basis(pinky - index, (index + pinky) * 0.5 - h[hand])
+                grip_basis = basis(sg * np.cross(Z, fore), fore)
+                griprot = grip_basis * rest.inv()
+                handle_axes.append(grip_basis.apply(X))
+            if incline:
+                # Agarre prono: el índice y el meñique delimitan el eje de la barra.
+                # La flexión de muñeca procede de los puntos visibles de la mano.
+                index = h["Índice 1" + side]
+                pinky = h["Meñique 1" + side]
+                rest = basis(pinky - index, 0.5 * (index + pinky) - h[hand])
+                observed = p[19 + j] - p[15 + j]
+                griprot = basis(sg * X, observed) * rest.inv()
             if is_machine:
                 _, griprot = machine.wrist_solution(
                     code, params[j], sg, self, side, basis
@@ -478,6 +604,8 @@ class Rig:
                     angle = (
                         [0.43, 1.0, 1.63] if finger == "Pulgar" else [0.72, 1.72, 2.37]
                     )[k - 1]
+                    if supported:
+                        angle *= 0.18 if finger == "Pulgar" else 0.45
                     put(
                         n,
                         parent,
@@ -489,7 +617,7 @@ class Rig:
                     parent = n
             grips.append(
                 head[hand]
-                + griprot.apply(np.array([-0.021 * sg, -0.022, -0.078]))
+                + griprot.apply(grip_offset(sg))
                 + root
             )
             axes.append(griprot * R.from_rotvec(Z * (np.pi / 2)))
@@ -497,7 +625,7 @@ class Rig:
             # Ajustar los centros de palma al mismo eje, incluso al flexionar las muñecas.
             delta = grips[0] - grips[1]
             fixed["barra"] = (np.mean(grips, axis=0), swing(X, delta))
-        elif not bodyweight:
+        elif not bodyweight and not (incline or supported or fly):
             for j, side in enumerate((".L", ".R")):
                 if (code in UNILATERAL and j != doc["active_side"]) or (
                     code == "0377" and j == 1
@@ -507,16 +635,45 @@ class Rig:
         if code == "0377":
             knee = head["Pierna.R"] + root
             fixed["banco"] = (knee + np.array([0.0, -0.24, -0.072]), I)
-        if seated:
+        if seated and not incline:
             fixed["banco"] = (
                 np.array(
                     [0.0, head["Pelvis"][1] + 0.10, head["Pelvis"][2] + root[2] - 0.137]
                 ),
                 I,
             )
+        if fly:
+            from captura_apertura import CONNECTOR_HEIGHT, pulley_anchor
+
+            fixed["barra"] = (np.zeros(3), I)
+            for j, (handle, cable) in enumerate((("pesa.L", "banco"), ("pesa.R", "base banco"))):
+                axis = handle_axes[j]
+                pull = pulley_anchor(2 * j - 1) - grips[j]
+                # Elevar la anilla sobre los nudillos antes de dirigir el
+                # cable hacia la polea, para librar la muñeca y los dedos.
+                outward = Z + 0.40 * unit(pull)
+                outward -= axis * (axis @ outward)
+                rotation = basis(axis, outward)
+                fixed[handle] = (grips[j], rotation)
+                fixed[cable] = (grips[j] + rotation.apply([0, 0, CONNECTOR_HEIGHT]), I)
+        if supported:
+            pad = head["Pelvis"] + root + [0, -0.17, 0.02]
+            fixed.update({"barra": (np.zeros(3), I), "pesa.L": (pad, I), "pesa.R": (np.zeros(3), I)})
+        if incline:
+            hip = head["Pelvis"] + root
+            anchor = np.array([0.0, 0.63, 0.67])
+            handle = np.mean(grips, axis=0)
+            fixed.update({
+                "barra": (np.zeros(3), I),
+                "pesa.L": (handle, I),
+                "pesa.R": (anchor, I),
+            })
+            doc["aparato_video"] = {
+                "hip": hip, "torso": torso, "anchor": anchor
+            }
         if is_machine:
             fixed = machine.mechanism(code, float(params[0]), self)
-        if "banco" in fixed:
+        if "banco" in fixed and not fly:
             origin = fixed["banco"][0].copy()
             origin[2] = -0.952 + 0.405
             fixed["base banco"] = (origin, I)

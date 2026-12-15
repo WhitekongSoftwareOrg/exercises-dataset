@@ -333,3 +333,71 @@ def apparatus(code, rig):
             center = f + plate_rotation.apply([0, y, 0]) - 0.001 * plate_normal()
             box(center, (0.55, 0.012, 0.003), FRAME, MOVING, plate_rotation)
     return b.finish()
+
+
+def banco_polea(rig, hip, torso, anchor):
+    """Banco inclinado, barra corta y cable de la polea alta."""
+    b = Builder(len(rig.names))
+    seat = hip + [0, -0.05, -0.13]
+    back = hip + torso.apply([0, 0, 0.30]) + [0, 0.052, -0.058]
+    b.box(seat, [0.35, 0.34, 0.065], RUBBER)
+    b.box(back, [0.33, 0.065, 0.63], RUBBER, rot=torso)
+    for y in (seat[1] - 0.17, back[1] + 0.23):
+        foot = np.array([0, y, -0.922])
+        b.beam(seat - [0, 0, 0.045], foot, 0.048)
+        b.box(foot, [0.43, 0.07, 0.045], FRAME)
+    b.beam(seat, back, 0.05)
+    b.beam(anchor + [0, 0.16, -0.015], [0, anchor[1] + 0.16, -0.93], 0.06)
+    b.beam(anchor + [0, 0.16, 0], anchor, 0.043)
+    b.cylinder(anchor + [-0.025, 0, 0], anchor + [0.025, 0, 0], 0.046, CHROME)
+    b.cylinder([-0.23, 0, 0], [0.23, 0, 0], 0.014, CHROME, MOVING)
+    b.cylinder([0, 0, 0], [0, 0.001, 0], 0.004, FRAME, MOVING, LOAD)
+    return b.finish()
+
+
+def maquina_hip_thrust(rig):
+    """Bastidor, apoyos verticales y rodillo que acompaña a la pelvis."""
+    from captura_hip_thrust import GRIP_HALF_WIDTH, GRIP_Y
+
+    b = Builder(len(rig.names))
+    for x in (-0.28, 0.28):
+        b.box([x, -0.20, -0.94], [0.11, 1.40, 0.045], FRAME)
+        b.beam([x, -0.67, -0.93], [x, -0.58, 0.58], 0.075)
+        b.beam([x, -0.58, -0.25], [x, -0.32, -0.20], 0.045)
+    b.box([0, -0.085, -0.935], [0.55, 0.46, 0.055], RUBBER)
+    for x in (-GRIP_HALF_WIDTH, GRIP_HALF_WIDTH):
+        for height in (0.085, 0.38):
+            b.cylinder([x, -0.62, height], [x, GRIP_Y, height], 0.016, FRAME)
+        b.cylinder([x, GRIP_Y, 0.085], [x, GRIP_Y, 0.38], 0.015, RUBBER)
+    b.box([0, -0.65, -0.13], [0.40, 0.14, 1.28], FRAME)
+    b.box([0, 0.44, -0.55], [0.40, 0.31, 0.07], RUBBER)
+    b.beam([0, 0.44, -0.59], [0, 0.50, -0.92], 0.07)
+    b.cylinder([-0.25, 0, 0], [0.25, 0, 0], 0.075, RUBBER, MOVING)
+    for sign in (-1, 1):
+        b.cylinder([sign * 0.25, -0.53, -0.34], [sign * 0.25, 0, 0],
+                   0.023, FRAME, FIXED, MOVING)
+    return b.finish()
+
+
+def poleas_cruzadas(rig):
+    """Cada cable termina en la anilla de un mango redondo de la mano contraria."""
+    from captura_apertura import CONNECTOR_HEIGHT, pulley_anchor
+
+    b = Builder(len(rig.names))
+    for sign, grip_slot, cable_slot in ((-1, MOVING, 3), (1, LOAD, 4)):
+        anchor = pulley_anchor(sign)
+        floor = anchor.copy()
+        floor[2] = -0.93
+        b.beam(floor + [0, -0.08, 0], anchor + [0, -0.08, 0.04], 0.06)
+        b.box(floor, [0.24, 0.32, 0.04], FRAME)
+        b.cylinder(anchor + [0, -0.042, 0], anchor + [0, 0.03, 0], 0.04, CHROME)
+        b.cylinder(anchor, [0, 0, 0], 0.004, CHROME, FIXED, cable_slot)
+
+        b.cylinder([-0.067, 0, 0], [0.067, 0, 0], 0.019, RUBBER, grip_slot)
+        for edge in (-0.069, 0.069):
+            b.cylinder([edge * 0.87, 0, 0], [edge * 1.11, 0, 0], 0.022, CHROME, grip_slot)
+            b.cylinder([edge, 0, 0], [edge, 0, 0.061], 0.007, CHROME, grip_slot)
+            b.cylinder([edge, 0, 0.061], [0, 0, CONNECTOR_HEIGHT], 0.007, CHROME, grip_slot)
+        b.cylinder([0, 0, CONNECTOR_HEIGHT - 0.016], [0, 0, CONNECTOR_HEIGHT],
+                   0.012, CHROME, grip_slot)
+    return b.finish()

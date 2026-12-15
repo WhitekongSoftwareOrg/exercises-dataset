@@ -11,11 +11,11 @@
   <img src="3D%20Models/gifs/0334.gif" width="120" alt="dumbbell lateral raise" />
 </p>
 
-**A comprehensive, ready-to-use fitness exercise dataset with 1,324 exercises — each with an animation GIF, 180×180 thumbnail image, category, body-part, equipment, target and muscle-group data, and step-by-step instructions in 10 languages (English, Spanish, Italian, Turkish, Russian, Chinese, Hindi, Polish, Korean, French).**
+**A comprehensive, ready-to-use fitness exercise dataset with 1,327 exercises — each with an animation GIF, 180×180 thumbnail image, category, body-part, equipment, target and muscle-group data, and step-by-step instructions in 10 languages (English, Spanish, Italian, Turkish, Russian, Chinese, Hindi, Polish, Korean, French).**
 
-[![Exercises](https://img.shields.io/badge/Exercises-1324-blue?style=flat-square)](data/exercises.json)
-[![Animation GIFs](https://img.shields.io/badge/Animation%20GIFs-1324-brightgreen?style=flat-square)](videos/)
-[![Thumbnails](https://img.shields.io/badge/Thumbnails-1324-orange?style=flat-square)](images/)
+[![Exercises](https://img.shields.io/badge/Exercises-1327-blue?style=flat-square)](data/exercises.json)
+[![Animation GIFs](https://img.shields.io/badge/Animation%20GIFs-1327-brightgreen?style=flat-square)](videos/)
+[![Thumbnails](https://img.shields.io/badge/Thumbnails-1327-orange?style=flat-square)](images/)
 [![Languages](https://img.shields.io/badge/Languages-10-green?style=flat-square)](#-overview)
 [![Mobile App](https://img.shields.io/badge/App-LogPress-111111?style=flat-square&logo=react)](https://github.com/hasaneyldrm/logpress-public)
 [![License](https://img.shields.io/badge/License-MIT%20%2B%20media%20terms-blue?style=flat-square)](LICENSE)
@@ -26,7 +26,7 @@
 
 **[Orange Titan](3D%20Models/Orange%20Titan/README.md)** reúne 72 ejercicios interactivos, entre ellos el jalón al pecho sin marca y 71 movimientos de pesos libres. Consulta el [catálogo de vídeos y modelos](3D%20Models/Orange%20Titan/CATALOGO.md) o cruza [el índice JSON](data/orange-titan.json) con las fichas del dataset por `id`.
 
-Este fork conserva los 1.324 GIF originales en `videos/`. Los ejercicios convertidos tienen un GIF 3D por defecto en `data/exercises.json` y enlaces al original, al MP4 y a su modelo interactivo. Los demás siguen mostrando su GIF original.
+Este fork conserva los 1.324 GIF originales de Gym visual en `videos/`. Los ejercicios convertidos tienen un GIF 3D por defecto en `data/exercises.json` y enlaces al original, al MP4 y a su modelo interactivo. Los demás siguen mostrando su GIF original. Los ejercicios [9001](3D%20Models/index.html#9001) [9002](3D%20Models/index.html#9002) y [9003](3D%20Models/index.html#9003) proceden de capturas de vídeo y tienen archivos Blender editables.
 
 [Guía para abrir la galería y generar ejercicios](3D%20Models/README.md) · [GIF nuevos](3D%20Models/gifs) · [Vídeos MP4](3D%20Models/mp4) · [Modelo de Blender y recursos](3D%20Models/assets)
 
@@ -39,8 +39,8 @@ Este fork conserva los 1.324 GIF originales en `videos/`. Los ejercicios convert
 
 **This repository provides:**
 
-- 1,324 exercises with category, body-part, equipment, target and muscle-group data
-- an animation GIF + 180×180 thumbnail for every exercise (media © [Gym visual](https://gymvisual.com/) — see [License](#-license--use))
+- 1,327 exercises with category, body-part, equipment, target and muscle-group data
+- an animation GIF and a 180×180 thumbnail for every exercise. The original Gym visual media is covered by the [media notice](NOTICE.md).
 - step-by-step instructions in 10 languages (🇬🇧 English, 🇪🇸 Spanish, 🇮🇹 Italian, 🇹🇷 Turkish, 🇷🇺 Russian, 🇨🇳 Chinese, 🇮🇳 Hindi, 🇵🇱 Polish, 🇰🇷 Korean, 🇫🇷 French)
 - the interactive browser (`index.html`) and developer setup guide (`setup.html`)
 
@@ -62,7 +62,7 @@ Este fork conserva los 1.324 GIF originales en `videos/`. Los ejercicios convert
 
 ## 🔍 Overview
 
-This dataset is a curated collection of **1,324 fitness exercises** for educational and research purposes. It covers a wide range of muscle groups, equipment types, and exercise categories — making it ideal for:
+This dataset is a curated collection of **1,327 fitness exercises** for educational and research purposes. It covers a wide range of muscle groups, equipment types, and exercise categories — making it ideal for:
 
 - Building fitness or workout planning applications
 - Machine learning projects involving exercise recognition or recommendation
@@ -94,7 +94,7 @@ This repository includes two ready-to-use HTML tools — no server required, jus
 ### `index.html` — Exercise Browser
 
 A fully client-side exercise explorer with:
-- Live search across all 1,324 exercises
+- Live search across all 1,327 exercises
 - Filter by category, equipment, and target muscle
 - Infinite scroll grid
 - Click any card to see full details and instructions in English, Spanish, Italian, Turkish, Russian, Chinese, Hindi, Polish, Korean, or French
@@ -103,7 +103,7 @@ A fully client-side exercise explorer with:
 
 A step-by-step guide for integrating the dataset into your own application:
 
-1. **Database Setup** — `CREATE TABLE` SQL for SQL Server, PostgreSQL, MySQL, and SQLite. Generate a ready-to-run `.sql` file with all 1,324 INSERT statements, built entirely in your browser.
+1. **Database Setup** — `CREATE TABLE` SQL for SQL Server, PostgreSQL, MySQL, and SQLite. Generate a ready-to-run `.sql` file with all 1,327 INSERT statements, built entirely in your browser.
 2. **API Integration** — Copy-paste client code in **JavaScript, Python, C#, Java, PHP, Go, and cURL** showing how to call your backend API. Enter your base URL and all examples update live.
 3. **Ask Your LLM** — A structured prompt (choose your framework + database) that you can paste into ChatGPT, Claude, or Gemini to generate a complete, production-ready REST API in one shot. Supports Express.js, FastAPI, ASP.NET Core, Spring Boot, Laravel, and Gin.
 
@@ -114,10 +114,10 @@ A step-by-step guide for integrating the dataset into your own application:
 ```
 exercises-dataset/
 ├── data/
-│   ├── exercises.json        # Full dataset — 1,324 exercise records (JSON array)
+│   ├── exercises.json        # Full dataset — 1,327 exercise records (JSON array)
 │   └── exercises.schema.json # JSON Schema (2020-12) describing every record
-├── images/                  # 1,324 × 180×180 thumbnails  (© Gym visual)
-├── videos/                  # 1,324 × 180×180 animation GIFs  (© Gym visual)
+├── images/                  # 1,327 × 180×180 thumbnails
+├── videos/                  # Source GIFs, including 1,324 originals by Gym visual
 ├── index.html               # Interactive exercise browser (client-side, no server needed)
 ├── setup.html               # Developer setup guide (DB import + API integration)
 ├── NOTICE.md                # Media attribution & license terms
@@ -126,9 +126,9 @@ exercises-dataset/
 
 ### Key Files
 
-- **`data/exercises.json`** — The primary data file. A JSON array of 1,324 exercise objects with all metadata. `image` / `gif_url` point to the local 180×180 assets, and each record carries an `attribution` field; `media_id` holds the original media reference id.
+- **`data/exercises.json`** — The primary data file. A JSON array of 1,327 exercise objects with all metadata. `image` points to a 180×180 thumbnail and `gif_url` points to the local animation, and each record carries an `attribution` field; `media_id` holds the original media reference id.
 - **`data/exercises.schema.json`** — A [JSON Schema](https://json-schema.org/) (Draft 2020-12) that formally describes every field, its type and constraints. Use it to validate the dataset or your own additions with any standard JSON Schema validator.
-- **`images/`, `videos/`** — 180×180 thumbnails and animation GIFs (© [Gym visual](https://gymvisual.com/), used with permission).
+- **`images/`, `videos/`** — Thumbnails and reference GIFs. The upstream assets are © [Gym visual](https://gymvisual.com/), used with permission.
 - **`index.html`** — Standalone exercise browser. Open directly in any modern browser.
 - **`setup.html`** — Developer guide for DB setup, API integration, and LLM-assisted backend generation.
 - **`LICENSE`, `NOTICE.md`** — MIT (code/data) + the Gym visual media terms.
@@ -139,19 +139,19 @@ exercises-dataset/
 
 | Metric | Count |
 |---|---|
-| Total Exercises | **1,324** |
+| Total Exercises | **1,327** |
 | Instruction Languages | **10** |
 
 ### Exercises by Body Part
 
 | Body Part | Exercise Count |
 |---|---|
-| Upper Arms | 292 |
-| Upper Legs | 227 |
+| Upper Arms | 293 |
+| Upper Legs | 228 |
 | Back | 203 |
 | Waist | 169 |
 | Chest | 163 |
-| Shoulders | 143 |
+| Shoulders | 144 |
 | Lower Legs | 59 |
 | Lower Arms | 37 |
 | Cardio | 29 |
@@ -163,9 +163,9 @@ exercises-dataset/
 |---|---|
 | Body Weight | 325 |
 | Dumbbell | 294 |
-| Cable | 157 |
+| Cable | 159 |
 | Barbell | 154 |
-| Leverage Machine | 81 |
+| Leverage Machine | 82 |
 | Band | 54 |
 | Smith Machine | 48 |
 | Kettlebell | 41 |

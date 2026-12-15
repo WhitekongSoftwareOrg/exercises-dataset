@@ -71,6 +71,12 @@ $("mode").onclick=()=>switchMode(mode==="3D"?"vídeo":"3D");$("pause").onclick=(
 async function select(row){
  const token=++revision;active=row;track=null;play=0;paused=false;$("pause").textContent="Pausar";reset();
  $("title").textContent=row.titulo;$("tag").textContent=row.grupo+" · "+row.id;video.src=row.video;$("mp4").href=row.video;$("ref").href=row.source;$("gif").href=row.gif;
+ $("ref").textContent=row.referenciaAportada?"Abrir referencia del vídeo":"Abrir GIF original";
+ $("credito").hidden=!!row.referenciaAportada;$("credito-video").hidden=!row.referenciaAportada||!!row.fuenteUrl;
+ const source=$("fuente-video");source.hidden=!row.fuenteUrl;
+ if(row.fuenteUrl){source.href=row.fuenteUrl;source.textContent=row.credito;}else source.removeAttribute("href");
+ const blend=$("blend");blend.hidden=!row.blender;
+ if(row.blender)blend.href=row.blender;else blend.removeAttribute("href");
  document.querySelectorAll(".card").forEach(b=>b.setAttribute("aria-pressed",b.dataset.id===row.id));
  try{await startup;
  const key=row.correctivo||null;

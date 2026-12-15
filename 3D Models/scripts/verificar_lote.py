@@ -11,7 +11,7 @@ from PIL import Image
 
 from auditar_deformaciones import informe
 from auditar_giros import audit
-from generar_lote import HERE, OUT, POSTER_SIZE, ROOT, VIDEO_SIZE
+from generar_lote import HERE, OUT, POSTER_SIZE, ROOT, VIDEO_SIZE, reference_size
 
 
 def comprobar_muslos(mesh):
@@ -29,10 +29,15 @@ def comprobar_muslos(mesh):
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--salida", type=Path, default=OUT)
-    out = ap.parse_args().salida
+    ap.add_argument("--ids", nargs="+", help="Verifica estos IDs sin reescribir informes")
+    args = ap.parse_args()
+    out = args.salida
     rows = json.loads(
         (out / "visor/catalogo.js").read_text("utf8").split("=", 1)[1].rstrip(";")
     )
+    if args.ids:
+        by_id = {row["id"]: row for row in rows}
+        rows = [by_id[code] for code in args.ids]
     report = []
     mesh = dict(np.load(HERE.parent / "assets/modelo.npz"))
     comprobar_muslos(mesh)
@@ -64,6 +69,8 @@ def main():
         with Image.open(out / "visor" / (code + ".jpg")) as poster:
             assert poster.size == POSTER_SIZE, code
             poster.verify()
+        with Image.open(ROOT / doc["source"]) as img:
+            width, height = reference_size(img.size, doc.get("captura"))
         raw = subprocess.check_output(
             [
                 "ffmpeg",
@@ -74,7 +81,7 @@ def main():
                 str(path),
                 "-vf",
                 ("split[full][reference];[full]scale=380:240[preview];"
-                 "[reference]crop=180:180:66:693:exact=1,scale=90:90:flags=lanczos,"
+                 f"[reference]crop={width}:{height}:66:693:exact=1,scale=90:90:flags=lanczos,"
                  "pad=90:240:0:0[original];[preview][original]hstack"),
                 "-f",
                 "rawvideo",
@@ -90,15 +97,26 @@ def main():
             for frame in range(gif.n_frames):
                 gif.seek(frame)
                 gif.load()
+        if doc.get("captura"):
+            timing = np.cumsum(doc["ms"])
+            source_indices = np.searchsorted(
+                timing, np.arange(len(clip)) * timing[-1] / len(clip), side="right"
+            )
         anchors = []
         err = []
         with Image.open(ROOT / doc["source"]) as im:
             for a in doc["poses"]:
                 i = a["index"]
                 im.seek(i)
-                at = round(
-                    (sum(doc["ms"][:i]) + 0.1 * doc["ms"][i]) * row["fps"] / 1000
-                ) % len(clip)
+                if doc.get("captura"):
+                    matches = np.flatnonzero(source_indices == i)
+                    if not len(matches):
+                        continue
+                    at = matches[len(matches) // 2]
+                else:
+                    at = round(
+                        (sum(doc["ms"][:i]) + 0.1 * doc["ms"][i]) * row["fps"] / 1000
+                    ) % len(clip)
                 anchors.append(clip[at, :, 125:380].astype("f"))
                 orig = np.asarray(
                     im.convert("RGB").resize((90, 90), Image.Resampling.LANCZOS)
@@ -122,6 +140,10 @@ def main():
                 *audit(row, mesh, out / "visor"),
             ]
         )
+    if args.ids:
+        for row in report:
+            print(f"{row[0]} verificado: {row[3]} fotogramas, error de referencia {row[7]}")
+        return
     tmp = out / "Comprobación.tmp"
     with tmp.open("w", encoding="utf-8-sig", newline="") as f:
         wr = csv.writer(f, delimiter=";")

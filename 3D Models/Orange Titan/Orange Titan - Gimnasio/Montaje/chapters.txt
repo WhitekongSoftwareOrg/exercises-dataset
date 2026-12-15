@@ -1,0 +1,41 @@
+;FFMETADATA1
+[CHAPTER]
+TIMEBASE=1/24
+START=0
+END=120
+title=Jalón al pecho
+[CHAPTER]
+TIMEBASE=1/24
+START=120
+END=252
+title=Ajusta los rodillos
+[CHAPTER]
+TIMEBASE=1/24
+START=252
+END=360
+title=Coloca las manos
+[CHAPTER]
+TIMEBASE=1/24
+START=360
+END=492
+title=Estabiliza el tronco
+[CHAPTER]
+TIMEBASE=1/24
+START=492
+END=612
+title=Baja los codos
+[CHAPTER]
+TIMEBASE=1/24
+START=612
+END=756
+title=Pausa en el pecho
+[CHAPTER]
+TIMEBASE=1/24
+START=756
+END=888
+title=Controla la vuelta
+[CHAPTER]
+TIMEBASE=1/24
+START=888
+END=1044
+title=Repetición completa

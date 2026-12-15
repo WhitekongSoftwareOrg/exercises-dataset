@@ -1,0 +1,9 @@
+Montaje vertical de Orange Titan
+
+Abre el .blend de la carpeta superior para editar la sala, las luces, el personaje y la máquina. La pista de voz está integrada. El vídeo vertical añade las guías y el texto en un segundo paso.
+
+Para repetir el montaje en este equipo, ejecuta bash montar.sh desde esta carpeta. Necesita Blender, FFmpeg, Python 3 con venv y las fuentes Noto Sans Bold y Black. La primera ejecución instala Pillow y NumPy en un entorno local. Genera un MP4 de revisión y conserva el original. No necesita una clave de ElevenLabs.
+
+Para cambiar los textos, edita timing.py y edit.py. Los capítulos y subtítulos se guardan por separado. El montaje toma el audio de narracion.wav. Si lo cambias, actualiza también la pista empaquetada de Blender.
+
+El render reutiliza poses idénticas. Si cambias la iluminación o la sala, renombra la carpeta frames antes de repetir el montaje. Los puntos de las guías y la reutilización de poses en meta.json corresponden a estas cámaras y a esta animación. Si modificas los encuadres o el movimiento, tendrás que actualizar esos datos.

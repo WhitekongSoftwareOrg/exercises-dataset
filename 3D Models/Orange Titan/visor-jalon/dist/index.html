@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#111316"><title>Jalón al pecho · Visor 3D</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="style.css"></head>
+<body>
+<main id="viewer">
+<canvas tabindex="0" aria-label="Escena interactiva de jalón al pecho. Arrastra para girar y usa la rueda para acercarte."></canvas>
+<div class="shade"></div>
+<header><div class="brand"><svg viewBox="0 0 42 42" width="40" height="40" fill="none" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 22v-3m5-4v12m5-17v22m12-22v22m5-17v12m5-8v3M15 21h12" transform="rotate(-35 21 21)"/></svg><div><h1>Jalón al pecho</h1><p>Espalda <span></span> Polea alta</p></div></div>
+<div class="views glass" role="group" aria-label="Vistas de cámara">
+<button data-view="free" aria-pressed="true"><i data-i="cube"></i>Libre</button><button data-view="side">Perfil</button><button data-view="back">Espalda</button><button data-view="front">Frente</button>
+</div>
+<div class="actions"><button id="room" class="glass" aria-pressed="true" title="Mostrar u ocultar el gimnasio" aria-label="Mostrar u ocultar el gimnasio"><i data-i="gym"></i><span>Gimnasio</span></button><button id="help" class="round glass" title="Controles" aria-label="Controles"><i data-i="help"></i></button></div></header>
+<aside><button id="chapters" aria-expanded="true" aria-controls="items"><i data-i="list"></i><span>Capítulos</span><i data-i="chevron"></i></button><nav id="items" aria-label="Capítulos de la explicación"></nav></aside>
+<div class="tools glass"><button id="plus" aria-label="Acercar" title="Acercar"><i data-i="plus"></i></button><button id="minus" aria-label="Alejar" title="Alejar"><i data-i="minus"></i></button><div></div><button id="reset" aria-label="Restablecer cámara" title="Restablecer cámara"><i data-i="focus"></i></button></div>
+<div id="load" role="status"><div class="spin"></div><span>Preparando la escena 3D…</span></div>
+<footer><div id="caption" hidden></div><div id="tip"><i data-i="orbit"></i> Arrastra para girar <span></span> Usa la rueda para acercarte</div>
+<div class="player glass">
+<button id="play" disabled title="Reproducir" aria-label="Reproducir"><i data-i="play"></i></button>
+<button id="replay" aria-label="Retroceder 5 segundos" title="Retroceder 5 segundos"><i data-i="back"></i></button>
+<time id="elapsed">0:00</time><div class="track"><div id="marks"></div><input id="seek" type="range" min="0" max="46.33333" step="0.001" value="0" aria-label="Posición en la explicación"></div><time>0:46</time>
+<div class="divider"></div><button id="sound" aria-label="Silenciar" title="Silenciar"><i data-i="volume"></i></button>
+<button id="cc" aria-label="Subtítulos" aria-pressed="true" title="Subtítulos"><i data-i="cc"></i></button>
+<button id="rate" title="Velocidad de reproducción" aria-label="Velocidad de reproducción">1×</button>
+<button id="full" aria-label="Pantalla completa" title="Pantalla completa"><i data-i="full"></i></button>
+</div></footer>
+<dialog><button class="round" id="close" aria-label="Cerrar"><i data-i="close"></i></button><h2>Controles del visor</h2><dl>
+<dt>Girar</dt><dd>Arrastra con el ratón o con un dedo.</dd>
+<dt>Acercar</dt><dd>Usa la rueda o separa dos dedos.</dd>
+<dt>Desplazar</dt><dd>Arrastra con el botón derecho o con dos dedos.</dd>
+<dt>Reproducir o pausar</dt><dd>Barra espaciadora</dd><dt>Saltar 5 segundos</dt><dd>← &nbsp; →</dd><dt>Restablecer cámara</dt><dd>R</dd><dt>Subtítulos</dt><dd>C</dd></dl>
+<p>Selecciona un capítulo para ir a ese momento. Puedes mover la cámara incluso en pausa.</p></dialog>
+<audio preload="auto"></audio>
+</main><script src="app.js"></script></body></html>

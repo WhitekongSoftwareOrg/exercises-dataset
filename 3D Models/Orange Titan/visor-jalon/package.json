@@ -1,0 +1,1 @@
+{"name":"visor-jalon","private":true,"type":"module","scripts":{"build":"esbuild src/app.js --bundle --minify --outfile=dist/app.js"},"dependencies":{"three":"0.180.0","esbuild":"0.28.2"}}

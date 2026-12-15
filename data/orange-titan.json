@@ -1,0 +1,1357 @@
+[
+  {
+    "id": "0150",
+    "name": "Jalón al pecho sin marca",
+    "viewer": "3D Models/Orange Titan/visor-jalon/dist/index.html",
+    "versions": [
+      {
+        "name": "Jalón al pecho - Sin marca",
+        "blender": "3D Models/Orange Titan/Jalón al pecho - Sin marca/Jalón al pecho.blend",
+        "mp4": "3D Models/Orange Titan/Jalón al pecho - Sin marca/Jalón al pecho.mp4",
+        "subtitles": "3D Models/Orange Titan/Jalón al pecho - Sin marca/Subtítulos.srt"
+      },
+      {
+        "name": "Orange Titan - Anatomía",
+        "blender": "3D Models/Orange Titan/Orange Titan - Anatomía/Jalón al pecho.blend",
+        "mp4": "3D Models/Orange Titan/Orange Titan - Anatomía/Jalón al pecho.mp4",
+        "subtitles": "3D Models/Orange Titan/Orange Titan - Anatomía/Subtítulos.srt"
+      },
+      {
+        "name": "Orange Titan - Brazos",
+        "blender": "3D Models/Orange Titan/Orange Titan - Brazos/Jalón al pecho.blend",
+        "mp4": "3D Models/Orange Titan/Orange Titan - Brazos/Jalón al pecho.mp4",
+        "subtitles": "3D Models/Orange Titan/Orange Titan - Brazos/Subtítulos.srt"
+      },
+      {
+        "name": "Orange Titan - Codo",
+        "blender": "3D Models/Orange Titan/Orange Titan - Codo/Jalón al pecho.blend",
+        "mp4": "3D Models/Orange Titan/Orange Titan - Codo/Jalón al pecho.mp4",
+        "subtitles": "3D Models/Orange Titan/Orange Titan - Codo/Subtítulos.srt"
+      },
+      {
+        "name": "Orange Titan - ElevenLabs",
+        "blender": "3D Models/Orange Titan/Orange Titan - ElevenLabs/Jalón al pecho.blend",
+        "mp4": "3D Models/Orange Titan/Orange Titan - ElevenLabs/Jalón al pecho.mp4",
+        "subtitles": "3D Models/Orange Titan/Orange Titan - ElevenLabs/Subtítulos.srt"
+      },
+      {
+        "name": "Orange Titan - Escápulas",
+        "blender": "3D Models/Orange Titan/Orange Titan - Escápulas/Jalón al pecho.blend",
+        "mp4": "3D Models/Orange Titan/Orange Titan - Escápulas/Jalón al pecho.mp4",
+        "subtitles": "3D Models/Orange Titan/Orange Titan - Escápulas/Subtítulos.srt"
+      },
+      {
+        "name": "Orange Titan - Gimnasio",
+        "blender": "3D Models/Orange Titan/Orange Titan - Gimnasio/Orange Titan en el gimnasio.blend",
+        "mp4": "3D Models/Orange Titan/Orange Titan - Gimnasio/Jalon al pecho.mp4",
+        "subtitles": "3D Models/Orange Titan/Orange Titan - Gimnasio/Subtitulos.srt"
+      },
+      {
+        "name": "Orange Titan - Humero",
+        "blender": "3D Models/Orange Titan/Orange Titan - Humero/Jalón al pecho.blend",
+        "mp4": "3D Models/Orange Titan/Orange Titan - Humero/Jalón al pecho.mp4",
+        "subtitles": "3D Models/Orange Titan/Orange Titan - Humero/Subtítulos.srt"
+      },
+      {
+        "name": "Orange Titan - Jalon",
+        "blender": "3D Models/Orange Titan/Orange Titan - Jalon/Orange Titan - Jalon.blend",
+        "mp4": "3D Models/Orange Titan/Orange Titan - Jalon/Jalon al pecho.mp4",
+        "subtitles": "3D Models/Orange Titan/Orange Titan - Jalon/Subtitulos.srt"
+      },
+      {
+        "name": "Orange Titan - Luz escapular",
+        "blender": "3D Models/Orange Titan/Orange Titan - Luz escapular/Jalón al pecho.blend",
+        "mp4": "3D Models/Orange Titan/Orange Titan - Luz escapular/Jalón al pecho.mp4",
+        "subtitles": "3D Models/Orange Titan/Orange Titan - Luz escapular/Subtítulos.srt"
+      },
+      {
+        "name": "Orange Titan - Replica",
+        "blender": "3D Models/Orange Titan/Orange Titan - Replica/Jalón al pecho.blend",
+        "mp4": "3D Models/Orange Titan/Orange Titan - Replica/Jalón al pecho.mp4",
+        "subtitles": "3D Models/Orange Titan/Orange Titan - Replica/Subtítulos.srt"
+      },
+      {
+        "name": "Orange Titan - Trapecio",
+        "blender": "3D Models/Orange Titan/Orange Titan - Trapecio/Jalón al pecho.blend",
+        "mp4": "3D Models/Orange Titan/Orange Titan - Trapecio/Jalón al pecho.mp4",
+        "subtitles": "3D Models/Orange Titan/Orange Titan - Trapecio/Subtítulos.srt"
+      },
+      {
+        "name": "Orange Titan - Volumen",
+        "blender": "3D Models/Orange Titan/Orange Titan - Volumen/Jalón al pecho.blend",
+        "mp4": "3D Models/Orange Titan/Orange Titan - Volumen/Jalón al pecho.mp4",
+        "subtitles": "3D Models/Orange Titan/Orange Titan - Volumen/Subtítulos.srt"
+      }
+    ],
+    "dataset_name": "cable bar lateral pulldown"
+  },
+  {
+    "id": "0319",
+    "name": "Aperturas con mancuernas en banco inclinado",
+    "aliases": [
+      "Aperturas con mancuernas en banco inclinado",
+      "Aperturas con mancuernas inclinadas"
+    ],
+    "rows": [
+      9,
+      332
+    ],
+    "viewer": "3D Models/Orange Titan/visor-pesos-libres/dist/index.html#0319",
+    "animation": "3D Models/Orange Titan/visor-pesos-libres/dist/assets/0319.json",
+    "poses": "3D Models/Orange Titan/Pruebas de ejercicios/Catálogo de pesos libres/poses/0319.json",
+    "versions": [
+      {
+        "name": "Pesos libres",
+        "glb": "3D Models/Orange Titan/Pruebas de ejercicios/Pesos libres/Modelos/0319.glb",
+        "blender": "3D Models/Orange Titan/Pruebas de ejercicios/Pesos libres/Blender/0319.blend",
+        "mp4": "3D Models/Orange Titan/Pruebas de ejercicios/Pesos libres/Vídeos/0319.mp4"
+      }
+    ],
+    "dataset_name": "dumbbell incline fly"
+  },
+  {
+    "id": "0308",
+    "name": "Aperturas con mancuernas en banco plano",
+    "aliases": [
+      "Aperturas con mancuernas en banco plano",
+      "Aperturas con mancuerna"
+    ],
+    "rows": [
+      10,
+      331
+    ],
+    "viewer": "3D Models/Orange Titan/visor-pesos-libres/dist/index.html#0308",
+    "animation": "3D Models/Orange Titan/visor-pesos-libres/dist/assets/0308.json",
+    "poses": "3D Models/Orange Titan/Pruebas de ejercicios/Catálogo de pesos libres/poses/0308.json",
+    "versions": [
+      {
+        "name": "Pesos libres",
+        "glb": "3D Models/Orange Titan/Pruebas de ejercicios/Pesos libres/Modelos/0308.glb",
+        "blender": "3D Models/Orange Titan/Pruebas de ejercicios/Pesos libres/Blender/0308.blend",
+        "mp4": "3D Models/Orange Titan/Pruebas de ejercicios/Pesos libres/Vídeos/0308.mp4"
+      }
+    ],
+    "dataset_name": "dumbbell fly"
+  },
+  {
+    "id": "0031",
+    "name": "Curl de bíceps con barra",
+    "aliases": [
+      "Curl de bíceps con barra"
+    ],
+    "rows": [
+      19
+    ],
+    "viewer": "3D Models/Orange Titan/visor-pesos-libres/dist/index.html#0031",
+    "animation": "3D Models/Orange Titan/visor-pesos-libres/dist/assets/0031.json",
+    "poses": "3D Models/Orange Titan/Pruebas de ejercicios/Catálogo de pesos libres/poses/0031.json",
+    "versions": [
+      {
+        "name": "Pesos libres",
+        "glb": "3D Models/Orange Titan/Pruebas de ejercicios/Pesos libres/Modelos/0031.glb",
+        "blender": "3D Models/Orange Titan/Pruebas de ejercicios/Pesos libres/Blender/0031.blend",
+        "mp4": "3D Models/Orange Titan/Pruebas de ejercicios/Pesos libres/Vídeos/0031.mp4"
+      }
+    ],
+    "dataset_name": "barbell curl"
+  },
+  {
+    "id": "0294",
+    "name": "Curl de bíceps con mancuernas",
+    "aliases": [
+      "Curl de bíceps con mancuernas",
+      "Curl bíceps",
+      "Curl de biceps con mancuernas"
+    ],
+    "rows": [
+      21,
+      196,
+      205
+    ],
+    "viewer": "3D Models/Orange Titan/visor-pesos-libres/dist/index.html#0294",
+    "animation": "3D Models/Orange Titan/visor-pesos-libres/dist/assets/0294.json",
+    "poses": "3D Models/Orange Titan/Pruebas de ejercicios/Catálogo de pesos libres/poses/0294.json",
+    "versions": [
+      {
+        "name": "Pesos libres",
+        "glb": "3D Models/Orange Titan/Pruebas de ejercicios/Pesos libres/Modelos/0294.glb",
+        "blender": "3D Models/Orange Titan/Pruebas de ejercicios/Pesos libres/Blender/0294.blend",
+        "mp4": "3D Models/Orange Titan/Pruebas de ejercicios/Pesos libres/Vídeos/0294.mp4"
+      }
+    ],
+    "dataset_name": "dumbbell biceps curl"
+  },
+  {
+    "id": "0285",
+    "name": "Curl de bíceps con mancuernas alterno",
+    "aliases": [
+      "Curl de biceps con mancuernas alterno",
+      "Curl bíceps mancuerna alterno"
+    ],
+    "rows": [
+      22,
+      200
+    ],
+    "viewer": "3D Models/Orange Titan/visor-pesos-libres/dist/index.html#0285",
+    "animation": "3D Models/Orange Titan/visor-pesos-libres/dist/assets/0285.json",
+    "poses": "3D Models/Orange Titan/Pruebas de ejercicios/Catálogo de pesos libres/poses/0285.json",
+    "versions": [
+      {
+        "name": "Pesos libres",
+        "glb": "3D Models/Orange Titan/Pruebas de ejercicios/Pesos libres/Modelos/0285.glb",
+        "blender": "3D Models/Orange Titan/Pruebas de ejercicios/Pesos libres/Blender/0285.blend",
+        "mp4": "3D Models/Orange Titan/Pruebas de ejercicios/Pesos libres/Vídeos/0285.mp4"
+      },
+      {
+        "name": "Prueba inicial",
+        "mp4": "3D Models/Orange Titan/Pruebas de ejercicios/01-Curl-alterno.mp4",
+        "blender": "3D Models/Orange Titan/Pruebas de ejercicios/Blender/0285.blend",
+        "viewer_blender": "3D Models/Orange Titan/Pruebas de ejercicios/Blender/Visor/0285.blend",
+        "copper_blender": "3D Models/Orange Titan/Pruebas de ejercicios/Piel cobriza/Blender/0285.blend"
+      }
+    ],
+    "dataset_name": "dumbbell alternate biceps curl"
+  },
+  {
+    "id": "0315",
+    "name": "Curl de bíceps en banco inclinado con mancuernas",
+    "aliases": [
+      "Curl de bíceps en banco inclinado con mancuernas"
+    ],
+    "rows": [
+      23
+    ],
+    "viewer": "3D Models/Orange Titan/visor-pesos-libres/dist/index.html#0315",
+    "animation": "3D Models/Orange Titan/visor-pesos-libres/dist/assets/0315.json",
+    "poses": "3D Models/Orange Titan/Pruebas de ejercicios/Catálogo de pesos libres/poses/0315.json",
+    "versions": [
+      {
+        "name": "Pesos libres",
+        "glb": "3D Models/Orange Titan/Pruebas de ejercicios/Pesos libres/Modelos/0315.glb",
+        "blender": "3D Models/Orange Titan/Pruebas de ejercicios/Pesos libres/Blender/0315.blend",
+        "mp4": "3D Models/Orange Titan/Pruebas de ejercicios/Pesos libres/Vídeos/0315.mp4"
+      }
+    ],
+    "dataset_name": "dumbbell incline biceps curl"
+  },
+  {
+    "id": "1627",
+    "name": "Curl en banco Scott con barra Z",
+    "aliases": [
+      "Curl en banco Scott con barra Z",
+      "Curl bíceps en banco scott barra Z"
+    ],
+    "rows": [
+      26,
+      198
+    ],
+    "viewer": "3D Models/Orange Titan/visor-pesos-libres/dist/index.html#1627",
+    "animation": "3D Models/Orange Titan/visor-pesos-libres/dist/assets/1627.json",
+    "poses": "3D Models/Orange Titan/Pruebas de ejercicios/Catálogo de pesos libres/poses/1627.json",
+    "versions": [
+      {
+        "name": "Pesos libres",
+        "glb": "3D Models/Orange Titan/Pruebas de ejercicios/Pesos libres/Modelos/1627.glb",
+        "blender": "3D Models/Orange Titan/Pruebas de ejercicios/Pesos libres/Blender/1627.blend",
+        "mp4": "3D Models/Orange Titan/Pruebas de ejercicios/Pesos libres/Vídeos/1627.mp4"
+      }
+    ],
+    "dataset_name": "ez barbell close grip preacher curl"
+  },
+  {
+    "id": "0372",
+    "name": "Curl en banco Scott con mancuerna",
+    "aliases": [
+      "Curl en banco Scott con mancuerna",
+      "Predicador a una mano con mancuerna",
+      "Curl de biceps en banco scott con mancuerna unilateral",
+      "Predicador 1 mano con mancuerna"
+    ],
+    "rows": [
+      27,
+      121,
+      207,
+      211
+    ],
+    "viewer": "3D Models/Orange Titan/visor-pesos-libres/dist/index.html#0372",
+    "animation": "3D Models/Orange Titan/visor-pesos-libres/dist/assets/0372.json",
+    "poses": "3D Models/Orange Titan/Pruebas de ejercicios/Catálogo de pesos libres/poses/0372.json",
+    "versions": [
+      {
+        "name": "Pesos libres",
+        "glb": "3D Models/Orange Titan/Pruebas de ejercicios/Pesos libres/Modelos/0372.glb",
+        "blender": "3D Models/Orange Titan/Pruebas de ejercicios/Pesos libres/Blender/0372.blend",
+        "mp4": "3D Models/Orange Titan/Pruebas de ejercicios/Pesos libres/Vídeos/0372.mp4"
+      }
+    ],
+    "dataset_name": "dumbbell preacher curl"
+  },
+  {
+    "id": "0339",
+    "name": "Curl femoral con mancuerna tumbado",
+    "aliases": [
+      "Curl femoral con mancuerna tumbado"
+    ],
+    "rows": [
+      30
+    ],
+    "viewer": "3D Models/Orange Titan/visor-pesos-libres/dist/index.html#0339",
+    "animation": "3D Models/Orange Titan/visor-pesos-libres/dist/assets/0339.json",
+    "poses": "3D Models/Orange Titan/Pruebas de ejercicios/Catálogo de pesos libres/poses/0339.json",
+    "versions": [
+      {
+        "name": "Pesos libres",
+        "glb": "3D Models/Orange Titan/Pruebas de ejercicios/Pesos libres/Modelos/0339.glb",
+        "blender": "3D Models/Orange Titan/Pruebas de ejercicios/Pesos libres/Blender/0339.blend",
+        "mp4": "3D Models/Orange Titan/Pruebas de ejercicios/Pesos libres/Vídeos/0339.mp4"
+      }
+    ],
+    "dataset_name": "dumbbell lying femoral"
+  },
+  {
+    "id": "0313",
+    "name": "Curl martillo con mancuernas",
+    "aliases": [
+      "Curl martillo con mancuernas",
+      "Curl martillo",
+      "Curl martillo mancuerna alterno"
+    ],
+    "rows": [
+      35,
+      209,
+      210
+    ],
+    "viewer": "3D Models/Orange Titan/visor-pesos-libres/dist/index.html#0313",
+    "animation": "3D Models/Orange Titan/visor-pesos-libres/dist/assets/0313.json",
+    "poses": "3D Models/Orange Titan/Pruebas de ejercicios/Catálogo de pesos libres/poses/0313.json",
+    "versions": [
+      {
+        "name": "Pesos libres",
+        "glb": "3D Models/Orange Titan/Pruebas de ejercicios/Pesos libres/Modelos/0313.glb",
+        "blender": "3D Models/Orange Titan/Pruebas de ejercicios/Pesos libres/Blender/0313.blend",
+        "mp4": "3D Models/Orange Titan/Pruebas de ejercicios/Pesos libres/Vídeos/0313.mp4"
+      }
+    ],
+    "dataset_name": "dumbbell hammer curl"
+  },
+  {
+    "id": "0320",
+    "name": "Curl martillo en banco inclinado",
+    "aliases": [
+      "Curl martillo en banco inclinado"
+    ],
+    "rows": [
+      36
+    ],
+    "viewer": "3D Models/Orange Titan/visor-pesos-libres/dist/index.html#0320",
+    "animation": "3D Models/Orange Titan/visor-pesos-libres/dist/assets/0320.json",
+    "poses": "3D Models/Orange Titan/Pruebas de ejercicios/Catálogo de pesos libres/poses/0320.json",
+    "versions": [
+      {
+        "name": "Pesos libres",
+        "glb": "3D Models/Orange Titan/Pruebas de ejercicios/Pesos libres/Modelos/0320.glb",
+        "blender": "3D Models/Orange Titan/Pruebas de ejercicios/Pesos libres/Blender/0320.blend",
+        "mp4": "3D Models/Orange Titan/Pruebas de ejercicios/Pesos libres/Vídeos/0320.mp4"
+      }
+    ],
+    "dataset_name": "dumbbell incline hammer curl"
+  },
+  {
+    "id": "0417",
+    "name": "Elevación de talones con mancuerna",
+    "aliases": [
+      "Elevación de talones con mancuerna"
+    ],
+    "rows": [
+      44
+    ],
+    "viewer": "3D Models/Orange Titan/visor-pesos-libres/dist/index.html#0417",
+    "animation": "3D Models/Orange Titan/visor-pesos-libres/dist/assets/0417.json",
+    "poses": "3D Models/Orange Titan/Pruebas de ejercicios/Catálogo de pesos libres/poses/0417.json",
+    "versions": [
+      {
+        "name": "Pesos libres",
+        "glb": "3D Models/Orange Titan/Pruebas de ejercicios/Pesos libres/Modelos/0417.glb",
+        "blender": "3D Models/Orange Titan/Pruebas de ejercicios/Pesos libres/Blender/0417.blend",
+        "mp4": "3D Models/Orange Titan/Pruebas de ejercicios/Pesos libres/Vídeos/0417.mp4"
+      }
+    ],
+    "dataset_name": "dumbbell standing calf raise"
+  },
+  {
+    "id": "0041",
+    "name": "Elevación frontal con barra",
+    "aliases": [
+      "Elevación frontal con barra"
+    ],
+    "rows": [
+      50
+    ],
+    "viewer": "3D Models/Orange Titan/visor-pesos-libres/dist/index.html#0041",
+    "animation": "3D Models/Orange Titan/visor-pesos-libres/dist/assets/0041.json",
+    "poses": "3D Models/Orange Titan/Pruebas de ejercicios/Catálogo de pesos libres/poses/0041.json",
+    "versions": [
+      {
+        "name": "Pesos libres",
+        "glb": "3D Models/Orange Titan/Pruebas de ejercicios/Pesos libres/Modelos/0041.glb",
+        "blender": "3D Models/Orange Titan/Pruebas de ejercicios/Pesos libres/Blender/0041.blend",
+        "mp4": "3D Models/Orange Titan/Pruebas de ejercicios/Pesos libres/Vídeos/0041.mp4"
+      }
+    ],
+    "dataset_name": "barbell front raise"
+  },
+  {
+    "id": "0834",
+    "name": "Elevación frontal con disco",
+    "aliases": [
+      "Elevación frontal con disco"
+    ],
+    "rows": [
+      52
+    ],
+    "viewer": "3D Models/Orange Titan/visor-pesos-libres/dist/index.html#0834",
+    "animation": "3D Models/Orange Titan/visor-pesos-libres/dist/assets/0834.json",
+    "poses": "3D Models/Orange Titan/Pruebas de ejercicios/Catálogo de pesos libres/poses/0834.json",
+    "versions": [
+      {
+        "name": "Pesos libres",
+        "glb": "3D Models/Orange Titan/Pruebas de ejercicios/Pesos libres/Modelos/0834.glb",
+        "blender": "3D Models/Orange Titan/Pruebas de ejercicios/Pesos libres/Blender/0834.blend",
+        "mp4": "3D Models/Orange Titan/Pruebas de ejercicios/Pesos libres/Vídeos/0834.mp4"
+      }
+    ],
+    "dataset_name": "weighted front raise"
+  },
+  {
+    "id": "0396",
+    "name": "Elevación lateral sentado con mancuernas",
+    "aliases": [
+      "Elevación lateral sentado con mancuernas",
+      "Elevación lateral con mancuernas sentado"
+    ],
+    "rows": [
+      55,
+      306
+    ],
+    "viewer": "3D Models/Orange Titan/visor-pesos-libres/dist/index.html#0396",
+    "animation": "3D Models/Orange Titan/visor-pesos-libres/dist/assets/0396.json",
+    "poses": "3D Models/Orange Titan/Pruebas de ejercicios/Catálogo de pesos libres/poses/0396.json",
+    "versions": [
+      {
+        "name": "Pesos libres",
+        "glb": "3D Models/Orange Titan/Pruebas de ejercicios/Pesos libres/Modelos/0396.glb",
+        "blender": "3D Models/Orange Titan/Pruebas de ejercicios/Pesos libres/Blender/0396.blend",
+        "mp4": "3D Models/Orange Titan/Pruebas de ejercicios/Pesos libres/Vídeos/0396.mp4"
+      }
+    ],
+    "dataset_name": "dumbbell seated lateral raise"
+  },
+  {
+    "id": "0095",
+    "name": "Encogimiento de hombros con barra",
+    "aliases": [
+      "Encogimiento de hombros con barra"
+    ],
+    "rows": [
+      57
+    ],
+    "viewer": "3D Models/Orange Titan/visor-pesos-libres/dist/index.html#0095",
+    "animation": "3D Models/Orange Titan/visor-pesos-libres/dist/assets/0095.json",
+    "poses": "3D Models/Orange Titan/Pruebas de ejercicios/Catálogo de pesos libres/poses/0095.json",
+    "versions": [
+      {
+        "name": "Pesos libres",
+        "glb": "3D Models/Orange Titan/Pruebas de ejercicios/Pesos libres/Modelos/0095.glb",
+        "blender": "3D Models/Orange Titan/Pruebas de ejercicios/Pesos libres/Blender/0095.blend",
+        "mp4": "3D Models/Orange Titan/Pruebas de ejercicios/Pesos libres/Vídeos/0095.mp4"
+      }
+    ],
+    "dataset_name": "barbell shrug"
+  },
+  {
+    "id": "0351",
+    "name": "Extensión de tríceps tumbado con mancuernas",
+    "aliases": [
+      "Extensión de tríceps tumbado con mancuernas",
+      "Press frances con mancuernas"
+    ],
+    "rows": [
+      68,
+      378
+    ],
+    "viewer": "3D Models/Orange Titan/visor-pesos-libres/dist/index.html#0351",
+    "animation": "3D Models/Orange Titan/visor-pesos-libres/dist/assets/0351.json",
+    "poses": "3D Models/Orange Titan/Pruebas de ejercicios/Catálogo de pesos libres/poses/0351.json",
+    "versions": [
+      {
+        "name": "Pesos libres",
+        "glb": "3D Models/Orange Titan/Pruebas de ejercicios/Pesos libres/Modelos/0351.glb",
+        "blender": "3D Models/Orange Titan/Pruebas de ejercicios/Pesos libres/Blender/0351.blend",
+        "mp4": "3D Models/Orange Titan/Pruebas de ejercicios/Pesos libres/Vídeos/0351.mp4"
+      }
+    ],
+    "dataset_name": "dumbbell lying triceps extension"
+  },
+  {
+    "id": "2188",
+    "name": "Extensión trasnuca con mancuerna",
+    "aliases": [
+      "Extensión trasnuca con mancuerna",
+      "Extension de triceps copa"
+    ],
+    "rows": [
+      70,
+      366
+    ],
+    "viewer": "3D Models/Orange Titan/visor-pesos-libres/dist/index.html#2188",
+    "animation": "3D Models/Orange Titan/visor-pesos-libres/dist/assets/2188.json",
+    "poses": "3D Models/Orange Titan/Pruebas de ejercicios/Catálogo de pesos libres/poses/2188.json",
+    "versions": [
+      {
+        "name": "Pesos libres",
+        "glb": "3D Models/Orange Titan/Pruebas de ejercicios/Pesos libres/Modelos/2188.glb",
+        "blender": "3D Models/Orange Titan/Pruebas de ejercicios/Pesos libres/Blender/2188.blend",
+        "mp4": "3D Models/Orange Titan/Pruebas de ejercicios/Pesos libres/Vídeos/2188.mp4"
+      }
+    ],
+    "dataset_name": "dumbbell seated triceps extension"
+  },
+  {
+    "id": "2133",
+    "name": "Farmer walk con mancuernas",
+    "aliases": [
+      "Farmer walk con mancuernas",
+      "Farmer walk"
+    ],
+    "rows": [
+      74,
+      328
+    ],
+    "viewer": "3D Models/Orange Titan/visor-pesos-libres/dist/index.html#2133",
+    "animation": "3D Models/Orange Titan/visor-pesos-libres/dist/assets/2133.json",
+    "poses": "3D Models/Orange Titan/Pruebas de ejercicios/Catálogo de pesos libres/poses/2133.json",
+    "versions": [],
+    "dataset_name": "farmers walk"
+  },
+  {
+    "id": "0333",
+    "name": "Patada de tríceps con mancuerna",
+    "aliases": [
+      "Patada de tríceps con mancuerna"
+    ],
+    "rows": [
+      104
+    ],
+    "viewer": "3D Models/Orange Titan/visor-pesos-libres/dist/index.html#0333",
+    "animation": "3D Models/Orange Titan/visor-pesos-libres/dist/assets/0333.json",
+    "poses": "3D Models/Orange Titan/Pruebas de ejercicios/Catálogo de pesos libres/poses/0333.json",
+    "versions": [
+      {
+        "name": "Pesos libres",
+        "glb": "3D Models/Orange Titan/Pruebas de ejercicios/Pesos libres/Modelos/0333.glb",
+        "blender": "3D Models/Orange Titan/Pruebas de ejercicios/Pesos libres/Blender/0333.blend",
+        "mp4": "3D Models/Orange Titan/Pruebas de ejercicios/Pesos libres/Vídeos/0333.mp4"
+      }
+    ],
+    "dataset_name": "dumbbell kickback"
+  },
+  {
+    "id": "0032",
+    "name": "Peso muerto con barra",
+    "aliases": [
+      "Peso muerto con barra"
+    ],
+    "rows": [
+      106
+    ],
+    "viewer": "3D Models/Orange Titan/visor-pesos-libres/dist/index.html#0032",
+    "animation": "3D Models/Orange Titan/visor-pesos-libres/dist/assets/0032.json",
+    "poses": "3D Models/Orange Titan/Pruebas de ejercicios/Catálogo de pesos libres/poses/0032.json",
+    "versions": [
+      {
+        "name": "Pesos libres",
+        "glb": "3D Models/Orange Titan/Pruebas de ejercicios/Pesos libres/Modelos/0032.glb",
+        "blender": "3D Models/Orange Titan/Pruebas de ejercicios/Pesos libres/Blender/0032.blend",
+        "mp4": "3D Models/Orange Titan/Pruebas de ejercicios/Pesos libres/Vídeos/0032.mp4"
+      }
+    ],
+    "dataset_name": "barbell deadlift"
+  },
+  {
+    "id": "0300",
+    "name": "Peso muerto con mancuernas",
+    "aliases": [
+      "Peso muerto con mancuernas"
+    ],
+    "rows": [
+      107
+    ],
+    "viewer": "3D Models/Orange Titan/visor-pesos-libres/dist/index.html#0300",
+    "animation": "3D Models/Orange Titan/visor-pesos-libres/dist/assets/0300.json",
+    "poses": "3D Models/Orange Titan/Pruebas de ejercicios/Catálogo de pesos libres/poses/0300.json",
+    "versions": [],
+    "dataset_name": "dumbbell deadlift"
+  },
+  {
+    "id": "0085",
+    "name": "Peso muerto rumano con barra",
+    "aliases": [
+      "Peso muerto rumano con barra"
+    ],
+    "rows": [
+      110
+    ],
+    "viewer": "3D Models/Orange Titan/visor-pesos-libres/dist/index.html#0085",
+    "animation": "3D Models/Orange Titan/visor-pesos-libres/dist/assets/0085.json",
+    "poses": "3D Models/Orange Titan/Pruebas de ejercicios/Catálogo de pesos libres/poses/0085.json",
+    "versions": [],
+    "dataset_name": "barbell romanian deadlift"
+  },
+  {
+    "id": "0521",
+    "name": "Plancha con remo",
+    "aliases": [
+      "Plancha con remo"
+    ],
+    "rows": [
+      119
+    ],
+    "viewer": "3D Models/Orange Titan/visor-pesos-libres/dist/index.html#0521",
+    "animation": "3D Models/Orange Titan/visor-pesos-libres/dist/assets/0521.json",
+    "poses": "3D Models/Orange Titan/Pruebas de ejercicios/Catálogo de pesos libres/poses/0521.json",
+    "versions": [],
+    "dataset_name": "kettlebell alternating renegade row"
+  },
+  {
+    "id": "2137",
+    "name": "Press Arnold con mancuernas",
+    "aliases": [
+      "Press Arnold con mancuernas"
+    ],
+    "rows": [
+      126
+    ],
+    "viewer": "3D Models/Orange Titan/visor-pesos-libres/dist/index.html#2137",
+    "animation": "3D Models/Orange Titan/visor-pesos-libres/dist/assets/2137.json",
+    "poses": "3D Models/Orange Titan/Pruebas de ejercicios/Catálogo de pesos libres/poses/2137.json",
+    "versions": [],
+    "dataset_name": "dumbbell arnold press"
+  },
+  {
+    "id": "0030",
+    "name": "Press banca agarre cerrado",
+    "aliases": [
+      "Press banca agarre cerrado"
+    ],
+    "rows": [
+      127
+    ],
+    "viewer": "3D Models/Orange Titan/visor-pesos-libres/dist/index.html#0030",
+    "animation": "3D Models/Orange Titan/visor-pesos-libres/dist/assets/0030.json",
+    "poses": "3D Models/Orange Titan/Pruebas de ejercicios/Catálogo de pesos libres/poses/0030.json",
+    "versions": [],
+    "dataset_name": "barbell close-grip bench press"
+  },
+  {
+    "id": "0033",
+    "name": "Press declinado con barra",
+    "aliases": [
+      "Press declinado con barra"
+    ],
+    "rows": [
+      129
+    ],
+    "viewer": "3D Models/Orange Titan/visor-pesos-libres/dist/index.html#0033",
+    "animation": "3D Models/Orange Titan/visor-pesos-libres/dist/assets/0033.json",
+    "poses": "3D Models/Orange Titan/Pruebas de ejercicios/Catálogo de pesos libres/poses/0033.json",
+    "versions": [],
+    "dataset_name": "barbell decline bench press"
+  },
+  {
+    "id": "0301",
+    "name": "Press declinado con mancuernas",
+    "aliases": [
+      "Press declinado con mancuernas"
+    ],
+    "rows": [
+      130
+    ],
+    "viewer": "3D Models/Orange Titan/visor-pesos-libres/dist/index.html#0301",
+    "animation": "3D Models/Orange Titan/visor-pesos-libres/dist/assets/0301.json",
+    "poses": "3D Models/Orange Titan/Pruebas de ejercicios/Catálogo de pesos libres/poses/0301.json",
+    "versions": [],
+    "dataset_name": "dumbbell decline bench press"
+  },
+  {
+    "id": "0060",
+    "name": "Press francés con barra recta",
+    "aliases": [
+      "Press francés con barra recta"
+    ],
+    "rows": [
+      135
+    ],
+    "viewer": "3D Models/Orange Titan/visor-pesos-libres/dist/index.html#0060",
+    "animation": "3D Models/Orange Titan/visor-pesos-libres/dist/assets/0060.json",
+    "poses": "3D Models/Orange Titan/Pruebas de ejercicios/Catálogo de pesos libres/poses/0060.json",
+    "versions": [],
+    "dataset_name": "barbell lying triceps extension skull crusher"
+  },
+  {
+    "id": "1457",
+    "name": "Press militar con barra de pie",
+    "aliases": [
+      "Press militar con barra de pie"
+    ],
+    "rows": [
+      137
+    ],
+    "viewer": "3D Models/Orange Titan/visor-pesos-libres/dist/index.html#1457",
+    "animation": "3D Models/Orange Titan/visor-pesos-libres/dist/assets/1457.json",
+    "poses": "3D Models/Orange Titan/Pruebas de ejercicios/Catálogo de pesos libres/poses/1457.json",
+    "versions": [],
+    "dataset_name": "barbell standing wide military press"
+  },
+  {
+    "id": "0426",
+    "name": "Press militar con mancuernas",
+    "aliases": [
+      "press militar con mancuernas",
+      "Press militar mancuerna"
+    ],
+    "rows": [
+      138,
+      322
+    ],
+    "viewer": "3D Models/Orange Titan/visor-pesos-libres/dist/index.html#0426",
+    "animation": "3D Models/Orange Titan/visor-pesos-libres/dist/assets/0426.json",
+    "poses": "3D Models/Orange Titan/Pruebas de ejercicios/Catálogo de pesos libres/poses/0426.json",
+    "versions": [],
+    "dataset_name": "dumbbell standing overhead press"
+  },
+  {
+    "id": "0405",
+    "name": "Press militar sentado con mancuernas",
+    "aliases": [
+      "Press militar sentado con mancuernas"
+    ],
+    "rows": [
+      139
+    ],
+    "viewer": "3D Models/Orange Titan/visor-pesos-libres/dist/index.html#0405",
+    "animation": "3D Models/Orange Titan/visor-pesos-libres/dist/assets/0405.json",
+    "poses": "3D Models/Orange Titan/Pruebas de ejercicios/Catálogo de pesos libres/poses/0405.json",
+    "versions": [],
+    "dataset_name": "dumbbell seated shoulder press"
+  },
+  {
+    "id": "1409",
+    "name": "Puente de glúteos con barra",
+    "aliases": [
+      "Puente de glúteos con barra"
+    ],
+    "rows": [
+      142
+    ],
+    "viewer": "3D Models/Orange Titan/visor-pesos-libres/dist/index.html#1409",
+    "animation": "3D Models/Orange Titan/visor-pesos-libres/dist/assets/1409.json",
+    "poses": "3D Models/Orange Titan/Pruebas de ejercicios/Catálogo de pesos libres/poses/1409.json",
+    "versions": [],
+    "dataset_name": "barbell glute bridge"
+  },
+  {
+    "id": "3010",
+    "name": "Pull over con barra Z",
+    "aliases": [
+      "Pull over con barra Z"
+    ],
+    "rows": [
+      144
+    ],
+    "viewer": "3D Models/Orange Titan/visor-pesos-libres/dist/index.html#3010",
+    "animation": "3D Models/Orange Titan/visor-pesos-libres/dist/assets/3010.json",
+    "poses": "3D Models/Orange Titan/Pruebas de ejercicios/Catálogo de pesos libres/poses/3010.json",
+    "versions": [],
+    "dataset_name": "ez bar lying bent arms pullover"
+  },
+  {
+    "id": "0120",
+    "name": "Remo al mentón con barra",
+    "aliases": [
+      "Remo al mentón con barra"
+    ],
+    "rows": [
+      149
+    ],
+    "viewer": "3D Models/Orange Titan/visor-pesos-libres/dist/index.html#0120",
+    "animation": "3D Models/Orange Titan/visor-pesos-libres/dist/assets/0120.json",
+    "poses": "3D Models/Orange Titan/Pruebas de ejercicios/Catálogo de pesos libres/poses/0120.json",
+    "versions": [],
+    "dataset_name": "barbell upright row"
+  },
+  {
+    "id": "0437",
+    "name": "Remo al mentón con mancuernas",
+    "aliases": [
+      "Remo al mentón con mancuernas",
+      "Remo al cuello mancuernas"
+    ],
+    "rows": [
+      151,
+      255
+    ],
+    "viewer": "3D Models/Orange Titan/visor-pesos-libres/dist/index.html#0437",
+    "animation": "3D Models/Orange Titan/visor-pesos-libres/dist/assets/0437.json",
+    "poses": "3D Models/Orange Titan/Pruebas de ejercicios/Catálogo de pesos libres/poses/0437.json",
+    "versions": [],
+    "dataset_name": "dumbbell upright row"
+  },
+  {
+    "id": "0027",
+    "name": "Remo con barra",
+    "aliases": [
+      "Remo con barra"
+    ],
+    "rows": [
+      153
+    ],
+    "viewer": "3D Models/Orange Titan/visor-pesos-libres/dist/index.html#0027",
+    "animation": "3D Models/Orange Titan/visor-pesos-libres/dist/assets/0027.json",
+    "poses": "3D Models/Orange Titan/Pruebas de ejercicios/Catálogo de pesos libres/poses/0027.json",
+    "versions": [],
+    "dataset_name": "barbell bent over row"
+  },
+  {
+    "id": "0292",
+    "name": "Remo con mancuerna a una mano",
+    "aliases": [
+      "Remo con mancuerna a una mano",
+      "Remo 1 mano con mancuerna"
+    ],
+    "rows": [
+      154,
+      253
+    ],
+    "viewer": "3D Models/Orange Titan/visor-pesos-libres/dist/index.html#0292",
+    "animation": "3D Models/Orange Titan/visor-pesos-libres/dist/assets/0292.json",
+    "poses": "3D Models/Orange Titan/Pruebas de ejercicios/Catálogo de pesos libres/poses/0292.json",
+    "versions": [],
+    "dataset_name": "dumbbell one arm bent-over row"
+  },
+  {
+    "id": "0846",
+    "name": "Russian twist con disco",
+    "aliases": [
+      "Russian twist con disco"
+    ],
+    "rows": [
+      160
+    ],
+    "viewer": "3D Models/Orange Titan/visor-pesos-libres/dist/index.html#0846",
+    "animation": "3D Models/Orange Titan/visor-pesos-libres/dist/assets/0846.json",
+    "poses": "3D Models/Orange Titan/Pruebas de ejercicios/Catálogo de pesos libres/poses/0846.json",
+    "versions": [],
+    "dataset_name": "weighted russian twist"
+  },
+  {
+    "id": "0099",
+    "name": "Sentadilla búlgara con barra",
+    "aliases": [
+      "Sentadilla búlgara con barra"
+    ],
+    "rows": [
+      161
+    ],
+    "viewer": "3D Models/Orange Titan/visor-pesos-libres/dist/index.html#0099",
+    "animation": "3D Models/Orange Titan/visor-pesos-libres/dist/assets/0099.json",
+    "poses": "3D Models/Orange Titan/Pruebas de ejercicios/Catálogo de pesos libres/poses/0099.json",
+    "versions": [],
+    "dataset_name": "barbell single leg split squat"
+  },
+  {
+    "id": "0410",
+    "name": "Sentadilla búlgara con mancuernas",
+    "aliases": [
+      "Sentadilla búlgara con mancuernas"
+    ],
+    "rows": [
+      162
+    ],
+    "viewer": "3D Models/Orange Titan/visor-pesos-libres/dist/index.html#0410",
+    "animation": "3D Models/Orange Titan/visor-pesos-libres/dist/assets/0410.json",
+    "poses": "3D Models/Orange Titan/Pruebas de ejercicios/Catálogo de pesos libres/poses/0410.json",
+    "versions": [],
+    "dataset_name": "dumbbell single leg split squat"
+  },
+  {
+    "id": "0413",
+    "name": "Sentadilla con mancuernas",
+    "aliases": [
+      "sentadilla con mancuernas"
+    ],
+    "rows": [
+      163
+    ],
+    "viewer": "3D Models/Orange Titan/visor-pesos-libres/dist/index.html#0413",
+    "animation": "3D Models/Orange Titan/visor-pesos-libres/dist/assets/0413.json",
+    "poses": "3D Models/Orange Titan/Pruebas de ejercicios/Catálogo de pesos libres/poses/0413.json",
+    "versions": [],
+    "dataset_name": "dumbbell squat"
+  },
+  {
+    "id": "0042",
+    "name": "Sentadilla frontal con barra",
+    "aliases": [
+      "Sentadilla frontal con barra"
+    ],
+    "rows": [
+      165
+    ],
+    "viewer": "3D Models/Orange Titan/visor-pesos-libres/dist/index.html#0042",
+    "animation": "3D Models/Orange Titan/visor-pesos-libres/dist/assets/0042.json",
+    "poses": "3D Models/Orange Titan/Pruebas de ejercicios/Catálogo de pesos libres/poses/0042.json",
+    "versions": [],
+    "dataset_name": "barbell front squat"
+  },
+  {
+    "id": "1760",
+    "name": "Sentadilla goblet con mancuerna",
+    "aliases": [
+      "Sentadilla goblet con mancuerna"
+    ],
+    "rows": [
+      167
+    ],
+    "viewer": "3D Models/Orange Titan/visor-pesos-libres/dist/index.html#1760",
+    "animation": "3D Models/Orange Titan/visor-pesos-libres/dist/assets/1760.json",
+    "poses": "3D Models/Orange Titan/Pruebas de ejercicios/Catálogo de pesos libres/poses/1760.json",
+    "versions": [],
+    "dataset_name": "dumbbell goblet squat"
+  },
+  {
+    "id": "0851",
+    "name": "Sentadilla sissy con peso",
+    "aliases": [
+      "Sentadilla sissy con peso"
+    ],
+    "rows": [
+      169
+    ],
+    "viewer": "3D Models/Orange Titan/visor-pesos-libres/dist/index.html#0851",
+    "animation": "3D Models/Orange Titan/visor-pesos-libres/dist/assets/0851.json",
+    "poses": "3D Models/Orange Titan/Pruebas de ejercicios/Catálogo de pesos libres/poses/0851.json",
+    "versions": [],
+    "dataset_name": "weighted sissy squat"
+  },
+  {
+    "id": "0114",
+    "name": "Subidas al cajón con barra",
+    "aliases": [
+      "Subidas al cajón con barra"
+    ],
+    "rows": [
+      176
+    ],
+    "viewer": "3D Models/Orange Titan/visor-pesos-libres/dist/index.html#0114",
+    "animation": "3D Models/Orange Titan/visor-pesos-libres/dist/assets/0114.json",
+    "poses": "3D Models/Orange Titan/Pruebas de ejercicios/Catálogo de pesos libres/poses/0114.json",
+    "versions": [],
+    "dataset_name": "barbell step-up"
+  },
+  {
+    "id": "0431",
+    "name": "Subidas al cajón con mancuernas",
+    "aliases": [
+      "Subidas al cajón con mancuernas",
+      "Step up con lastre"
+    ],
+    "rows": [
+      177,
+      302
+    ],
+    "viewer": "3D Models/Orange Titan/visor-pesos-libres/dist/index.html#0431",
+    "animation": "3D Models/Orange Titan/visor-pesos-libres/dist/assets/0431.json",
+    "poses": "3D Models/Orange Titan/Pruebas de ejercicios/Catálogo de pesos libres/poses/0431.json",
+    "versions": [],
+    "dataset_name": "dumbbell step-up"
+  },
+  {
+    "id": "0380",
+    "name": "Vuelos traseros con mancuerna",
+    "aliases": [
+      "Vuelos traseros con mancuerna",
+      "Deltoides posterior ocn mancuerna"
+    ],
+    "rows": [
+      178,
+      303
+    ],
+    "viewer": "3D Models/Orange Titan/visor-pesos-libres/dist/index.html#0380",
+    "animation": "3D Models/Orange Titan/visor-pesos-libres/dist/assets/0380.json",
+    "poses": "3D Models/Orange Titan/Pruebas de ejercicios/Catálogo de pesos libres/poses/0380.json",
+    "versions": [],
+    "dataset_name": "dumbbell rear lateral raise"
+  },
+  {
+    "id": "0054",
+    "name": "Zancadas con barra",
+    "aliases": [
+      "Zancadas con barra"
+    ],
+    "rows": [
+      181
+    ],
+    "viewer": "3D Models/Orange Titan/visor-pesos-libres/dist/index.html#0054",
+    "animation": "3D Models/Orange Titan/visor-pesos-libres/dist/assets/0054.json",
+    "poses": "3D Models/Orange Titan/Pruebas de ejercicios/Catálogo de pesos libres/poses/0054.json",
+    "versions": [],
+    "dataset_name": "barbell lunge"
+  },
+  {
+    "id": "0336",
+    "name": "Zancadas con mancuernas",
+    "aliases": [
+      "Zancadas con mancuernas"
+    ],
+    "rows": [
+      182
+    ],
+    "viewer": "3D Models/Orange Titan/visor-pesos-libres/dist/index.html#0336",
+    "animation": "3D Models/Orange Titan/visor-pesos-libres/dist/assets/0336.json",
+    "poses": "3D Models/Orange Titan/Pruebas de ejercicios/Catálogo de pesos libres/poses/0336.json",
+    "versions": [],
+    "dataset_name": "dumbbell lunge"
+  },
+  {
+    "id": "0454",
+    "name": "Curl araña con barra Z",
+    "aliases": [
+      "Curl araña con barra Z"
+    ],
+    "rows": [
+      193
+    ],
+    "viewer": "3D Models/Orange Titan/visor-pesos-libres/dist/index.html#0454",
+    "animation": "3D Models/Orange Titan/visor-pesos-libres/dist/assets/0454.json",
+    "poses": "3D Models/Orange Titan/Pruebas de ejercicios/Catálogo de pesos libres/poses/0454.json",
+    "versions": [],
+    "dataset_name": "ez barbell spider curl"
+  },
+  {
+    "id": "0447",
+    "name": "Curl bíceps barra Z",
+    "aliases": [
+      "Curl bíceps barra Z"
+    ],
+    "rows": [
+      197
+    ],
+    "viewer": "3D Models/Orange Titan/visor-pesos-libres/dist/index.html#0447",
+    "animation": "3D Models/Orange Titan/visor-pesos-libres/dist/assets/0447.json",
+    "poses": "3D Models/Orange Titan/Pruebas de ejercicios/Catálogo de pesos libres/poses/0447.json",
+    "versions": [],
+    "dataset_name": "ez barbell curl"
+  },
+  {
+    "id": "0406",
+    "name": "Encogimiento de hombros con mancuernas",
+    "aliases": [
+      "Encogimiento de hombros con mancuernas"
+    ],
+    "rows": [
+      237
+    ],
+    "viewer": "3D Models/Orange Titan/visor-pesos-libres/dist/index.html#0406",
+    "animation": "3D Models/Orange Titan/visor-pesos-libres/dist/assets/0406.json",
+    "poses": "3D Models/Orange Titan/Pruebas de ejercicios/Catálogo de pesos libres/poses/0406.json",
+    "versions": [],
+    "dataset_name": "dumbbell shrug"
+  },
+  {
+    "id": "0375",
+    "name": "Pull over con mancuerna",
+    "aliases": [
+      "Pull over con mancuerna"
+    ],
+    "rows": [
+      249
+    ],
+    "viewer": "3D Models/Orange Titan/visor-pesos-libres/dist/index.html#0375",
+    "animation": "3D Models/Orange Titan/visor-pesos-libres/dist/assets/0375.json",
+    "poses": "3D Models/Orange Titan/Pruebas de ejercicios/Catálogo de pesos libres/poses/0375.json",
+    "versions": [],
+    "dataset_name": "dumbbell pullover"
+  },
+  {
+    "id": "0074",
+    "name": "Rack pull",
+    "aliases": [
+      "Rack pull"
+    ],
+    "rows": [
+      251
+    ],
+    "viewer": "3D Models/Orange Titan/visor-pesos-libres/dist/index.html#0074",
+    "animation": "3D Models/Orange Titan/visor-pesos-libres/dist/assets/0074.json",
+    "poses": "3D Models/Orange Titan/Pruebas de ejercicios/Catálogo de pesos libres/poses/0074.json",
+    "versions": [],
+    "dataset_name": "barbell rack pull"
+  },
+  {
+    "id": "0064",
+    "name": "Remo 1 mano con barra",
+    "aliases": [
+      "Remo 1 mano con barra"
+    ],
+    "rows": [
+      252
+    ],
+    "viewer": "3D Models/Orange Titan/visor-pesos-libres/dist/index.html#0064",
+    "animation": "3D Models/Orange Titan/visor-pesos-libres/dist/assets/0064.json",
+    "poses": "3D Models/Orange Titan/Pruebas de ejercicios/Catálogo de pesos libres/poses/0064.json",
+    "versions": [],
+    "dataset_name": "barbell one arm bent over row"
+  },
+  {
+    "id": "0574",
+    "name": "Remo en T libre",
+    "aliases": [
+      "Remo en T libre"
+    ],
+    "rows": [
+      265
+    ],
+    "viewer": "3D Models/Orange Titan/visor-pesos-libres/dist/index.html#0574",
+    "animation": "3D Models/Orange Titan/visor-pesos-libres/dist/assets/0574.json",
+    "poses": "3D Models/Orange Titan/Pruebas de ejercicios/Catálogo de pesos libres/poses/0574.json",
+    "versions": [],
+    "dataset_name": "lever bent over row"
+  },
+  {
+    "id": "1459",
+    "name": "Peso muerto rumano mancuerna",
+    "aliases": [
+      "Peso muerto rumano mancuerna"
+    ],
+    "rows": [
+      273
+    ],
+    "viewer": "3D Models/Orange Titan/visor-pesos-libres/dist/index.html#1459",
+    "animation": "3D Models/Orange Titan/visor-pesos-libres/dist/assets/1459.json",
+    "poses": "3D Models/Orange Titan/Pruebas de ejercicios/Catálogo de pesos libres/poses/1459.json",
+    "versions": [],
+    "dataset_name": "dumbbell romanian deadlift"
+  },
+  {
+    "id": "1379",
+    "name": "Sóleo con mancuerna",
+    "aliases": [
+      "Sóleo con mancuerna"
+    ],
+    "rows": [
+      277
+    ],
+    "viewer": "3D Models/Orange Titan/visor-pesos-libres/dist/index.html#1379",
+    "animation": "3D Models/Orange Titan/visor-pesos-libres/dist/assets/1379.json",
+    "poses": "3D Models/Orange Titan/Pruebas de ejercicios/Catálogo de pesos libres/poses/1379.json",
+    "versions": [],
+    "dataset_name": "dumbbell seated calf raise"
+  },
+  {
+    "id": "0117",
+    "name": "Peso muerto sumo barra",
+    "aliases": [
+      "Peso muerto sumo barra"
+    ],
+    "rows": [
+      297
+    ],
+    "viewer": "3D Models/Orange Titan/visor-pesos-libres/dist/index.html#0117",
+    "animation": "3D Models/Orange Titan/visor-pesos-libres/dist/assets/0117.json",
+    "poses": "3D Models/Orange Titan/Pruebas de ejercicios/Catálogo de pesos libres/poses/0117.json",
+    "versions": [],
+    "dataset_name": "barbell sumo deadlift"
+  },
+  {
+    "id": "0310",
+    "name": "Elevación frontal mancuerna",
+    "aliases": [
+      "Elevación frontal mancuerna"
+    ],
+    "rows": [
+      304
+    ],
+    "viewer": "3D Models/Orange Titan/visor-pesos-libres/dist/index.html#0310",
+    "animation": "3D Models/Orange Titan/visor-pesos-libres/dist/assets/0310.json",
+    "poses": "3D Models/Orange Titan/Pruebas de ejercicios/Catálogo de pesos libres/poses/0310.json",
+    "versions": [],
+    "dataset_name": "dumbbell front raise"
+  },
+  {
+    "id": "0334",
+    "name": "Elevación laterales de pie",
+    "aliases": [
+      "Elevación laterales de pie"
+    ],
+    "rows": [
+      310
+    ],
+    "viewer": "3D Models/Orange Titan/visor-pesos-libres/dist/index.html#0334",
+    "animation": "3D Models/Orange Titan/visor-pesos-libres/dist/assets/0334.json",
+    "poses": "3D Models/Orange Titan/Pruebas de ejercicios/Catálogo de pesos libres/poses/0334.json",
+    "versions": [
+      {
+        "name": "Prueba inicial",
+        "mp4": "3D Models/Orange Titan/Pruebas de ejercicios/02-Elevacion-lateral.mp4",
+        "blender": "3D Models/Orange Titan/Pruebas de ejercicios/Blender/0334.blend",
+        "viewer_blender": "3D Models/Orange Titan/Pruebas de ejercicios/Blender/Visor/0334.blend",
+        "copper_blender": "3D Models/Orange Titan/Pruebas de ejercicios/Piel cobriza/Blender/0334.blend"
+      }
+    ],
+    "dataset_name": "dumbbell lateral raise"
+  },
+  {
+    "id": "0323",
+    "name": "Elevación unilateral mancuerna en banco inclinado",
+    "aliases": [
+      "Elevación unilateral mancuerna en banco inclinado"
+    ],
+    "rows": [
+      311
+    ],
+    "viewer": "3D Models/Orange Titan/visor-pesos-libres/dist/index.html#0323",
+    "animation": "3D Models/Orange Titan/visor-pesos-libres/dist/assets/0323.json",
+    "poses": "3D Models/Orange Titan/Pruebas de ejercicios/Catálogo de pesos libres/poses/0323.json",
+    "versions": [],
+    "dataset_name": "dumbbell incline one arm lateral raise"
+  },
+  {
+    "id": "0025",
+    "name": "Press banca con barra",
+    "aliases": [
+      "Press banca con barra"
+    ],
+    "rows": [
+      343,
+      344
+    ],
+    "viewer": "3D Models/Orange Titan/visor-pesos-libres/dist/index.html#0025",
+    "animation": "3D Models/Orange Titan/visor-pesos-libres/dist/assets/0025.json",
+    "poses": "3D Models/Orange Titan/Pruebas de ejercicios/Catálogo de pesos libres/poses/0025.json",
+    "versions": [],
+    "dataset_name": "barbell bench press"
+  },
+  {
+    "id": "0047",
+    "name": "Press inclinado con barra",
+    "aliases": [
+      "Press inclinado con barra"
+    ],
+    "rows": [
+      349
+    ],
+    "viewer": "3D Models/Orange Titan/visor-pesos-libres/dist/index.html#0047",
+    "animation": "3D Models/Orange Titan/visor-pesos-libres/dist/assets/0047.json",
+    "poses": "3D Models/Orange Titan/Pruebas de ejercicios/Catálogo de pesos libres/poses/0047.json",
+    "versions": [],
+    "dataset_name": "barbell incline bench press"
+  },
+  {
+    "id": "0314",
+    "name": "Press inclinado con mancuernas",
+    "aliases": [
+      "Press inclinado con mancuernas"
+    ],
+    "rows": [
+      350
+    ],
+    "viewer": "3D Models/Orange Titan/visor-pesos-libres/dist/index.html#0314",
+    "animation": "3D Models/Orange Titan/visor-pesos-libres/dist/assets/0314.json",
+    "poses": "3D Models/Orange Titan/Pruebas de ejercicios/Catálogo de pesos libres/poses/0314.json",
+    "versions": [],
+    "dataset_name": "dumbbell incline bench press"
+  },
+  {
+    "id": "0289",
+    "name": "Press plano mancuerna",
+    "aliases": [
+      "Press plano mancuerna"
+    ],
+    "rows": [
+      353
+    ],
+    "viewer": "3D Models/Orange Titan/visor-pesos-libres/dist/index.html#0289",
+    "animation": "3D Models/Orange Titan/visor-pesos-libres/dist/assets/0289.json",
+    "poses": "3D Models/Orange Titan/Pruebas de ejercicios/Catálogo de pesos libres/poses/0289.json",
+    "versions": [],
+    "dataset_name": "dumbbell bench press"
+  },
+  {
+    "id": "0043",
+    "name": "Sentadilla con barra",
+    "aliases": [
+      "Sentadilla con barra"
+    ],
+    "rows": [
+      354
+    ],
+    "viewer": "3D Models/Orange Titan/visor-pesos-libres/dist/index.html#0043",
+    "animation": "3D Models/Orange Titan/visor-pesos-libres/dist/assets/0043.json",
+    "poses": "3D Models/Orange Titan/Pruebas de ejercicios/Catálogo de pesos libres/poses/0043.json",
+    "versions": [
+      {
+        "name": "Prueba inicial",
+        "mp4": "3D Models/Orange Titan/Pruebas de ejercicios/03-Sentadilla.mp4",
+        "blender": "3D Models/Orange Titan/Pruebas de ejercicios/Blender/0043.blend",
+        "viewer_blender": "3D Models/Orange Titan/Pruebas de ejercicios/Blender/Visor/0043.blend",
+        "copper_blender": "3D Models/Orange Titan/Pruebas de ejercicios/Piel cobriza/Blender/0043.blend"
+      }
+    ],
+    "dataset_name": "barbell full squat"
+  },
+  {
+    "id": "0116",
+    "name": "Peso muerto piernas rigidas",
+    "aliases": [
+      "Peso muerto piernas rigidas"
+    ],
+    "rows": [
+      355
+    ],
+    "viewer": "3D Models/Orange Titan/visor-pesos-libres/dist/index.html#0116",
+    "animation": "3D Models/Orange Titan/visor-pesos-libres/dist/assets/0116.json",
+    "poses": "3D Models/Orange Titan/Pruebas de ejercicios/Catálogo de pesos libres/poses/0116.json",
+    "versions": [],
+    "dataset_name": "barbell straight leg deadlift"
+  },
+  {
+    "id": "0423",
+    "name": "Extensión a una mano con mancuerna por detrás de la cabeza",
+    "aliases": [
+      "Extensión a una mano con mancuerna por detrás de la cabeza"
+    ],
+    "rows": [
+      364
+    ],
+    "viewer": "3D Models/Orange Titan/visor-pesos-libres/dist/index.html#0423",
+    "animation": "3D Models/Orange Titan/visor-pesos-libres/dist/assets/0423.json",
+    "poses": "3D Models/Orange Titan/Pruebas de ejercicios/Catálogo de pesos libres/poses/0423.json",
+    "versions": [],
+    "dataset_name": "dumbbell standing one arm extension"
+  },
+  {
+    "id": "1748",
+    "name": "Press frances con barra Z",
+    "aliases": [
+      "Press frances con barra Z"
+    ],
+    "rows": [
+      377
+    ],
+    "viewer": "3D Models/Orange Titan/visor-pesos-libres/dist/index.html#1748",
+    "animation": "3D Models/Orange Titan/visor-pesos-libres/dist/assets/1748.json",
+    "poses": "3D Models/Orange Titan/Pruebas de ejercicios/Catálogo de pesos libres/poses/1748.json",
+    "versions": [],
+    "dataset_name": "ez bar lying close grip triceps extension behind head"
+  }
+]

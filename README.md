@@ -24,6 +24,8 @@
 
 ## 3D Models
 
+**[Orange Titan](3D%20Models/Orange%20Titan/README.md)** reúne 72 ejercicios interactivos, entre ellos el jalón al pecho sin marca y 71 movimientos de pesos libres. Consulta el [catálogo de vídeos y modelos](3D%20Models/Orange%20Titan/CATALOGO.md) o cruza [el índice JSON](data/orange-titan.json) con las fichas del dataset por `id`.
+
 Este fork conserva los 1.324 GIF originales en `videos/`. Los ejercicios convertidos tienen un GIF 3D por defecto en `data/exercises.json` y enlaces al original, al MP4 y a su modelo interactivo. Los demás siguen mostrando su GIF original.
 
 [Guía para abrir la galería y generar ejercicios](3D%20Models/README.md) · [GIF nuevos](3D%20Models/gifs) · [Vídeos MP4](3D%20Models/mp4) · [Modelo de Blender y recursos](3D%20Models/assets)

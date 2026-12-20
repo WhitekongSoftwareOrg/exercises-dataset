@@ -27,16 +27,27 @@ def verify():
     items = [item for item in catalog if item.get("atleta")]
     assert len(items) == len(SCENES)
     rows = set()
-    body, indices = mesh("titan-atleta")
+    bodies = {False: mesh("titan-atleta"), True: mesh("titan-articulada")}
+    revision = bodies[True][0]
+    # Cada lado tiene cinco cadenas con tres falanges y pesos independientes.
+    for slot in [*range(12, 18), *range(22, 28), *range(46, 64)]:
+        assert np.any((revision[:, 9:13] == slot) & (revision[:, 13:] > 0.9)), slot
+    for side, leg in [(1, 28), (-1, 33)]:
+        opposite = revision[revision[:, 0] * side < 0]
+        assert not np.any((opposite[:, 9:13] == leg) & (opposite[:, 13:] > 0))
+
     assert len({item["id"] for item in catalog}) == len(catalog)
     ground = []
     for item in items:
         code = item["id"]
+        body, indices = bodies[bool(item.get("articulada"))]
         assert tuple(item["filas"]) == SCENES[int(code) - 9000][1]
         assert not rows.intersection(item["filas"])
         rows.update(item["filas"])
         assert item["indicesCuerpo"] == len(indices)
         equipment, _ = mesh(item["maquina"])
+        if item.get("articulada"):
+            assert equipment[:, 9:13].max() < 46, code
         track = np.frombuffer(read_asset(VIEW / (code + ".js")), "<f4").reshape(
             FRAMES, 2, 64, 4
         )

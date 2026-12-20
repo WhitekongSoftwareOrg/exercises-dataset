@@ -1,6 +1,7 @@
 """Rig Titan en metros. Y negativo es el frente y Z es la vertical."""
 
 import numpy as np
+from anatomia import articulate
 from bastidores import CHROME, FRAME, GOLD, PLATE, RUBBER, Builder
 from escena import palette
 from hip_thrust import FLOOR, hinge
@@ -33,8 +34,8 @@ def arm(s):
 class Pose:
     def __init__(self, j, hip, trunk, pelvis=None):
         self.j = j
-        self.r = [trunk] * 38 + [I] * 20
-        self.t = [hip - trunk.apply(j[0])] * 38 + [np.zeros(3)] * 20
+        self.r = [trunk] * 38 + [I] * 26
+        self.t = [hip - trunk.apply(j[0])] * 38 + [np.zeros(3)] * 26
         self.trunk = trunk
         self.hip = np.array(hip)
         self.set(0, pelvis or trunk, self.hip)
@@ -94,27 +95,71 @@ class Pose:
         k += 2
         r = rotation or self.r[k]
         self.set(k, r, self.at(k))
-        for i, a in enumerate((48, 108, 151) if grip else (7, 13, 16), 1):
-            self.follow(k + i, k + i - 1, r * ry(s * a))
-        for i in range(4, 7):
-            self.follow(k + i, k)
+        # Repartir la pronación en el antebrazo sin desplazar el codo.
+        d = unit(self.at(k) - self.at(k - 1))
+        twist = self.r[k - 1].apply(X)
+        target = r.apply(X)
+        angle = np.arctan2(
+            np.cross(twist, target) @ d, twist @ target - (d @ twist) * (d @ target)
+        )
+        self.set(
+            k - 1,
+            R.from_rotvec(d * np.clip(angle, -1.45, 1.45) * 0.7) * self.r[k - 1],
+            self.at(k - 1),
+        )
+        articulate(self, s, float(grip))
+
+    def support(self, s, point, normal, direction, pole, flex=0.0):
+        # normal apunta fuera de la superficie y direction hacia los dedos.
+        r = basis(s * unit(normal), -unit(direction))
+        self.hand(
+            s,
+            np.asarray(point)
+            + r.apply([s * (0.024 + 0.016 * flex), 0, 0.072 + 0.005 * flex]),
+            pole,
+            r,
+            flex,
+        )
+
+    def thigh(self, s):
+        k = leg(s)
+        a = self.r[k]
+        direction = unit(self.at(k + 1) - self.at(k))
+        outside = unit(a.apply(s * 0.74 * X - 0.67 * Y))
+        pos = self.at(k) + direction * 0.123 + outside * 0.124
+        self.support(
+            s,
+            pos,
+            outside,
+            direction - 0.13 * s * X + 0.074 * outside,
+            s * X + 0.16 * Y,
+            0.035,
+        )
 
     def chest(self, weight=False):
         for s in SIDES:
-            self.hand(
-                s,
-                self.hip
-                + self.trunk.apply(
-                    [
-                        s * 0.152 if weight else -s * 0.042,
-                        -0.205 if weight else -0.177,
-                        0.26 + s * 0.045,
-                    ]
-                ),
-                self.trunk.apply([s * 0.8, -0.4, -1]),
-                self.trunk * ry(s * 112),
-                weight,
-            )
+            if weight:
+                self.support(
+                    s,
+                    self.hip + self.trunk.apply([s * 0.177, -0.199, 0.25]),
+                    self.trunk.apply(s * X),
+                    self.trunk.apply(-Y),
+                    self.trunk.apply([s * 0.72, 0.12, -1]),
+                    0.84,
+                )
+            else:
+                # Apoyar las palmas sobre los pectorales opuestos.
+                pos = self.hip + self.trunk.apply(
+                    [-s * 0.081, -0.176, 0.316 + s * 0.032]
+                )
+                self.support(
+                    s,
+                    pos,
+                    -self.trunk.apply(Y),
+                    self.trunk.apply([-s, 0, 0.47]),
+                    self.trunk.apply([s * 0.55, -0.56, -1]),
+                    0.067,
+                )
 
     def finish(self):
         return palette(self.r, np.array(self.t) + FLOOR, {})

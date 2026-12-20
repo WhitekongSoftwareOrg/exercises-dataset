@@ -305,7 +305,7 @@ def mesh(asset):
 def palette(rot, shift, fixed):
     qs = [r.as_quat() for r in rot]
     ts = list(shift)
-    for key in PROPS:
+    for key in PROPS[: max(0, 64 - len(qs))]:
         p, r = fixed.get(key, ([0, 0, -20], R.identity()))
         qs.append(r.as_quat())
         ts.append(p)

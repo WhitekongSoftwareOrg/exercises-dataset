@@ -64,7 +64,8 @@ def catalog():
                 files = [motion] + [LAB / "visor" / (name+".js") for name in
                     ("atleta",item["maquina"],"sombras-"+code,"shaders","agx","gimnasio")]
                 if item.get("atleta"):
-                    files.extend((LAB / "visor/titan-atleta.js", LAB / "visor/suelo-atleta.js"))
+                    mesh = "titan-articulada.js" if item.get("articulada") else "titan-atleta.js"
+                    files.extend((LAB / "visor" / mesh, LAB / "visor/suelo-atleta.js"))
                     for i in item["filas"]:
                         rows[i].setdefault("model","lab-"+code)
             if code in {"0585","0576","0739","0662"}:

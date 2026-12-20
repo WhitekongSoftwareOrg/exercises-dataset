@@ -3,7 +3,7 @@
 import numpy as np
 from atleta import SIDES, Gym, Pose, leg, rod, rx, ry, rz
 from bastidores import CHROME, FRAME, GOLD, PLATE, RUBBER
-from movimiento import I, X, Y, Z, basis
+from movimiento import I, X, Y, Z, basis, unit
 
 
 def thrust(j, n):
@@ -42,8 +42,16 @@ def thrust(j, n):
             b.shaft(s * 0.55, 0.061, 0.071, GOLD)
         b.box([0, -0.55, 0.026], [0.9, 0.45, 0.052], FRAME)
     if n == 141:
+        # Aro continuo en el plano transversal de los muslos.
+        for side in SIDES:
+            for angle in range(-90, 90, 10):
+                arc = [
+                    side * X * 0.087 * np.cos(t) + Z * 0.107 * np.sin(t)
+                    for t in np.deg2rad([angle, angle + 10])
+                ]
+                b.cylinder(*(a for a in arc), 0.016, GOLD, 4 if side == 1 else 5)
         for i in (0, 2):
-            b.link(4 + i, 5 + i, 0.025, GOLD)
+            b.link(2 + 2 * i, 3 + 2 * i, 0.016, GOLD)
 
     def pose(u):
         a = rx(-81 - 40 * u if floor else -53 - 37 * u)
@@ -63,8 +71,8 @@ def thrust(j, n):
             bar[1] = 0.025
             bar[2] += 0.018 * (1 - u) ** 5 - 0.009 * np.sin(np.pi * u)
         if n == 285:
-            bar = hip + [-0.103, 0.012, 0.292]
-            p.set(39, ry(-90), bar)
+            bar = hip + [-0.084, 0.032, 0.283]
+            p.set(39, rx(-12) * ry(-90), bar)
         else:
             p.set(39, I, bar)
         for s in SIDES:
@@ -85,12 +93,13 @@ def thrust(j, n):
             if n == 288:
                 rod(p, 42 if s == 1 else 44, [s * 0.48, 0.53, 0.68], bar + s * 0.48 * X)
             if n == 285:
-                p.hand(
+                p.support(
                     s,
-                    bar + [s * 0.103, 0.04, 0.06],
-                    s * X - 0.5 * Z,
-                    basis(s * Z, Y),
-                    True,
+                    bar + rx(-12).apply([s * 0.056, 0.056, 0.153]),
+                    rx(-12).apply(Z),
+                    rx(-12).apply(-Y - s * 0.49 * X),
+                    s * X - 0.33 * Z,
+                    0.41,
                 )
             elif loaded:
                 p.hand(
@@ -105,14 +114,17 @@ def thrust(j, n):
             else:
                 p.hand(s, hip + [s * 0.18, 0, 0.115], s * X - 0.38 * Z, basis(s * Z, Y))
         if n == 141:
-            knees = [p.at(leg(s) + 1) * 0.84 + p.at(leg(s)) * 0.16 for s in SIDES]
+            knees = []
+            for side in SIDES:
+                k = leg(side)
+                center = p.at(k) * 0.25 + p.at(k + 1) * 0.75
+                center = center + 0.019 * unit(np.cross(X, p.at(k) - p.at(k + 1)))
+                knees.append(center)
+                axis = unit(np.cross(X, p.at(k) - p.at(k + 1)))
+                p.set(42 + len(knees) - 1, basis(X, axis), center)
             for i in (0, 2):
-                rod(
-                    p,
-                    42 + i,
-                    knees[0] + Z * (i - 1) * 0.094,
-                    knees[1] + Z * (i - 1) * 0.094,
-                )
+                offset = (i - 1) * 0.107 * axis
+                rod(p, 40 + 2 * i, knees[0] + offset, knees[1] + offset)
         return p
 
     return b, pose, [1, -0.66, 0.56]
@@ -184,8 +196,8 @@ def seated(j, n):
         b.beam([-0.34, 0, 0], [-0.34, 0.096, -0.37], 0.055, FRAME, 1)
         b.beam([-0.34, -0.48, 0.63], [-0.31, -0.317, 0.11], 0.056)
     for s in SIDES:
-        b.beam([s * 0.31, 0, 0.22], [s * 0.31, 0, 0.51], 0.052)
-        b.cylinder([s * 0.31, -0.215, 0.53], [s * 0.31, 0.07, 0.53], 0.024, RUBBER)
+        b.beam([s * 0.31, 0.105, 0.22], [s * 0.31, 0.105, 0.484], 0.052)
+        b.cylinder([s * 0.31, -0.043, 0.506], [s * 0.31, 0.157, 0.506], 0.023, RUBBER)
         if curl:
             continue
         slot = 1 if s == 1 else 2
@@ -200,7 +212,7 @@ def seated(j, n):
         p = Pose(j, [0, 0, 0.648], rx(-5), I)
         for s in SIDES:
             k = leg(s)
-            p.hand(s, [s * 0.31, -0.108, 0.594], s * X + Y, rz(-s * 14), True)
+            p.support(s, [s * 0.31, 0.036, 0.506], s * X, -Z, s * 0.49 * X + Y, 0.94)
             angle = 0 if curl else s * (5 + 39 * (1 - u if inward else u))
             turn = rz(angle)
             p.chain(s, turn * rx(-91), rx(-80 + 84 * u) if curl else turn)
@@ -215,13 +227,13 @@ def seated(j, n):
 
 def band(b):
     for i in range(4):
-        b.link(8 + 2 * i, 9 + 2 * i, 0.019, GOLD)
+        b.link(2 * i, 1 + 2 * i, 0.019, GOLD)
 
 
 def stretch(p, a, b, axis=Y, r=0.073):
     pts = [a + axis * r, b + axis * r, b - axis * r, a - axis * r]
     for i in range(4):
-        rod(p, 46 + 2 * i, pts[i], pts[(i + 1) % 4])
+        rod(p, 38 + 2 * i, pts[i], pts[(i + 1) % 4])
 
 
 def stand(j, n):
@@ -284,7 +296,7 @@ def stand(j, n):
                 b.beam(pivot, [0.42, pivot[1], 0.04], 0.06)
                 b.beam([0.42, -1.05, 0.05], [0.42, 0.65, 0.05], 0.068)
                 b.link(5, 6, 0.034, FRAME)
-                b.link(7, 8, 0.029, CHROME)
+                b.link(1, 2, 0.029, CHROME)
                 b.cylinder(pivot - 0.044 * X, pivot + 0.044 * X, 0.063, GOLD)
     if n == 281:
         b.box([0, 0, 0.027], [0.76, 0.66, 0.054], FRAME)
@@ -300,7 +312,7 @@ def stand(j, n):
         p.head(-12 if kick else -3)
         p.foot(-1, [-0.166, 0, 0.111], -Y, rz(-6))
         if lateral:
-            angle = 38 - 48 * u if ad else 3 + 37 * u
+            angle = 38 - 48 * u if ad else 7 + 34 * u
             rot = ry(-angle) * rx(-14 if ad else 18 * u if n == 292 else -8)
             p.chain(1, rot, rot * rx(6), rot)
         elif curl:
@@ -336,23 +348,18 @@ def stand(j, n):
                 corner = pad.copy()
                 corner[0] = pivot[0]
                 rod(p, 43, pivot, corner)
-                rod(p, 45, corner, pad)
+                rod(p, 39, corner, pad)
         for s in SIDES:
             if lateral and (machine or cable) and s == (1 if ad else -1):
-                p.hand(s, [s * 0.41, -0.24, 1.34], s * X + Y, rx(-45), True)
+                p.support(s, [s * 0.41, -0.24, 1.345], s * X, -Y, s * X - Z, 0.95)
             elif not lateral and (machine or cable):
                 p.hand(
                     s, [s * 0.248, y + 0.07, 1.237], s * X + Y, basis(s * Z, Y), True
                 )
             else:
-                p.hand(
-                    s,
-                    p.hip + a.apply([s * 0.195, -0.08, 0.115]),
-                    s * X + Y,
-                    a * rx(-26),
-                )
+                p.thigh(s)
         if n == 281:
-            for k in range(38):
+            for k in (*range(38), *range(46, 64)):
                 p.t[k] = p.t[k] + 0.054 * Z
         return p
 
@@ -397,10 +404,11 @@ def prone(j, n):
     b.beam([-0.34, 0.37, 0.11], [-0.34, 0.37, 0.72], 0.066)
     b.beam([-0.34, 0.37, 0.11], [0, 0.12, 0.11], 0.06)
     b.cylinder([-0.345, 0.37, 0.71], [-0.25, 0.37, 0.71], 0.072, GOLD)
-    b.cylinder([-0.347, -0.12, -0.368], [0.27, -0.12, -0.368], 0.064, RUBBER, 1)
-    b.beam([-0.345, 0, 0], [-0.345, -0.12, -0.368], 0.047, FRAME, 1)
+    b.cylinder([-0.347, 0.124, -0.368], [0.27, 0.124, -0.368], 0.064, RUBBER, 1)
+    b.beam([-0.345, 0, 0], [-0.345, 0.124, -0.368], 0.047, FRAME, 1)
     for s in SIDES:
-        b.cylinder([s * 0.24, -0.84, 0.48], [s * 0.24, -0.70, 0.57], 0.023, CHROME)
+        b.beam([s * 0.223, -0.62, 0.445], [s * 0.223, -0.864, 0.273], 0.041)
+        b.cylinder([s * 0.223, -0.90, 0.274], [s * 0.223, -0.692, 0.274], 0.022, CHROME)
 
     def pose(u):
         p = Pose(j, [0, -0.113, 0.679], rx(90))
@@ -408,7 +416,7 @@ def prone(j, n):
         for s in SIDES:
             r = rx(91 + 97 * u if s == 1 or n == 34 else 91)
             p.chain(s, rx(92), r)
-            p.hand(s, [s * 0.25, -0.714, 0.526], s * X + Z, rx(0), True)
+            p.support(s, [s * 0.223, -0.776, 0.274], s * X, -Z, s * X + Y, 0.92)
         p.set(39, p.r[29], p.at(29) - p.at(29)[0] * X)
         return p
 
@@ -432,8 +440,8 @@ def quadruped(j, n):
         b.bar(small=True)
 
     def pose(u):
-        p = Pose(j, [0, 0, h + 0.605], rx(93), I)
-        p.head(-11)
+        p = Pose(j, [0, -0.048, h + 0.560], rx(87), rx(77))
+        p.head(-8)
         for s in SIDES:
             k = leg(s)
             if s == -1:
@@ -446,7 +454,7 @@ def quadruped(j, n):
                     ry(-46 * u) * rx(152),
                 )
             elif n == 102:
-                p.foot(s, [0.135, 0.48, h + 0.66 + 0.39 * u], -Y - Z, rx(180))
+                p.foot(s, [0.135, 0.48, h + 0.66 + 0.39 * u], -Z, rx(180))
                 p.set(39, I, p.at(k + 2) + [0, -0.045, 0.115])
             else:
                 p.chain(
@@ -455,7 +463,7 @@ def quadruped(j, n):
                     rx(95 + 69 * u if n == 290 else 91 + 8 * u),
                     rx(152 + 20 * u),
                 )
-            p.hand(s, [s * 0.16, -0.464, h + 0.085], s * X + Y, rx(-72))
+            p.support(s, [s * 0.158, -0.586, h + 0.003], Z, -Y, s * X + Y)
         if n == 289:
             cuff = p.at(30) * 0.85 + p.at(29) * 0.15
             p.set(41, p.r[29], cuff)
@@ -495,8 +503,8 @@ def upright_thrust(j, n):
         b.beam([x, 0.53, 0.06], [x, 0.53, 1.25], 0.075)
         b.cylinder([x - 0.05, 0.53, 1.14], [x + 0.05, 0.53, 1.14], 0.074, GOLD)
         b.link(2 if s == 1 else 4, 3 if s == 1 else 5, 0.029, FRAME)
-        b.beam([x, -0.53, 0.06], [x, -0.53, 1.38], 0.06)
-        b.cylinder([x, -0.53, 1.28], [x, -0.53, 1.57], 0.023, RUBBER)
+        b.beam([x, -0.478, 0.06], [x, -0.478, 1.30], 0.06)
+        b.cylinder([x, -0.478, 1.28], [x, -0.478, 1.57], 0.023, RUBBER)
 
     def pose(u):
         hip = np.array([0, 0.297 * (1 - u), 0.944 + 0.177 * u])
@@ -506,11 +514,17 @@ def upright_thrust(j, n):
         p.set(39, I, pad)
         for s in SIDES:
             p.foot(s, [s * 0.20, 0, 0.171], -Y + s * 0.14 * X)
-            p.hand(s, [s * 0.39, -0.485, 1.337], s * X + Z, rx(-27), True)
+            p.support(s, [s * 0.39, -0.478, 1.354], s * X, -Y, s * X - 0.8 * Z, 0.96)
             rod(p, 40 if s == 1 else 42, [s * 0.39, 0.53, 1.14], pad + s * 0.37 * X)
         return p
 
     return b, pose, [1, -0.38, 0.26]
+
+
+def grasp(p, s, center, normal, direction, pole):
+    # Centro del hueco entre palma y falanges con los dedos cerrados.
+    r = basis(s * normal, -direction)
+    p.hand(s, center + r.apply([s * 0.035, 0, 0.086]), pole, r, 0.96)
 
 
 def squat(j, n):
@@ -547,7 +561,11 @@ def squat(j, n):
             b.beam([s * 0.105, 0, 0], [s * 0.079, 0, -0.112], 0.026, FRAME, 1)
         b.shaft(0, 0.12, 0.016, CHROME)
     if n in (115, 172):
-        b.db()
+        b.shaft(0, 0.18, 0.016, CHROME)
+        for s in SIDES:
+            b.shaft(s * 0.157, 0.05, 0.108, PLATE)
+            b.shaft(s * 0.157, 0.053, 0.063, GOLD)
+            b.shaft(s * 0.157, 0.056, 0.04, FRAME)
     if shoulder or n in (109, 110, 112, 116, 297, 355):
         b.bar(small=shoulder)
     if n == 296:
@@ -556,7 +574,21 @@ def squat(j, n):
     if cable:
         b.tower(0, 1.13 if n == 147 else -1.17)
         b.link(2, 3, 0.009, CHROME)
-        b.shaft(0, 0.14 if n == 147 else 0.44, 0.016, RUBBER if n == 147 else CHROME)
+        if n == 147:
+            for side in SIDES:
+                b.cylinder([0, 0.12, 0], [side * 0.068, 0.065, 0], 0.016, RUBBER, 1)
+                b.cylinder(
+                    [side * 0.068, 0.065, 0],
+                    [side * 0.068, -0.072, 0],
+                    0.016,
+                    RUBBER,
+                    1,
+                )
+                b.cylinder(
+                    [side * 0.068, -0.07, 0], [side * 0.068, -0.096, 0], 0.033, GOLD, 1
+                )
+        else:
+            b.shaft(0, 0.44, 0.016, CHROME)
     if belt:
         for s in SIDES:
             b.box([s * 0.276, 0, 0.106], [0.319, 0.65, 0.212], FRAME)
@@ -580,9 +612,15 @@ def squat(j, n):
             b.shaft(s * 0.69, 0.059, 0.201, PLATE)
             b.shaft(s * 0.69, 0.063, 0.078, GOLD)
             b.shaft(s * 0.69, 0.10, 0.045, CHROME)
-            b.beam([x, 0, 0], [x, -0.276, 0], 0.065, FRAME, 1)
-            b.cylinder([s * 0.302, -0.276, 0], [x, -0.276, 0], 0.021, CHROME, 1)
-        b.shaft(0, 0.62, 0.034, FRAME)
+            if n == 173:
+                b.beam([x, 0, 0], [x, -0.276, 0], 0.065, FRAME, 1)
+                b.cylinder([s * 0.302, -0.276, 0], [x, -0.276, 0], 0.021, CHROME, 1)
+            else:
+                b.cylinder([s * 0.34, 0, 0], [s * 0.79, 0, 0], 0.034, FRAME, 1)
+                b.cylinder([s * 0.34, 0, 0], [s * 0.34, -0.245, 0], 0.016, CHROME, 1)
+                b.box([x, 0, 0], [0.094, 0.09, 0.105], FRAME, 1)
+        if n == 173:
+            b.shaft(0, 0.62, 0.034, FRAME)
         b.box([0, 0.5, 1.93], [1.2, 0.09, 0.085], FRAME)
         if n == 173:
             b.box([0, -0.10, -0.22], [0.48, 0.105, 0.69], RUBBER, 1, rot=rx(-21))
@@ -601,12 +639,16 @@ def squat(j, n):
             if n == 355
             else 0.902
         )
+        if n == 297:
+            low = 0.577
         if n == 85:
             low = 0.861
         top = 1.015 if sumo else 1.010 if split or belt else 1.068
         angle = (24 if deep else 53 if sumo else 76) * t
         if n == 85:
             angle = 57 * t
+        if n == 297:
+            angle = 63 * t
         if n == 109:
             angle = 64 * t
         if n == 173:
@@ -618,6 +660,8 @@ def squat(j, n):
             back = ybar - rx(angle).apply([0, 0.121, 0.421])[1]
         if n == 173:
             back = 0.124 - 0.14 * t
+        if n == 147:
+            back = 0.36 * t - 0.045 * u
         hip = np.array([0, back, height + low * t + top * u])
         a = rx(angle)
         p = Pose(j, hip, a, rx(angle * 0.56))
@@ -652,6 +696,16 @@ def squat(j, n):
                 bar = hip + a.apply([0, 0.265, 0.436])
             p.set(39, I, bar)
             for s in SIDES:
+                if n != 173:
+                    grasp(
+                        p,
+                        s,
+                        bar + s * 0.378 * X,
+                        (a * rx(28)).apply(Y),
+                        (a * rx(28)).apply(Z),
+                        a.apply(Y - Z) + s * 0.24 * X,
+                    )
+                    continue
                 p.hand(
                     s,
                     bar + [s * 0.39, -0.062 if n != 173 else -0.29, -0.064],
@@ -661,41 +715,63 @@ def squat(j, n):
                 )
         else:
             shoulderpos = (p.at(9) + p.at(19)) * 0.5
-            z = shoulderpos[2] - (
-                0.473 if n == 147 else 0.535 if kb or n in (115, 172) else 0.567
-            )
-            if n in (107, 108, 114, 115, 116, 297):
-                z = max(z, 0.23)
-            bar = np.array([0, ybar, z])
-            if kb or n in (115, 172, 147):
-                bar[1] = -0.18 + 0.21 * t if n == 147 else -0.197
+            z = shoulderpos[2] - 0.567
+            if db or n == 296:
+                bar = np.array([0, ybar, max(z, 0.23) if n == 107 else z])
+            else:
+                # Elegir la altura a partir del alcance real de ambos brazos.
+                x = (
+                    0.34
+                    if hack
+                    else 0.052
+                    if kb or n in (115, 172)
+                    else 0.205
+                    if sumo
+                    else 0.268
+                )
+                y = -0.197 if kb or n in (115, 172) else ybar
+                reach = sum(np.linalg.norm(d) for d in np.diff(j[9:12], axis=0)) - 0.003
+                # Intersección del raíl con la esfera de alcance de la muñeca.
+                rail = Z + 0.43 * Y if hack else Z
+                start = np.array([x, -0.498 if hack else y, 0])
+                delta = (
+                    start + 0.086 * Z + (0.035 * X if hack else -0.035 * Y) - p.at(9)
+                )
+                mid = -(delta @ rail) / (rail @ rail)
+                dist = np.linalg.norm(delta + mid * rail)
+                z = mid - np.sqrt(max(0, reach**2 - dist**2) / (rail @ rail))
+                y = (start + z * rail)[1]
+                if n == 297:
+                    z = max(0.218, z)
+                if n in (115, 172):
+                    z = max(0.16, z)
+                bar = np.array([0, y, z])
             if db:
                 bar[1] = shoulderpos[1] - 0.041
             if n == 113:
                 rod(p, 40, [0, -1.17, 0.15], bar)
             if n == 147:
-                rod(p, 40, [0, 1.13, 0.15], bar)
-            if n in (115, 172):
-                bar[2] += 0.085
+                bar = hip + [0, -0.186, -0.155]
+                rod(p, 40, [0, 1.13, 0.15], bar + 0.12 * Y)
             if hack:
-                anchor = np.array([0, -0.38 + 0.43 * z, z])
-                p.set(39, I, anchor)
-                bar = anchor - 0.276 * Y
+                p.set(39, I, [0, -0.38 + 0.43 * z, z])
             else:
-                p.set(39, ry(90) if n in (115, 172) else I, bar)
+                p.set(39, I, bar)
             for s in SIDES:
-                x = (
-                    0.31
-                    if db
-                    else 0.363
-                    if hack
-                    else 0.074
-                    if kb or n in (147, 115, 172)
-                    else 0.213
-                    if sumo
-                    else 0.294
-                )
-                handle = bar + s * x * X
+                if not db and n != 296:
+                    if n == 147 or hack:
+                        grasp(
+                            p,
+                            s,
+                            bar + s * (0.068 if n == 147 else x) * X,
+                            s * X,
+                            -Z,
+                            Y + s * X,
+                        )
+                    else:
+                        grasp(p, s, bar + s * x * X, -Y, -Z, Y + s * X)
+                    continue
+                handle = bar + s * (0.31 if db else 0.294) * X
                 if db:
                     p.set(39 if s == 1 else 40, rz(90), handle)
                 if n == 296:
@@ -704,7 +780,7 @@ def squat(j, n):
                     s,
                     handle + [0, 0.02, 0.079],
                     s * X + Y,
-                    I if db or n in (115, 172) else basis(-s * Y, Z),
+                    I if db else basis(-s * Y, Z),
                     True,
                 )
         return p
@@ -736,16 +812,36 @@ def switches(j, n):
     b.box([0, -0.23, 0.009], [1.54, 1.34, 0.018], RUBBER)
 
     def pose(u):
-        p = Pose(j, [0, 0, 0.207], rx(-24), I)
-        a = (2 * u - 1) * 76
+        p = Pose(j, [0, 0, 0.246], rx(-24), rx(-22))
+        a = (2 * u - 1) * 92
         for s in SIDES:
             p.foot(
                 s,
-                [s * 0.52, -0.432, 0.156],
-                Z * np.cos(np.deg2rad(a)) + (X + s * 0.92 * Y) * np.sin(np.deg2rad(a)),
+                [
+                    s * 0.441,
+                    -0.551,
+                    0.099
+                    + 0.056 * np.cos(np.deg2rad(a))
+                    + 0.014 * np.sin(np.deg2rad(2 * a)) ** 2,
+                ],
+                Z * np.cos(np.deg2rad(a)) + (X + s * 0.62 * Y) * np.sin(np.deg2rad(a)),
                 ry(a) * rz(25 * s),
             )
-            p.hand(s, [s * 0.297, 0.414, 0.159], s * X + Y, rx(76))
+            k = leg(s)
+            # La rótula y el empeine siguen el plano de flexión de la rodilla.
+            thigh = p.at(k + 1) - p.at(k)
+            shin = p.at(k + 2) - p.at(k + 1)
+            hinge = unit(np.cross(thigh, shin))
+            for bone, d in [(k, thigh), (k + 1, shin)]:
+                p.set(
+                    bone,
+                    basis(hinge, -d) * basis(X, j[bone] - j[bone + 1]).inv(),
+                    p.at(bone),
+                )
+            p.set(k + 2, p.r[k + 1] * rx(42), p.at(k + 2))
+            for toe in (k + 3, k + 4):
+                p.follow(toe, k + 2)
+            p.support(s, [s * 0.335, 0.245, 0.031], Z, -Y + s * 0.84 * X, s * X + Y)
         return p
 
     return b, pose, [0.37, -1, 0.68]
@@ -762,8 +858,8 @@ def horizontal_press(j, n):
         for y in (-1.03, 0.252):
             b.beam([x, y, 0.06], [x, y, 0.45], 0.086)
         b.beam([x, 0.32, 0.11], [0, 0.32, 0.11], 0.08)
-        b.cylinder([s * 0.31, 0.11, 0.558], [s * 0.31, 0.463, 0.558], 0.028, CHROME)
-        b.beam([s * 0.31, 0.46, 0.558], [s * 0.31, 0.46, 0.12], 0.049)
+        b.cylinder([s * 0.34, 0.11, 0.59], [s * 0.34, 0.463, 0.59], 0.016, CHROME)
+        b.beam([s * 0.34, 0.46, 0.59], [s * 0.34, 0.46, 0.12], 0.049)
         b.box([x, 0, 0.423], [0.106, 0.201, 0.109], PLATE, 1)
         b.beam([x, 0, 0.426], [x, 0, 0.768], 0.07, FRAME, 1)
         b.cylinder([x, 0.01, 0.704], [x * 1.41, 0.01, 0.704], 0.027, CHROME, 1)
@@ -777,8 +873,13 @@ def horizontal_press(j, n):
         pad = -0.246 - 0.416 * u
         p.set(39, I, [0, pad, 0])
         for s in SIDES:
-            p.hand(s, [s * 0.31, 0.287, 0.64], s * X + Y, rx(-12), True)
-            p.foot(s, [s * 0.392, pad + 0.158, 0.726], s * X + Z, rx(-90) * rz(s * 33))
+            grasp(p, s, np.array([s * 0.34, 0.305, 0.59]), s * X, -Z, s * X + Y)
+            p.foot(
+                s,
+                [s * 0.291, pad + 0.158, 0.726],
+                s * 0.31 * X + Z,
+                rx(-90) * rz(s * 22),
+            )
         return p
 
     return b, pose, [1, -0.38, 0.52]

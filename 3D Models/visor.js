@@ -21,6 +21,7 @@ const titanIds=new Set(["0585","0576","0739","0662"]);
 let titan=null, roomReady;
 const gymScenes={"0585":1,"0576":2,"0739":3,"9286":4};
 let atletaTexture, femaleBody;
+const femaleMeshes=new Map();
 for(const row of catalogo)if(row.atleta)gymScenes[row.id]=5;
 function loadRoom(){
  if(!roomReady)roomReady=new Promise((resolve,reject)=>{
@@ -163,10 +164,14 @@ async function select(row){
  document.querySelectorAll(".card").forEach(b=>b.setAttribute("aria-pressed",b.dataset.id===row.id));
  try{await startup;
  const useTitan=titanIds.has(row.id);
- if(row.atleta&&!femaleBody){
-   const buffer=await load("titan-atleta");
-   if(token!==revision)return;
-   femaleBody=createGeometry(buffer);
+ if(row.atleta){
+   const key=row.articulada?"titan-articulada":"titan-atleta";
+   if(!femaleMeshes.has(key)){
+     const buffer=await load(key);
+     if(token!==revision)return;
+     femaleMeshes.set(key,createGeometry(buffer));
+   }
+   femaleBody=femaleMeshes.get(key);
  }
  if((row.atleta||row.id==="9286")&&!atletaTexture){
    const rgb=await load("atleta");

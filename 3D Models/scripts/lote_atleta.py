@@ -2,7 +2,6 @@
 
 import csv
 import json
-import os
 import shutil
 import subprocess
 import sys
@@ -14,6 +13,7 @@ import hip_thrust as ht
 import iluminacion as light
 import numpy as np
 import suelo_atleta as ground
+from anatomia import revised
 from PIL import Image
 
 OUT = g.OUT
@@ -254,7 +254,7 @@ def movie(st, cam, track, path):
 
 
 def generate(ids, folder, preview=False):
-    model = ht.titan()
+    model = revised(ht.titan())
     g.BGFRAG = ground.FRAGMENT
     g.SIZE = (510, 480) if preview else (1020, 960)
     st = None
@@ -263,8 +263,7 @@ def generate(ids, folder, preview=False):
         print(code, flush=True)
         mesh, track, cam, props, idx = build(n, model)
         if not preview:
-            if not os.getenv("REUSE_SHADOWS"):
-                light.bake(code, track, mesh, folder, athlete=True)
+            light.bake(code, track, mesh, folder, athlete=True)
             shutil.copyfile(folder / f"sombras-{code}.js", folder / "sombras-9286.js")
         else:
             width = 1024
@@ -301,22 +300,9 @@ def generate(ids, folder, preview=False):
         tex.release()
         raw = light.read_asset(folder / ("sombras-" + code + ".js"))
         offset = np.array([len(model[1])], "<u4").tobytes()
-        g.bundle(VIEW / ("sombras-" + code + ".js"), offset + raw[4:] + floor.tobytes())
-        for file in [
-            machine + ".js",
-            code + ".js",
-            code + ".jpg",
-            code + ".mp4",
-            code + ".gif",
-        ]:
-            dest = (
-                OUT / "mp4"
-                if file.endswith(".mp4")
-                else OUT / "gifs"
-                if file.endswith(".gif")
-                else VIEW
-            )
-            shutil.copyfile(folder / file, dest / file)
+        g.bundle(
+            folder / ("sombras-" + code + ".js"), offset + raw[4:] + floor.tobytes()
+        )
         group = equipment_group(n)
         row = dict(
             id=code,
@@ -324,6 +310,7 @@ def generate(ids, folder, preview=False):
             correctivo=None,
             maquina=machine,
             atleta=True,
+            articulada=True,
             indicesCuerpo=len(model[2]),
             video="mp4/" + code + ".mp4",
             gif="gifs/" + code + ".gif",
@@ -340,8 +327,8 @@ def generate(ids, folder, preview=False):
 
 
 def publish(folder):
-    _, v, f, _ = ht.titan()
-    bundle_mesh(VIEW / "titan-atleta.js", v, f)
+    _, v, f, _ = revised(ht.titan())
+    bundle_mesh(VIEW / "titan-articulada.js", v, f)
     (VIEW / "suelo-atleta.js").write_text(
         "const fondoAtleta=" + json.dumps(ground.FRAGMENT) + ";"
     )
@@ -354,10 +341,22 @@ def publish(folder):
         assert not any(
             item["id"] == row["id"] and not item.get("atleta") for item in catalog
         )
-    catalog = [r for r in catalog if r["id"] not in {u["id"] for u in update}]
-    path.write_text(
-        "const catalogo=" + json.dumps(catalog + update, ensure_ascii=False) + ";"
-    )
+    for row in update:
+        code = row["id"]
+        for filename in [
+            row["maquina"] + ".js",
+            code + ".js",
+            "sombras-" + code + ".js",
+            code + ".jpg",
+            row["video"],
+            row["gif"],
+        ]:
+            dest = OUT / filename if "/" in filename else VIEW / filename
+            shutil.copyfile(folder / dest.name, dest)
+    by_id = {row["id"]: row for row in catalog}
+    by_id.update({row["id"]: row for row in update})
+    catalog = list(by_id.values())
+    path.write_text("const catalogo=" + json.dumps(catalog, ensure_ascii=False) + ";")
     print(len(update), "animaciones", sum(len(u["filas"]) for u in update), "filas")
 
 

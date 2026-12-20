@@ -90,8 +90,8 @@ def visibility(p, n, faces, adjacency):
     return np.bitwise_or.reduce(six << np.arange(0,30,6,dtype='<u4'), axis=1)
 
 
-def bake(code, palettes, machine, folder):
-    if code == "9286":  # La escena ya incluye la atleta y el equipo.
+def bake(code, palettes, machine, folder, athlete=False):
+    if code == "9286" or athlete:  # La escena ya incluye la atleta y el equipo.
         v, f, grips = b"", b"", 0
     else:
         v, f, _, grips = titan_geometry(VISOR)
@@ -103,9 +103,13 @@ def bake(code, palettes, machine, folder):
     adj = sparse.csr_matrix((np.ones(faces.size,'f'),edges),shape=(count,count))
     adj = adj+adj.T+3*sparse.eye(count,dtype='f')
     adj = sparse.diags(1/np.asarray(adj.sum(1)).ravel()) @ adj
-    assert len(palettes)%STEP == 0
-    data = np.zeros((len(palettes)//STEP, (count+WIDTH-1)//WIDTH, WIDTH),'<u4')
-    for i, pal in enumerate(palettes[::STEP]):
+    step = len(palettes)//8 if athlete else STEP
+    assert len(palettes)%step == 0
+    data = np.zeros((len(palettes)//step, (count+WIDTH-1)//WIDTH, WIDTH),'<u4')
+    for i, pal in enumerate(palettes[::step]):
+        if athlete and i>4:
+            data[i] = data[8-i]
+            continue
         p,n = posed(vertices,pal,code=="0585")
         data[i].ravel()[:count] = visibility(p,n,faces,adj)
         print(code,i+1,len(data),flush=True)

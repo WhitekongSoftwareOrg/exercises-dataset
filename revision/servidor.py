@@ -60,9 +60,13 @@ def catalog():
         motion = LAB / f"visor/{code}.js"
         if motion.exists():
             files = [motion, LAB / "visor/malla.js"]
-            if code == "9286":
+            if code == "9286" or item.get("atleta"):
                 files = [motion] + [LAB / "visor" / (name+".js") for name in
-                    ("atleta",item["maquina"],"sombras-9286","shaders","agx","gimnasio")]
+                    ("atleta",item["maquina"],"sombras-"+code,"shaders","agx","gimnasio")]
+                if item.get("atleta"):
+                    files.extend((LAB / "visor/titan-atleta.js", LAB / "visor/suelo-atleta.js"))
+                    for i in item["filas"]:
+                        rows[i].setdefault("model","lab-"+code)
             if code in {"0585","0576","0739","0662"}:
                 files = [motion, LAB / "visor/titan.js", LAB / "visor/shaders.js"]
                 if item["maquina"]:
@@ -70,6 +74,7 @@ def catalog():
                                   LAB / f"visor/sombras-{code}.js"])
                     files.append(LAB / ("visor/"+item["maquina"]+".js"))
             models["lab-"+code] = dict(name=item["titulo"], version=fingerprint(files),
+                                       atleta=bool(item.get("atleta") or code=="9286"),
                                        thumb=f"/lab/visor/{code}.jpg",url="/lab/index.html#"+code)
     for i,code in EXTRAS.items():
         if "lab-"+code in models:

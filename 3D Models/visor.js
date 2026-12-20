@@ -20,7 +20,8 @@ function program(v,f){const p=gl.createProgram();for(const [src,type] of [[v,gl.
 const titanIds=new Set(["0585","0576","0739","0662"]);
 let titan=null, roomReady;
 const gymScenes={"0585":1,"0576":2,"0739":3,"9286":4};
-let atletaTexture;
+let atletaTexture, femaleBody;
+for(const row of catalogo)if(row.atleta)gymScenes[row.id]=5;
 function loadRoom(){
  if(!roomReady)roomReady=new Promise((resolve,reject)=>{
   const script=document.createElement("script");
@@ -41,7 +42,7 @@ function loadRoom(){
  })));
  return roomReady;
 }
-let agxTexture,shadowTexture,machineOffset;
+let agxTexture,shadowTexture,machineOffset,floorTexture;
 function bindLighting(lut,shade){
  gl.useProgram(pg);
  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);
@@ -58,7 +59,16 @@ function bindLighting(lut,shade){
  gl.activeTexture(gl.TEXTURE9);
  if(!shadowTexture)shadowTexture=gl.createTexture();
  gl.bindTexture(gl.TEXTURE_2D,shadowTexture);
- gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,width,frames*rows,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array(shade,16));
+ gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,width,frames*rows,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array(shade,16,width*frames*rows*4));
+ if(offset&&active.atleta){
+   if(!floorTexture)floorTexture=gl.createTexture();
+   gl.activeTexture(gl.TEXTURE11);
+   gl.bindTexture(gl.TEXTURE_2D,floorTexture);
+   gl.texImage2D(gl.TEXTURE_2D,0,gl.R8,128,128,0,gl.RED,gl.UNSIGNED_BYTE,new Uint8Array(shade,16+width*frames*rows*4));
+   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+   for(const param of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,param,gl.CLAMP_TO_EDGE);
+   gl.activeTexture(gl.TEXTURE9);
+ }
  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);
  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);
  gl.uniform1i(gl.getUniformLocation(pg,"shadeFrames"),frames);
@@ -77,7 +87,7 @@ function createGeometry(buf){
 }
 async function init(){
  if(!gl)throw Error("WebGL 2 no está disponible");
- pg=program(shaderModelo.vert,shaderModelo.frag);bg=program(shaderModelo.bv,shaderModelo.bf);empty=gl.createVertexArray();
+ pg=program(shaderModelo.vert,shaderModelo.frag);bg=program(shaderModelo.bv,fondoAtleta);gl.useProgram(bg);gl.uniform1i(gl.getUniformLocation(bg,"huella"),11);empty=gl.createVertexArray();
  const base=createGeometry(await load("malla"));vao=base.vao;num=base.count;vertexBuffer=base.vbo;baseVertices=base.vertices;
  gl.useProgram(pg);await Promise.all(window.texturasDO.slice(0,2).map((url,i)=>new Promise((ok,fail)=>{
  const img=new Image();img.onload=()=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);
@@ -101,7 +111,7 @@ function render(timestamp){
  function place(p){gl.useProgram(p);gl.uniform1f(gl.getUniformLocation(p,"gym"),gymScenes[active.id]||0);for(const [n,v] of [["eye",eye],["upV",up],["rightV",right],["center",cam.center]])gl.uniform3fv(gl.getUniformLocation(p,n),v);
  gl.uniform2f(gl.getUniformLocation(p,"extent"),ext*w/h,ext);}
  gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.disable(gl.DEPTH_TEST);place(bg);gl.bindVertexArray(empty);gl.drawArrays(gl.TRIANGLES,0,3);
- place(pg);gl.enable(gl.DEPTH_TEST);gl.bindVertexArray(titanIds.has(active.id)?titan.vao:vao);const idx=Math.floor(play)*512;
+ place(pg);gl.enable(gl.DEPTH_TEST);gl.bindVertexArray(active.atleta?femaleBody.vao:titanIds.has(active.id)?titan.vao:vao);const idx=Math.floor(play)*512;
  gl.uniform1f(gl.getUniformLocation(pg,"phase"),Math.floor(play)/active.frames);
  gl.uniform1i(gl.getUniformLocation(pg,"vertexBase"),0);
  gl.uniform1f(gl.getUniformLocation(pg,"repairElbowPaint"),active.id==="0739"?1:0);
@@ -149,11 +159,16 @@ function showReviewLink(row){
 async function select(row){
  showReviewLink(row);
  const token=++revision;active=row;track=null;play=0;paused=false;$("pause").textContent="Pausar";reset();
- $("title").textContent=row.titulo;$("tag").textContent=row.grupo+" · "+row.id;video.src=row.video;$("mp4").href=row.video;$("ref").href=row.source;$("ref").textContent=row.id==="9286"?"Ver imagen":"Abrir GIF original";$("gif").href=row.gif;
+ $("title").textContent=row.titulo;$("tag").textContent=row.grupo+" · "+row.id;video.src=row.video;$("mp4").href=row.video;$("ref").href=row.source;$("ref").textContent=(row.atleta||row.id==="9286")?"Ver imagen":"Abrir GIF original";$("gif").href=row.gif;
  document.querySelectorAll(".card").forEach(b=>b.setAttribute("aria-pressed",b.dataset.id===row.id));
  try{await startup;
  const useTitan=titanIds.has(row.id);
- if(row.id==="9286"&&!atletaTexture){
+ if(row.atleta&&!femaleBody){
+   const buffer=await load("titan-atleta");
+   if(token!==revision)return;
+   femaleBody=createGeometry(buffer);
+ }
+ if((row.atleta||row.id==="9286")&&!atletaTexture){
    const rgb=await load("atleta");
    if(token!==revision)return;
    gl.useProgram(pg);
@@ -205,7 +220,7 @@ function list(){
 const requestedExercise=catalogo.find(row=>row.id===location.hash.slice(1));
 if(requestedExercise)filter=requestedExercise.grupo;
 else if(location.hash==="#maquinas")filter="Máquinas";
-for(const name of ["Todos","Máquinas","Barra","Mancuernas","Peso corporal"]){const b=document.createElement("button");b.textContent=name+" ("+catalogo.filter(r=>name==="Todos"||r.grupo===name).length+")";
+for(const name of ["Todos","Máquinas","Barra","Mancuernas","Peso corporal","Bandas","Discos","Kettlebell"]){const b=document.createElement("button");b.textContent=name+" ("+catalogo.filter(r=>name==="Todos"||r.grupo===name).length+")";
  b.setAttribute("aria-pressed",name===filter);b.onclick=()=>{filter=name;Array.from($("filters").children).forEach(el=>el.setAttribute("aria-pressed",el===b));list();};$("filters").append(b);}
 const startup=init();list();select(requestedExercise||catalogo.find(r=>r.grupo===filter)||catalogo[0]);requestAnimationFrame(render);
 window.addEventListener("hashchange",()=>{

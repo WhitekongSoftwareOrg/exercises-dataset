@@ -1,5 +1,5 @@
 const $ = id => document.getElementById(id)
-const labels = {all:'Todos',pending:'Pendientes de validar',missing:'Faltantes',valid:'Validados',notes:'Con notas'}
+const labels = {all:'Todos',pending:'Pendientes de validar',titan:'Titan pendientes',missing:'Faltantes',valid:'Validados',notes:'Con notas'}
 const badges = {pending:'Pendiente',missing:'Faltante',valid:'Validado'}
 const cube = '<svg viewBox="0 0 24 24"><path d="M12 2 2 7.5v10L12 23l10-5.5v-10L12 2zM2 7.5 12 13l10-5.5M12 13v10"/></svg>'
 const clean = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim()
@@ -8,7 +8,7 @@ const source = key => key.startsWith('app-')?'Between Irons':'Dataset'
 const code = key => key.slice(4)
 const badge = r => '<span class="badge '+r.status+'">'+badges[r.status]+'</span>'
 const thumb = key => key?'<img loading="lazy" class="thumb" src="'+esc(models[key].thumb)+'" alt="">':'<span class="thumb">'+cube+'</span>'
-let rows,models,visible,active,tab=location.hash==='#notas'?'notes':'all',timer,busy=false
+let rows,models,visible,active,tab=location.hash==='#notas'?'notes':location.hash.startsWith('#titan')?'titan':'all',timer,busy=false
 const drafts = new Map()
 function toast(msg) {
   $('toast').textContent=msg
@@ -21,7 +21,7 @@ function matches(text,query) {
   return clean(query).split(/\s+/).every(word=>full.includes(word))
 }
 function render(wanted=active, reveal=false) {
-  const inTab = (r,key) => key==='notes' ? !!r.note.trim() : key==='all'||r.status===key
+  const inTab = (r,key) => key==='titan' ? r.status==='pending'&&models[r.model]?.atleta : key==='notes' ? !!r.note.trim() : key==='all'||r.status===key
   const count = key => rows.filter(r=>inTab(r,key)).length
   $('summary').textContent=rows.length+' ejercicios del gimnasio · '+(rows.length-count('missing'))+' con modelo 3D'
   $('meter').max=rows.length
@@ -31,7 +31,8 @@ function render(wanted=active, reveal=false) {
   visible=rows.filter(r=>inTab(r,tab)&&(!$('group').value||(r.group||'Sin grupo')===$('group').value)&&
     matches([r.name,r.group,r.equipment,code(r.model),models[r.model]?.name,r.note].join(' '),$('query').value))
   active=visible.includes(wanted)?wanted:visible[0]
-  if(tab!=='notes' && active) history.replaceState(null,'','#fila-'+active.row)
+  if(tab==='titan') history.replaceState(null,'',active?'#titan-fila-'+active.row:'#titan')
+  else if(tab!=='notes' && active) history.replaceState(null,'','#fila-'+active.row)
   $('results').textContent=visible.length===1?'1 ejercicio':visible.length+' ejercicios'
   $('list').innerHTML=visible.map(r=>'<button class="row" data-row="'+r.row+'" aria-current="'+(r===active)+'">'+thumb(r.model)+
     '<span class="info">'+esc(r.name)+'<small>'+[r.model?'ID '+code(r.model):'Fila '+r.row,r.group,r.model&&source(r.model),r.note&&'Con notas'].filter(Boolean).map(esc).join(' · ')+'</small></span>'+badge(r)+'</button>').join('')||
@@ -147,7 +148,7 @@ async function init(){
   const rank={pending:0,valid:1,missing:2}
   rows=data.rows.sort((a,b)=>rank[a.status]-rank[b.status]||a.name.localeCompare(b.name,'es'))
   for(const name of [...new Set(rows.map(r=>r.group||'Sin grupo'))].sort())$('group').add(new Option(name,name))
-  const id=Number(location.hash.match(/^#fila-(\d+)$/)?.[1])
+  const id=Number(location.hash.match(/^#(?:titan-)?fila-(\d+)$/)?.[1])
   const requested=rows.find(r=>r.row===id)
   render(requested,!!requested)
   if(requested) $('review').scrollIntoView({block:'start'})

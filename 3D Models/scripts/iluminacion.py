@@ -90,12 +90,19 @@ def visibility(p, n, faces, adjacency):
     return np.bitwise_or.reduce(six << np.arange(0,30,6,dtype='<u4'), axis=1)
 
 
-def bake(code, palettes, machine, folder, athlete=False):
+def bake(code, palettes, machine, folder, athlete=False, *, body_patch=None, symmetric=False):
     if code == "9286" or athlete:  # La escena ya incluye la atleta y el equipo.
         v, f, grips = b"", b"", 0
     else:
-        v, f, _, grips = titan_geometry(VISOR)
+        v, f, torso, grips = titan_geometry(VISOR)
+        if code == "0662":
+            # Las flexiones usan las palmas abiertas, situadas después de los puños.
+            f = f[:4*torso] + f[4*grips:]
+            grips = len(f)//4
     body = np.frombuffer(v, '<f4').reshape(-1,17)
+    if body_patch is not None:
+        body = body.copy()
+        body[body_patch[:, 0].astype(int), :3] = body_patch[:, 1:]
     vertices = np.vstack([body,machine[0]])
     faces = np.r_[np.frombuffer(f,'<u4')[:grips], machine[1].ravel()+len(body)].astype('i').reshape(-1,3)
     count = len(vertices)
@@ -107,14 +114,18 @@ def bake(code, palettes, machine, folder, athlete=False):
     assert len(palettes)%step == 0
     data = np.zeros((len(palettes)//step, (count+WIDTH-1)//WIDTH, WIDTH),'<u4')
     for i, pal in enumerate(palettes[::step]):
-        if athlete and i>4:
-            data[i] = data[8-i]
+        if (athlete or symmetric) and i > len(data)//2:
+            data[i] = data[len(data)-i]
             continue
         p,n = posed(vertices,pal,code=="0585")
         data[i].ravel()[:count] = visibility(p,n,faces,adj)
         print(code,i+1,len(data),flush=True)
     name = "sombras-"+code
     raw = np.array([len(body),len(data),data.shape[1],WIDTH],'<u4').tobytes()+data.tobytes()
+    if code == "0662":
+        from suelo_atleta import footprint
+        used, indices = np.unique(faces, return_inverse=True)
+        raw += footprint((body[used], indices), palettes).tobytes()
     encoded = base64.b64encode(gzip.compress(raw,compresslevel=5,mtime=0)).decode()
     (folder/(name+".js")).write_text(f'recibir("{name}","{encoded}");')
 
@@ -122,6 +133,10 @@ def bake(code, palettes, machine, folder, athlete=False):
 if __name__ == "__main__":
     import sys
     for code in sys.argv[1:] or ("0585","0576","0739"):
+        if code == "0662":
+            bake(code, np.frombuffer(read_asset(VISOR/"0662.js"),"<f4").reshape(-1,2,64,4),
+                 (np.empty((0,17), "f"), np.empty(0, "i")), VISOR)
+            continue
         buf = read_asset(VISOR / ("maquina-"+code+".js"))
         n,m = map(int,np.frombuffer(buf,'<u4',2))
         mesh = np.frombuffer(buf,'<f4',n*17,8).reshape(n,17), np.frombuffer(buf,'<u4',m,8+n*68)

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Sentadilla con barra · Guía 3D</title>
+    <link rel="stylesheet" href="galeria.css" />
+    <link rel="stylesheet" href="peso-muerto.css" />
+    <style>
+      body {
+        padding: 0;
+        margin: auto;
+        max-width: 980px;
+        background: #111214;
+      }
+      .stage.guided {
+        aspect-ratio: auto;
+        height: calc(100dvh - 48px);
+        min-height: 220px;
+        border-radius: 0;
+      }
+      .controls {
+        height: 48px;
+        align-items: center;
+        justify-content: center;
+        font-size: 13px;
+        gap: 6px;
+      }
+      .controls button {
+        padding: 6px 9px;
+      }
+      .stage video {
+        grid-area: 1/1/3/2;
+        background: #111;
+      }
+      .tutorial .startAudio {
+        top: 26%;
+      }
+      @media (max-height: 400px) {
+        .tutorial .startAudio {
+          top: 36%;
+          font-size: 12px;
+          padding: 8px 12px;
+        }
+        .lesson {
+          font-size: 11px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="stage guided">
+        <canvas
+          aria-label="Sentadilla con barra. Arrastra para girar la cámara."
+          tabindex="0"
+        ></canvas>
+        <video
+          hidden
+          controls
+          playsinline
+          preload="none"
+          src="mp4/guia-0043.mp4"
+        ></video>
+        <div class="tutorial">
+          <div class="lesson">
+            <span>GUÍA 3D</span><strong>Sentadilla con barra</strong>
+          </div>
+          <button class="sound">Silenciar</button>
+          <button class="startAudio" disabled>Preparando guía…</button>
+          <button class="follow" hidden>Volver a cámara guiada</button>
+          <div class="transport">
+            <div class="caption">
+              Tres repeticiones y cinco claves para tu sentadilla
+            </div>
+            <div class="steps" aria-label="Capítulos"></div>
+            <div class="scrub">
+              <output>0:00</output
+              ><input
+                type="range"
+                min="0"
+                max="84"
+                step=".01"
+                value="0"
+                aria-label="Tiempo de la guía"
+              /><span>1:24</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="controls">
+        <button id="mode">Ver vídeo</button
+        ><button id="pause" disabled>Reproducir</button
+        ><button id="reset">Restablecer vista</button
+        ><a id="review" href="/#fila-354" hidden>Validar</a>
+      </div>
+    </main>
+    <script src="visor/shaders.js"></script>
+    <script src="visor/suelo-0043.js"></script>
+    <script src="sentadilla.js"></script>
+    <script src="visor-sentadilla.js"></script>
+  </body>
+</html>

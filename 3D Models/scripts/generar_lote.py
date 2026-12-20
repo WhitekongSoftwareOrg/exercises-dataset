@@ -19,7 +19,9 @@ from agarre_continuo import solve_cycle
 from auditar_giros import tracks as unpack_track
 from bastidores import apparatus, barra_peso_muerto
 from correctivo_hombros import corregir
-from escena import BGFRAG, BGVERT, FRAG, VERT, bounds, mesh, palette
+from suelo_atleta import FRAGMENT as BGFRAG
+from escena import BGFRAG as BASE_BACKGROUND
+from escena import BGVERT, FRAG, VERT, bounds, mesh, palette
 from maquinas import MAQUINAS
 from movimiento import Rig, unit
 from titan import TITAN_IDS, titan_geometry
@@ -149,13 +151,13 @@ class Studio:
             + vert.tobytes()
             + idx.tobytes(),
         )
-        shaders = {"vert": VERT, "frag": FRAG, "bv": BGVERT, "bf": BGFRAG}
+        shaders = {"vert": VERT, "frag": FRAG, "bv": BGVERT, "bf": BASE_BACKGROUND}
         (folder / "shaders.js").write_text(
             "const shaderModelo=" + json.dumps(shaders) + ";", encoding="utf8"
         )
 
     def select_body(self, code, folder=None):
-        gym = {"0585": 1, "0576": 2, "0739": 3, "9286": 4}.get(code, 0)
+        gym = {"0585": 1, "0576": 2, "0739": 3, "9286": 4, "0662": 5}.get(code, 0)
         if gym and not self.room:
             src = (HERE.parent / "visor/gimnasio.js").read_text("ascii")
             faces = json.loads(src.split("=", 1)[1].rstrip(";"))
@@ -177,7 +179,13 @@ class Studio:
             self.machine_offset,frames,rows,width = map(int,np.frombuffer(raw,"<u4",4))
             if self.shadows is not None:
                 self.shadows.release()
-            self.shadows = self.ctx.texture((width,frames*rows),4,raw[16:])
+            end = 16 + width * frames * rows * 4
+            if code == "0662":
+                self.floor = self.ctx.texture((128,128), 1, raw[end:])
+                self.floor.repeat_x = self.floor.repeat_y = False
+                self.floor.use(11)
+                self.bg["huella"] = 11
+            self.shadows = self.ctx.texture((width,frames*rows),4,raw[16:end])
             self.shadows.filter = (gl.NEAREST,gl.NEAREST)
             self.shadows.use(9)
             self.pg["shadeFrames"].value = frames
@@ -260,7 +268,10 @@ def label(title, code, equip):
     fonts = Path(os.environ.get("WINDIR", "C:/Windows")) / "Fonts"
 
     def font(n, size):
-        return ImageFont.truetype(str(fonts / n), size * SCALE)
+        path = fonts / n
+        if not path.exists():
+            path = "LiberationSans-Bold.ttf" if n == "segoeuib.ttf" else "LiberationSans-Regular.ttf"
+        return ImageFont.truetype(str(path), size * SCALE)
 
     body = Image.new("RGB", scaled(250, 480), "#191b1f")
     d = ImageDraw.Draw(body)
@@ -386,6 +397,8 @@ def process(code, title, studio, rig, asset, out, folder):
         studio.set_machine(None)
     if code in {"0585","0576","0739"}:
         bake(code,pals,geometry,folder)
+    if code == "0662":
+        bake(code, pals, (np.empty((0,17), "f"), np.empty(0, "i")), folder)
     studio.select_body(code,folder)
     cam = camera(eye, lo, hi)
     label_panel = label(title, code, doc["equipment"])

@@ -17,9 +17,9 @@ function program(v,f){const p=gl.createProgram();for(const [src,type] of [[v,gl.
  const sh=gl.createShader(type);gl.shaderSource(sh,"#version 300 es\nprecision highp float;precision highp int;\n"+src);gl.compileShader(sh);
  if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(sh));gl.attachShader(p,sh);}
  gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));return p;}
-const titanIds=new Set(["0585","0576","0739","0662"]);
-let titan=null, roomReady;
-const gymScenes={"0585":1,"0576":2,"0739":3,"9286":4};
+const titanIds=new Set(["0032","0585","0576","0739","0662"]);
+let titan=null, titanGuide=null, roomReady;
+const gymScenes={"0032":5,"0662":5,"0585":1,"0576":2,"0739":3,"9286":4};
 let atletaTexture, femaleBody;
 const femaleMeshes=new Map();
 for(const row of catalogo)if(row.atleta)gymScenes[row.id]=5;
@@ -61,7 +61,7 @@ function bindLighting(lut,shade){
  if(!shadowTexture)shadowTexture=gl.createTexture();
  gl.bindTexture(gl.TEXTURE_2D,shadowTexture);
  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,width,frames*rows,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array(shade,16,width*frames*rows*4));
- if(offset&&active.atleta){
+ if(gymScenes[active.id]===5){
    if(!floorTexture)floorTexture=gl.createTexture();
    gl.activeTexture(gl.TEXTURE11);
    gl.bindTexture(gl.TEXTURE_2D,floorTexture);
@@ -99,25 +99,27 @@ async function init(){
 }
 function reset(){if(!active)return;const e=active.cam.eye;yaw=Math.atan2(e[0],-e[1]);pitch=Math.asin(e[2]);zoom=1;}
 function render(timestamp){
- requestAnimationFrame(render);const dt=Math.min(.1,(timestamp-prev)/1000);prev=timestamp;
+ requestAnimationFrame(render);const dt=Math.min(active?.id==="0032" ? 1 : .1,(timestamp-prev)/1000);prev=timestamp;
  if(!ready||!track||!active||mode!=="3D")return;
- if(!paused)play=(play+dt*active.fps)%active.frames;
+ const guide=active.id==="0032"?pesoMuerto.tick(dt,track,canvas.clientWidth/canvas.clientHeight):null;
+ if(guide)play=guide.frame;else if(!paused)play=(play+dt*active.fps)%active.frames;
  const cw=Math.max(1,canvas.clientWidth),ch=Math.max(1,canvas.clientHeight);
  const dpr=Math.min(devicePixelRatio*1.75,3,Math.sqrt(8294400/(cw*ch)),maxBufferSide/cw,maxBufferSide/ch);
  const w=Math.max(1,Math.round(cw*dpr)),h=Math.max(1,Math.round(ch*dpr));
  if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;} gl.viewport(0,0,w,h);
  const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
  const eye=[sy*cp,-cy*cp,sp],right=[cy,sy,0],up=[-sy*sp,cy*sp,cp];
- const cam=active.cam,ext=cam.extent[1]/zoom*Math.max(1,1.0625*h/w);
- function place(p){gl.useProgram(p);gl.uniform1f(gl.getUniformLocation(p,"gym"),gymScenes[active.id]||0);for(const [n,v] of [["eye",eye],["upV",up],["rightV",right],["center",cam.center]])gl.uniform3fv(gl.getUniformLocation(p,n),v);
+ const cam=active.cam,ext=(guide?guide.extent:cam.extent[1]*Math.max(1,1.0625*h/w))/zoom;
+
+ function place(p){gl.useProgram(p);gl.uniform1f(gl.getUniformLocation(p,"gym"),gymScenes[active.id]||0);for(const [n,v] of [["eye",eye],["upV",up],["rightV",right],["center",guide?.center||cam.center]])gl.uniform3fv(gl.getUniformLocation(p,n),v);
  gl.uniform2f(gl.getUniformLocation(p,"extent"),ext*w/h,ext);}
  gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.disable(gl.DEPTH_TEST);place(bg);gl.bindVertexArray(empty);gl.drawArrays(gl.TRIANGLES,0,3);
- place(pg);gl.enable(gl.DEPTH_TEST);gl.bindVertexArray(active.atleta?femaleBody.vao:titanIds.has(active.id)?titan.vao:vao);const idx=Math.floor(play)*512;
- gl.uniform1f(gl.getUniformLocation(pg,"phase"),Math.floor(play)/active.frames);
+ place(pg);gl.enable(gl.DEPTH_TEST);gl.bindVertexArray(active.atleta?femaleBody.vao:guide?titanGuide.vao:titanIds.has(active.id)?titan.vao:vao);const idx=guide?0:Math.floor(play)*512, pose=guide?.sample||track;
+ gl.uniform1f(gl.getUniformLocation(pg,"phase"),(guide?play:Math.floor(play))/active.frames);
  gl.uniform1i(gl.getUniformLocation(pg,"vertexBase"),0);
  gl.uniform1f(gl.getUniformLocation(pg,"repairElbowPaint"),active.id==="0739"?1:0);
- gl.uniform4fv(gl.getUniformLocation(pg,"rotations[0]"),track.subarray(idx,idx+256));
- gl.uniform4fv(gl.getUniformLocation(pg,"duals[0]"),track.subarray(idx+256,idx+512));
+ gl.uniform4fv(gl.getUniformLocation(pg,"rotations[0]"),pose.subarray(idx,idx+256));
+ gl.uniform4fv(gl.getUniformLocation(pg,"duals[0]"),pose.subarray(idx+256,idx+512));
  if(titanIds.has(active.id)){
    // Shared body, then closed grips, then open palms for floor contact.
    const [body,gripsEnd]=titan.ranges;
@@ -129,14 +131,14 @@ function render(timestamp){
  if(selectedMachine){gl.uniform1i(gl.getUniformLocation(pg,"vertexBase"),machineOffset||0);gl.bindVertexArray(selectedMachine.vao);gl.drawElements(gl.TRIANGLES,selectedMachine.count,gl.UNSIGNED_INT,0);}
 }
 let drag=null;canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY];};
-canvas.onpointermove=e=>{if(drag){yaw-=(e.clientX-drag[0])*.009;pitch=Math.max(gymScenes[active?.id]?-.09:-1.28,Math.min(1.4,pitch+(e.clientY-drag[1])*.008));drag=[e.clientX,e.clientY];}};
-canvas.onpointerup=canvas.onpointercancel=()=>drag=null;canvas.onwheel=e=>{e.preventDefault();zoom=Math.max(.65,Math.min(2.7,zoom*Math.exp(-e.deltaY*.001)));};
-canvas.onkeydown=e=>{if(["ArrowLeft","ArrowRight","ArrowUp","ArrowDown"].includes(e.key)){e.preventDefault();yaw+=(e.key==="ArrowLeft"?-.13:e.key==="ArrowRight"?.13:0);pitch=Math.max(gymScenes[active?.id]?-.09:-1.28,Math.min(1.4,pitch+(e.key==="ArrowUp"?.09:e.key==="ArrowDown"?-.09:0)));}};
+canvas.onpointermove=e=>{if(drag){pesoMuerto.manual();yaw-=(e.clientX-drag[0])*.009;pitch=Math.max(gymScenes[active?.id]?-.09:-1.28,Math.min(1.4,pitch+(e.clientY-drag[1])*.008));drag=[e.clientX,e.clientY];}};
+canvas.onpointerup=canvas.onpointercancel=()=>drag=null;canvas.onwheel=e=>{e.preventDefault();pesoMuerto.manual();zoom=Math.max(.65,Math.min(2.7,zoom*Math.exp(-e.deltaY*.001)));};
+canvas.onkeydown=e=>{if(["ArrowLeft","ArrowRight","ArrowUp","ArrowDown"].includes(e.key)){e.preventDefault();pesoMuerto.manual();yaw+=(e.key==="ArrowLeft"?-.13:e.key==="ArrowRight"?.13:0);pitch=Math.max(gymScenes[active?.id]?-.09:-1.28,Math.min(1.4,pitch+(e.key==="ArrowUp"?.09:e.key==="ArrowDown"?-.09:0)));}};
 function switchMode(next){
- mode=next;const three=next==="3D";canvas.hidden=!three;video.hidden=three;$("mode").textContent=three?"Ver vídeo":"Girar en 3D";$("pause").hidden=$("reset").hidden=!three;
- if(three)video.pause();else video.play().catch(()=>{});$("hint").textContent=three?"Arrastra para girar. Usa la rueda para acercarte.":"El vídeo incluye el GIF original a la izquierda.";
+ mode=next;const three=next==="3D";pesoMuerto.set(three&&active?.id==="0032");canvas.hidden=!three;video.hidden=three;$("mode").textContent=three?"Ver vídeo":"Girar en 3D";$("pause").hidden=$("reset").hidden=!three;
+ if(three)video.pause();else video.play().catch(()=>{});$("hint").textContent=three?"Arrastra para girar. Usa la rueda para acercarte.":active?.id==="0032"?"Guía de peso muerto en cinco pasos.":"El vídeo incluye el GIF original a la izquierda.";
 }
-$("mode").onclick=()=>switchMode(mode==="3D"?"vídeo":"3D");$("pause").onclick=()=>{paused=!paused;$("pause").textContent=paused?"Reproducir":"Pausar";};$("reset").onclick=reset;
+$("mode").onclick=()=>switchMode(mode==="3D"?"vídeo":"3D");$("pause").onclick=()=>{paused=!paused;pesoMuerto.resume();$("pause").textContent=paused?"Reproducir":"Pausar";};$("reset").onclick=()=>{reset();pesoMuerto.auto();};
 const reviewLink=document.createElement("a");
 if(location.pathname.startsWith("/lab/")&&window.self===window.top){
  reviewLink.hidden=true;
@@ -158,12 +160,14 @@ function showReviewLink(row){
  }
 }
 async function select(row){
+ pesoMuerto.set(false);
  showReviewLink(row);
  const token=++revision;active=row;track=null;play=0;paused=false;$("pause").textContent="Pausar";reset();
- $("title").textContent=row.titulo;$("tag").textContent=row.grupo+" · "+row.id;video.src=row.video;$("mp4").href=row.video;$("ref").href=row.source;$("ref").textContent=(row.atleta||row.id==="9286")?"Ver imagen":"Abrir GIF original";$("gif").href=row.gif;
+ $("title").textContent=row.titulo;$("tag").textContent=row.grupo+" · "+row.id;video.src=row.id==="0032"?"mp4/guia-0032.mp4":row.video;$("mp4").href=video.src;$("ref").href=row.source;$("ref").textContent=(row.atleta||row.id==="9286")?"Ver imagen":"Abrir GIF original";$("gif").href=row.gif;
  document.querySelectorAll(".card").forEach(b=>b.setAttribute("aria-pressed",b.dataset.id===row.id));
  try{await startup;
  const useTitan=titanIds.has(row.id);
+ const machineId=row.id==="0032"?"barra-guia-0032":row.maquina;
  if(row.atleta){
    const key=row.articulada?"titan-articulada":"titan-atleta";
    if(!femaleMeshes.has(key)){
@@ -197,18 +201,26 @@ async function select(row){
    titan=createGeometry(buffer);
    titan.ranges=new Uint32Array(buffer,buffer.byteLength-8,2);
  }
+ if(row.id==="0032"&&!titanGuide){
+   const [original,patch]=await Promise.all([load("titan"),load("palmas-0032")]);
+   if(token!==revision)return;
+   const buffer=original.slice(0),verts=new Float32Array(buffer,8),changes=new Float32Array(patch);
+   for(let i=0;i<changes.length;i+=4)verts.set(changes.subarray(i+1,i+4),17*changes[i]);
+   titanGuide=createGeometry(buffer);
+ }
  const key=useTitan?null:row.correctivo||null;
- const [buffer,patch,machine]=await Promise.all([load(row.id),key?load(key):null,row.maquina?load(row.maquina):null]);
+ const [buffer,patch,machine]=await Promise.all([load(row.id==="0032"?"guia-0032":row.id),key?load(key):null,machineId?load(machineId):null]);
  if(token!==revision)return;
- if(machine&&!machines.has(row.maquina))machines.set(row.maquina,createGeometry(machine));
- selectedMachine=machine?machines.get(row.maquina):null;
+ if(machine&&!machines.has(machineId))machines.set(machineId,createGeometry(machine));
+ selectedMachine=machine?machines.get(machineId):null;
  if(currentCorrection!==key){
    const vertices=patch?baseVertices.slice():baseVertices;
    if(patch){const changes=new Float32Array(patch);
      for(let i=0;i<changes.length;i+=7)vertices.set(changes.subarray(i+1,i+7),17*changes[i]);}
    gl.bindBuffer(gl.ARRAY_BUFFER,vertexBuffer);gl.bufferSubData(gl.ARRAY_BUFFER,0,vertices);currentCorrection=key;
  }
- track=new Float32Array(buffer);switchMode(mode);}
+ track=new Float32Array(buffer);switchMode(mode);
+ if(row.id==="0032")$("hint").textContent="Elige un paso o arrastra el modelo para explorar la postura.";}
  catch(e){if(token!==revision)return;switchMode("vídeo");$("mode").hidden=true;$("hint").textContent="Vídeo comparativo · "+(e.message||"Visor 3D no disponible");}
 }
 const normalizar=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
@@ -219,7 +231,7 @@ function list(){
  $("sinResultados").hidden=rows.length>0;
  $("grid").replaceChildren();for(const row of rows){
  const b=document.createElement("button");b.className="card";b.dataset.id=row.id;b.setAttribute("aria-pressed",active?.id===row.id);
- const img=new Image();img.src="visor/"+row.id+".jpg";img.alt="";img.loading="lazy";const span=document.createElement("span"),small=document.createElement("small");
+ const img=new Image();img.src="visor/"+(row.id==="0032"?"guia-0032":row.id)+".jpg";img.alt="";img.loading="lazy";const span=document.createElement("span"),small=document.createElement("small");
  small.textContent=row.grupo+" · "+row.id;span.append(small,document.createTextNode(row.titulo));b.append(img,span);
  b.onclick=()=>{select(row);document.querySelector(".focus").scrollIntoView({behavior:"smooth"});};$("grid").append(b);}}
 const requestedExercise=catalogo.find(row=>row.id===location.hash.slice(1));

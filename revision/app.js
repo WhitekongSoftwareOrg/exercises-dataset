@@ -61,7 +61,8 @@ function detail() {
     '<div class="actions"><button id="next">Siguiente →</button>'+(model?'<button class="primary" id="validate">'+(r.status==='valid'?'Volver a pendiente':'✓ Validar y seguir')+'</button>':'')+'</div>'
   if(r.model.startsWith('lab-')){
     const frame=box.querySelector('iframe')
-    frame.onload=()=>{
+    if(['lab-0032','lab-0043'].includes(r.model)) frame.parentElement.style.aspectRatio='1 / 1.12'
+    if(r.model!=='lab-0043') frame.onload=()=>{
       const doc=frame.contentDocument
       const style=doc.createElement('style')
       style.textContent=`

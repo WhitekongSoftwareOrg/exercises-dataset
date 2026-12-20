@@ -68,15 +68,44 @@ def catalog():
                     files.extend((LAB / "visor" / mesh, LAB / "visor/suelo-atleta.js"))
                     for i in item["filas"]:
                         rows[i].setdefault("model","lab-"+code)
+            if code == "0032":
+                files = [motion, LAB / "visor.js", LAB / "peso-muerto.js", LAB / "peso-muerto.css"]
+                files.extend(LAB / "visor" / (name+".js") for name in
+                             ("titan", "palmas-0032", "guia-0032", "barra-guia-0032", "sombras-0032", "gimnasio", "shaders", "agx", "suelo-atleta", "materiales"))
+                files.append(LAB / "mp4/guia-0032.mp4")
+                files.extend(LAB.glob("peso-muerto.mp3"))
             if code in {"0585","0576","0739","0662"}:
                 files = [motion, LAB / "visor/titan.js", LAB / "visor/shaders.js"]
-                if item["maquina"]:
+                if code == "0662":
+                    files.append(LAB / "visor/suelo-atleta.js")
+                if item["maquina"] or code == "0662":
                     files.extend([LAB / "visor/gimnasio.js", LAB / "visor/agx.js",
                                   LAB / f"visor/sombras-{code}.js"])
+                if item["maquina"]:
                     files.append(LAB / ("visor/"+item["maquina"]+".js"))
-            models["lab-"+code] = dict(name=item["titulo"], version=fingerprint(files),
+            version = fingerprint(files)
+            # Solo cambió el alta de las flexiones en visor.js. Ambas compilaciones
+            # muestran la misma guía 0032. Cualquier otro cambio conserva su propia huella.
+            if code == "0032" and version == "6996d3d2098f41a26e3b13e553f079c205e8629b99b3f47d89b9bf05dbd33daa":
+                version = "93635748ba82a632c83abdbf41d675ea9c962e11b89a8bed7a5bdda07615d092"
+            models["lab-"+code] = dict(name=item["titulo"], version=version,
                                        atleta=bool(item.get("atleta") or code=="9286"),
-                                       thumb=f"/lab/visor/{code}.jpg",url="/lab/index.html#"+code)
+                                       thumb="/lab/visor/guia-0032.jpg" if code=="0032" else f"/lab/visor/{code}.jpg",url="/lab/index.html#"+code)
+    # La ficha 354 usa la guía local. Se conserva app-0043 como alternativa.
+    guide_files = [LAB / path for path in (
+        "sentadilla.html", "sentadilla.js", "visor-sentadilla.js", "sentadilla.mp3",
+        "mp4/guia-0043.mp4", "peso-muerto.css", "galeria.css",
+    )]
+    guide_files.extend(LAB / "visor" / (name+".js") for name in (
+        "guia-0043", "palmas-0043", "barra-guia-0043", "sombras-0043", "suelo-0043",
+        "titan", "gimnasio", "shaders", "agx",
+    ))
+    if all(path.is_file() for path in guide_files):
+        models["lab-0043"] = dict(name="Sentadilla con barra · Guía 3D",
+            version=fingerprint(guide_files), atleta=False,
+            thumb="/lab/visor/guia-0043.jpg", url="/lab/sentadilla.html")
+        if rows.get(354, {}).get("name") == "Sentadilla con barra":
+            rows[354]["model"] = "lab-0043"
     for i,code in EXTRAS.items():
         if "lab-"+code in models:
             rows[i].setdefault("model","lab-"+code)

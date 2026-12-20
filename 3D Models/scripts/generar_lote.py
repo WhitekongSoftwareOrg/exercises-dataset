@@ -22,6 +22,8 @@ from correctivo_hombros import corregir
 from escena import BGFRAG, BGVERT, FRAG, VERT, bounds, mesh, palette
 from maquinas import MAQUINAS
 from movimiento import Rig, unit
+from titan import TITAN_IDS, titan_geometry
+from iluminacion import bake, read_asset
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -75,7 +77,7 @@ def geometry_bytes(vertices, indices):
 
 class Studio:
     def __init__(self, asset, folder):
-        self.ctx = ctx = gl.create_standalone_context()
+        self.ctx = ctx = gl.create_standalone_context(**({"backend": "egl"} if os.environ.get("EGL_HEADLESS") else {}))
         self.fb = ctx.simple_framebuffer(SIZE)
         self.draw_fb = (
             ctx.simple_framebuffer(SIZE, samples=min(4, ctx.max_samples))
@@ -132,6 +134,12 @@ class Studio:
             ],
             ctx.buffer(idx.tobytes()),
         )
+        self.pg["agx"].value = 8
+        self.pg["shadows"].value = 9
+        self.shadows = None
+        self.room = []
+        self.titan = None
+        self.titan_mode = None
         self.blank = ctx.vertex_array(self.bg, [])
         self.pg["skin"] = 0
         self.pg["cloth"] = 1
@@ -145,6 +153,45 @@ class Studio:
         (folder / "shaders.js").write_text(
             "const shaderModelo=" + json.dumps(shaders) + ";", encoding="utf8"
         )
+
+    def select_body(self, code, folder=None):
+        gym = {"0585": 1, "0576": 2, "0739": 3, "9286": 4}.get(code, 0)
+        if gym and not self.room:
+            src = (HERE.parent / "visor/gimnasio.js").read_text("ascii")
+            faces = json.loads(src.split("=", 1)[1].rstrip(";"))
+            for unit, (name, data) in enumerate(zip(("px","nx","py","ny","pz","nz"), faces), 2):
+                raw = base64.b64decode(data.split(",")[1])
+                image = Image.open(io.BytesIO(raw)).convert("RGB").transpose(Image.Transpose.FLIP_TOP_BOTTOM)
+                face = self.ctx.texture(image.size, 3, image.tobytes())
+                face.repeat_x = face.repeat_y = False
+                face.build_mipmaps()
+                face.use(unit)
+                self.bg[name].value = unit
+                self.room.append(face)
+            self.agx = self.ctx.texture3d((48,48,48), 4, read_asset(HERE.parent/"visor/agx.js"))
+            self.agx.filter = (gl.LINEAR,gl.LINEAR)
+            self.agx.use(8)
+        if gym:
+            path = (folder or HERE.parent/"visor") / f"sombras-{code}.js"
+            raw = read_asset(path)
+            self.machine_offset,frames,rows,width = map(int,np.frombuffer(raw,"<u4",4))
+            if self.shadows is not None:
+                self.shadows.release()
+            self.shadows = self.ctx.texture((width,frames*rows),4,raw[16:])
+            self.shadows.filter = (gl.NEAREST,gl.NEAREST)
+            self.shadows.use(9)
+            self.pg["shadeFrames"].value = frames
+            self.pg["shadeRows"].value = rows
+        self.bg["gym"].value = self.pg["gym"].value = float(gym)
+        self.titan_mode = code if code in TITAN_IDS else None
+        if self.titan_mode and self.titan is None:
+            v, f, self.torso, self.grips = titan_geometry(HERE.parent / "visor")
+            self.titan = self.ctx.vertex_array(
+                self.pg,
+                [(self.ctx.buffer(v), "3f 3f 2f 1f 4f 4f", "pos", "nor",
+                  "texcoord", "kind", "joints", "weights")],
+                self.ctx.buffer(f),
+            )
 
     def set_machine(self, geometry):
         if self.machine_vao is not None:
@@ -174,7 +221,9 @@ class Studio:
                 ibo,
             )
 
-    def render(self, cam, pal):
+    def render(self, cam, pal, phase=0.):
+        self.pg["phase"].value = phase
+        self.pg["vertexBase"].value = 0
         self.draw_fb.use()
         self.draw_fb.clear(0.10, 0.11, 0.12, 1.0, depth=1.0)
         for prog in [self.pg, self.bg]:
@@ -185,7 +234,17 @@ class Studio:
         self.ctx.enable(gl.DEPTH_TEST)
         self.pg["rotations"].write(pal[0].tobytes())
         self.pg["duals"].write(pal[1].tobytes())
-        if self.machine_vao is None:
+        if self.titan_mode:
+            if self.titan_mode == "0662":
+                self.titan.render(vertices=self.torso)
+                self.titan.render(first=self.grips, vertices=self.titan.vertices-self.grips)
+            else:
+                self.titan.render(vertices=self.grips)
+                self.pg["vertexBase"].value = self.machine_offset
+                self.machine_vao.render()
+        elif self.body_count == 0:
+            self.machine_vao.render()
+        elif self.machine_vao is None:
             self.va.render()
         else:
             self.va.render(vertices=self.body_count)
@@ -325,6 +384,9 @@ def process(code, title, studio, rig, asset, out, folder):
         }[code]
     else:
         studio.set_machine(None)
+    if code in {"0585","0576","0739"}:
+        bake(code,pals,geometry,folder)
+    studio.select_body(code,folder)
     cam = camera(eye, lo, hi)
     label_panel = label(title, code, doc["equipment"])
     gif = []
@@ -374,7 +436,7 @@ def process(code, title, studio, rig, asset, out, folder):
         frame = None
         for i, pal in enumerate(pals):
             if previous is None or not np.array_equal(previous, pal):
-                frame = studio.render(cam, pal)
+                frame = studio.render(cam, pal, i/len(pals))
                 previous = pal
             if i == int(len(pals) * 0.51):
                 frame.resize(POSTER_SIZE, Image.Resampling.LANCZOS).save(
@@ -479,6 +541,9 @@ def main():
         )
         temp.replace(catalog)
         print(code, selected[code], flush=True)
+    if out.resolve() != HERE.parent.resolve():
+        for name in ("titan.js", "gimnasio.js", "agx.js"):
+            shutil.copyfile(HERE.parent / "visor" / name, folder / name)
     for file in ("index.html", "visor.js", "galeria.css"):
         src = HERE.parent / file
         if src.resolve() != (out / file).resolve():

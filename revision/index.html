@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revisión de ejercicios · Between Irons</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<header><div class="wrap bar">
+<div class="brand"><svg viewBox="0 0 32 32" width="32" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path transform="rotate(-38 16 16)" d="M2 14v4m5-9v14m0-7h18m0-7v14m5-9v4"/></svg>Between Irons</div>
+<span class="crumb">Catálogo 3D</span>
+<button id="export"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Exportar CSV</button>
+</div></header>
+<main class="wrap">
+<div class="heading"><div><h1>Revisión de ejercicios</h1><p id="summary"></p></div>
+<div class="progress"><div><span>Progreso de validación</span><strong id="percent"></strong></div><progress id="meter"></progress></div></div>
+<nav id="tabs" aria-label="Estado"></nav>
+<div class="layout">
+<section class="panel library">
+<div class="tools"><label><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="query" type="search" placeholder="Buscar ejercicio o ID…" aria-label="Buscar ejercicio o ID"></label>
+<select id="group" aria-label="Grupo muscular"><option value="">Todos los grupos</option></select></div>
+<div class="listhead"><span id="results"></span><span>Estado</span></div>
+<div id="list"></div></section>
+<section class="panel review" id="review" aria-label="Revisar ejercicio"></section>
+</div>
+</main>
+<dialog id="picker"><div class="line"><h2>Vincular modelo 3D</h2><button id="close" aria-label="Cerrar">✕</button></div><input id="find" type="search" placeholder="Nombre o ID del modelo" aria-label="Buscar modelo"><div id="options"></div></dialog>
+<div id="toast" role="status" hidden></div>
+<script src="app.js"></script>
+</html>

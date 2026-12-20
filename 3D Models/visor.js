@@ -17,6 +17,53 @@ function program(v,f){const p=gl.createProgram();for(const [src,type] of [[v,gl.
  const sh=gl.createShader(type);gl.shaderSource(sh,"#version 300 es\nprecision highp float;precision highp int;\n"+src);gl.compileShader(sh);
  if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(sh));gl.attachShader(p,sh);}
  gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));return p;}
+const titanIds=new Set(["0585","0576","0739","0662"]);
+let titan=null, roomReady;
+const gymScenes={"0585":1,"0576":2,"0739":3,"9286":4};
+let atletaTexture;
+function loadRoom(){
+ if(!roomReady)roomReady=new Promise((resolve,reject)=>{
+  const script=document.createElement("script");
+  script.src="visor/gimnasio.js";
+  script.onerror=()=>reject(Error("No se pudo cargar el gimnasio"));
+  script.onload=()=>resolve(window.gimnasioDO);
+  document.body.append(script);
+ }).then(faces=>Promise.all(faces.map(async(url,i)=>{
+  const img=new Image();img.src=url;await img.decode();
+  gl.activeTexture(gl.TEXTURE0+2+i);
+  gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,img);
+  for(const param of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,param,gl.CLAMP_TO_EDGE);
+  gl.generateMipmap(gl.TEXTURE_2D);
+  gl.useProgram(bg);
+  gl.uniform1i(gl.getUniformLocation(bg,["px","nx","py","ny","pz","nz"][i]),2+i);
+ })));
+ return roomReady;
+}
+let agxTexture,shadowTexture,machineOffset;
+function bindLighting(lut,shade){
+ gl.useProgram(pg);
+ gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);
+ if(!agxTexture){
+  agxTexture=gl.createTexture();
+  gl.activeTexture(gl.TEXTURE8);
+  gl.bindTexture(gl.TEXTURE_3D,agxTexture);
+  gl.texImage3D(gl.TEXTURE_3D,0,gl.RGBA8,48,48,48,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array(lut));
+  gl.texParameteri(gl.TEXTURE_3D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_3D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+ }
+ const [offset,frames,rows,width]=new Uint32Array(shade,0,4);
+ machineOffset=offset;
+ gl.activeTexture(gl.TEXTURE9);
+ if(!shadowTexture)shadowTexture=gl.createTexture();
+ gl.bindTexture(gl.TEXTURE_2D,shadowTexture);
+ gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,width,frames*rows,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array(shade,16));
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);
+ gl.uniform1i(gl.getUniformLocation(pg,"shadeFrames"),frames);
+ gl.uniform1i(gl.getUniformLocation(pg,"shadeRows"),rows);
+}
 const machines=new Map();let selectedMachine=null;
 function createGeometry(buf){
  const [vertices,count]=new Uint32Array(buf,0,2);
@@ -35,6 +82,8 @@ async function init(){
  gl.useProgram(pg);await Promise.all(window.texturasDO.slice(0,2).map((url,i)=>new Promise((ok,fail)=>{
  const img=new Image();img.onload=()=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);
  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,img);gl.generateMipmap(gl.TEXTURE_2D);gl.uniform1i(gl.getUniformLocation(pg,i?"cloth":"skin"),i);ok();};img.onerror=fail;img.src=url;})));
+ gl.uniform1i(gl.getUniformLocation(pg,"agx"),8);
+ gl.uniform1i(gl.getUniformLocation(pg,"shadows"),9);
  ready=true;
 }
 function reset(){if(!active)return;const e=active.cam.eye;yaw=Math.atan2(e[0],-e[1]);pitch=Math.asin(e[2]);zoom=1;}
@@ -49,31 +98,86 @@ function render(timestamp){
  const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
  const eye=[sy*cp,-cy*cp,sp],right=[cy,sy,0],up=[-sy*sp,cy*sp,cp];
  const cam=active.cam,ext=cam.extent[1]/zoom*Math.max(1,1.0625*h/w);
- function place(p){gl.useProgram(p);for(const [n,v] of [["eye",eye],["upV",up],["rightV",right],["center",cam.center]])gl.uniform3fv(gl.getUniformLocation(p,n),v);
+ function place(p){gl.useProgram(p);gl.uniform1f(gl.getUniformLocation(p,"gym"),gymScenes[active.id]||0);for(const [n,v] of [["eye",eye],["upV",up],["rightV",right],["center",cam.center]])gl.uniform3fv(gl.getUniformLocation(p,n),v);
  gl.uniform2f(gl.getUniformLocation(p,"extent"),ext*w/h,ext);}
  gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.disable(gl.DEPTH_TEST);place(bg);gl.bindVertexArray(empty);gl.drawArrays(gl.TRIANGLES,0,3);
- place(pg);gl.enable(gl.DEPTH_TEST);gl.bindVertexArray(vao);const idx=Math.floor(play)*512;
+ place(pg);gl.enable(gl.DEPTH_TEST);gl.bindVertexArray(titanIds.has(active.id)?titan.vao:vao);const idx=Math.floor(play)*512;
+ gl.uniform1f(gl.getUniformLocation(pg,"phase"),Math.floor(play)/active.frames);
+ gl.uniform1i(gl.getUniformLocation(pg,"vertexBase"),0);
  gl.uniform1f(gl.getUniformLocation(pg,"repairElbowPaint"),active.id==="0739"?1:0);
  gl.uniform4fv(gl.getUniformLocation(pg,"rotations[0]"),track.subarray(idx,idx+256));
  gl.uniform4fv(gl.getUniformLocation(pg,"duals[0]"),track.subarray(idx+256,idx+512));
- gl.drawElements(gl.TRIANGLES,selectedMachine?active.indicesCuerpo:num,gl.UNSIGNED_INT,0);
- if(selectedMachine){gl.bindVertexArray(selectedMachine.vao);gl.drawElements(gl.TRIANGLES,selectedMachine.count,gl.UNSIGNED_INT,0);}
+ if(titanIds.has(active.id)){
+   // Shared body, then closed grips, then open palms for floor contact.
+   const [body,gripsEnd]=titan.ranges;
+   if(active.id==="0662"){
+     gl.drawElements(gl.TRIANGLES,body,gl.UNSIGNED_INT,0);
+     gl.drawElements(gl.TRIANGLES,titan.count-gripsEnd,gl.UNSIGNED_INT,gripsEnd*4);
+   }else gl.drawElements(gl.TRIANGLES,gripsEnd,gl.UNSIGNED_INT,0);
+ }else gl.drawElements(gl.TRIANGLES,selectedMachine?active.indicesCuerpo:num,gl.UNSIGNED_INT,0);
+ if(selectedMachine){gl.uniform1i(gl.getUniformLocation(pg,"vertexBase"),machineOffset||0);gl.bindVertexArray(selectedMachine.vao);gl.drawElements(gl.TRIANGLES,selectedMachine.count,gl.UNSIGNED_INT,0);}
 }
 let drag=null;canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY];};
-canvas.onpointermove=e=>{if(drag){yaw-=(e.clientX-drag[0])*.009;pitch=Math.max(-1.28,Math.min(1.4,pitch+(e.clientY-drag[1])*.008));drag=[e.clientX,e.clientY];}};
+canvas.onpointermove=e=>{if(drag){yaw-=(e.clientX-drag[0])*.009;pitch=Math.max(gymScenes[active?.id]?-.09:-1.28,Math.min(1.4,pitch+(e.clientY-drag[1])*.008));drag=[e.clientX,e.clientY];}};
 canvas.onpointerup=canvas.onpointercancel=()=>drag=null;canvas.onwheel=e=>{e.preventDefault();zoom=Math.max(.65,Math.min(2.7,zoom*Math.exp(-e.deltaY*.001)));};
-canvas.onkeydown=e=>{if(["ArrowLeft","ArrowRight","ArrowUp","ArrowDown"].includes(e.key)){e.preventDefault();yaw+=(e.key==="ArrowLeft"?-.13:e.key==="ArrowRight"?.13:0);pitch=Math.max(-1.28,Math.min(1.4,pitch+(e.key==="ArrowUp"?.09:e.key==="ArrowDown"?-.09:0)));}};
+canvas.onkeydown=e=>{if(["ArrowLeft","ArrowRight","ArrowUp","ArrowDown"].includes(e.key)){e.preventDefault();yaw+=(e.key==="ArrowLeft"?-.13:e.key==="ArrowRight"?.13:0);pitch=Math.max(gymScenes[active?.id]?-.09:-1.28,Math.min(1.4,pitch+(e.key==="ArrowUp"?.09:e.key==="ArrowDown"?-.09:0)));}};
 function switchMode(next){
  mode=next;const three=next==="3D";canvas.hidden=!three;video.hidden=three;$("mode").textContent=three?"Ver vídeo":"Girar en 3D";$("pause").hidden=$("reset").hidden=!three;
  if(three)video.pause();else video.play().catch(()=>{});$("hint").textContent=three?"Arrastra para girar. Usa la rueda para acercarte.":"El vídeo incluye el GIF original a la izquierda.";
 }
 $("mode").onclick=()=>switchMode(mode==="3D"?"vídeo":"3D");$("pause").onclick=()=>{paused=!paused;$("pause").textContent=paused?"Reproducir":"Pausar";};$("reset").onclick=reset;
+const reviewLink=document.createElement("a");
+if(location.pathname.startsWith("/lab/")&&window.self===window.top){
+ reviewLink.hidden=true;
+ reviewLink.textContent="Revisar y validar";
+ $("pause").parentElement.append(reviewLink);
+ fetch("/api").then(r=>r.json()).then(({rows})=>{
+   reviewRows=rows;
+   showReviewLink(active);
+ }).catch(()=>{reviewLink.hidden=true;});
+}
+let reviewRows=[];
+function showReviewLink(row){
+ const matches=reviewRows.filter(r=>r.model==="lab-"+row?.id);
+ reviewLink.hidden=!matches.length;
+ if(matches.length){
+   const target=matches.find(r=>r.status==="pending")||matches[0];
+   reviewLink.href="/#fila-"+target.row;
+   reviewLink.textContent=matches.length>1?"Revisar fila "+target.row:"Revisar y validar";
+ }
+}
 async function select(row){
+ showReviewLink(row);
  const token=++revision;active=row;track=null;play=0;paused=false;$("pause").textContent="Pausar";reset();
- $("title").textContent=row.titulo;$("tag").textContent=row.grupo+" · "+row.id;video.src=row.video;$("mp4").href=row.video;$("ref").href=row.source;$("gif").href=row.gif;
+ $("title").textContent=row.titulo;$("tag").textContent=row.grupo+" · "+row.id;video.src=row.video;$("mp4").href=row.video;$("ref").href=row.source;$("ref").textContent=row.id==="9286"?"Ver imagen":"Abrir GIF original";$("gif").href=row.gif;
  document.querySelectorAll(".card").forEach(b=>b.setAttribute("aria-pressed",b.dataset.id===row.id));
  try{await startup;
- const key=row.correctivo||null;
+ const useTitan=titanIds.has(row.id);
+ if(row.id==="9286"&&!atletaTexture){
+   const rgb=await load("atleta");
+   if(token!==revision)return;
+   gl.useProgram(pg);
+   gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);
+   gl.activeTexture(gl.TEXTURE10);
+   atletaTexture=gl.createTexture();
+   gl.bindTexture(gl.TEXTURE_2D,atletaTexture);
+   gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,2048,2048,0,gl.RGB,gl.UNSIGNED_BYTE,new Uint8Array(rgb));
+   gl.generateMipmap(gl.TEXTURE_2D);
+   gl.uniform1i(gl.getUniformLocation(pg,"atleta"),10);
+ }
+ if(gymScenes[row.id]){
+   const [lut,shade]=await Promise.all([load("agx"),load("sombras-"+row.id),loadRoom()]);
+   if(token!==revision)return;
+   bindLighting(lut,shade);
+ }
+ if(token!==revision)return;
+ if(useTitan&&!titan){
+   const buffer=await load("titan");
+   if(token!==revision)return;
+   titan=createGeometry(buffer);
+   titan.ranges=new Uint32Array(buffer,buffer.byteLength-8,2);
+ }
+ const key=useTitan?null:row.correctivo||null;
  const [buffer,patch,machine]=await Promise.all([load(row.id),key?load(key):null,row.maquina?load(row.maquina):null]);
  if(token!==revision)return;
  if(machine&&!machines.has(row.maquina))machines.set(row.maquina,createGeometry(machine));

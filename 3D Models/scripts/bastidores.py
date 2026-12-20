@@ -5,6 +5,8 @@ import numpy as np
 from maquinas import (
     BAR_Y,
     GUIDE,
+    EXTENSION_HANDLE_ANGLE,
+    PRESS_HANDLE_ANGLE,
     PIVOT,
     PRESS_SOLE_ANGLE,
     grip,
@@ -205,17 +207,13 @@ def apparatus(code, rig):
     def fixed_grips():
         for sg in [-1, 1]:
             x, y, z = grip(code, 0, sg)
-            if code == "0739":
-                center = np.array([x, y, z])
-                axis = press_handle_axis()
-                base_pin = center + 0.102 * axis
-                beam((sg * 0.19, base_pin[1], seat - 0.056), base_pin, 0.032)
-                rod(base_pin, center - 0.080 * axis, 0.015, CHROME)
-                rod(center + 0.065 * axis, center - 0.065 * axis, 0.020, RUBBER)
-                continue
-            beam((sg * 0.19, y + 0.10, seat - 0.056), (x, y + 0.10, z), 0.032)
-            rod((x, y + 0.115, z), (x, y - 0.075, z), 0.017, CHROME)
-            rod((x, y + 0.065, z), (x, y - 0.063, z), 0.021, RUBBER)
+            angle = EXTENSION_HANDLE_ANGLE if code == "0585" else PRESS_HANDLE_ANGLE
+            center = np.array([x, y, z])
+            axis = press_handle_axis(angle)
+            base_pin = center + 0.102 * axis
+            beam((sg * 0.19, base_pin[1], seat - 0.056), base_pin, 0.032)
+            rod(base_pin, center - 0.080 * axis, 0.015, CHROME)
+            rod(center + 0.065 * axis, center - 0.065 * axis, 0.020, RUBBER)
 
     if code == "0585":
         base(0.38, -0.61, 0.46)
@@ -239,10 +237,10 @@ def apparatus(code, rig):
                 MOVING,
             )
         # Torre lateral con transmisión protegida.
-        tower(-0.49, 0.12, 0.44)
-        beam((-0.49, 0.12, -0.90), (-0.34, 0.12, -0.90), 0.065)
+        tower(-0.64, 0.12, 0.44)
+        beam((-0.64, 0.12, -0.90), (-0.34, 0.12, -0.90), 0.065)
         box((-0.392, -0.15, z), (0.061, 0.59, 0.11), PLATE)
-        rod((-0.49, 0.12, -0.41), (-0.49, 0.12, 0.40), 0.006, PLATE, LOAD, FIXED)
+        rod((-0.64, 0.12, -0.41), (-0.64, 0.12, 0.40), 0.006, PLATE, LOAD, FIXED)
     elif code == "0576":
         base(0.52, -0.60, 0.48)
         seat_and_back()

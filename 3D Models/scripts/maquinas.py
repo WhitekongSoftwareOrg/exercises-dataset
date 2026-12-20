@@ -11,6 +11,7 @@ BAR_Y = -0.19
 PRESS_TRAVEL = 0.34
 PRESS_SOLE_ANGLE = -113.0
 PRESS_HANDLE_ANGLE = -43.0
+EXTENSION_HANDLE_ANGLE = -34.0
 PRESS_PIVOT_DROP = 0.028
 
 
@@ -64,8 +65,8 @@ def plate_normal():
     return rx(PRESS_SOLE_ANGLE).apply([0, 0, -1])
 
 
-def press_handle_axis():
-    return rx(PRESS_HANDLE_ANGLE).apply([0, 0.998, -0.061]) / np.hypot(0.998, 0.061)
+def press_handle_axis(angle=PRESS_HANDLE_ANGLE):
+    return rx(angle).apply([0, 0.998, -0.061]) / np.hypot(0.998, 0.061)
 
 
 def grip(code, s, sign):
@@ -176,5 +177,7 @@ def wrist_solution(code, s, sign, rig, side, basis):
         if code == "0739"
         else basis(across, forward) * rest.inv()
     )
+    if code == "0585":
+        rotation = rx(EXTENSION_HANDLE_ANGLE)
     grip_offset = np.array([-0.021 * sign, -0.022, -0.078])
     return grip(code, s, sign) - rotation.apply(grip_offset), rotation

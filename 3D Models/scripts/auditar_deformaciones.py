@@ -9,6 +9,7 @@ import numpy as np
 
 from auditar_giros import HERE, OUT, read_floats, read_track
 from contacto_brazos import deform
+from titan import TITAN_IDS, titan_mesh
 
 
 def regiones(mesh):
@@ -78,7 +79,7 @@ def malla_visible(mesh, row, folder):
 
 
 def informe(out, rows, mesh):
-    regions = regiones(mesh)
+    base_regions = regiones(mesh)
     dest = out / "Revisión de deformaciones.csv"
     tmp = dest.with_suffix(".tmp")
     events = []
@@ -102,7 +103,13 @@ def informe(out, rows, mesh):
         for row in rows:
             folder = out / "visor"
             track = read_track(folder / (row["id"] + ".js"))
-            values = medir(malla_visible(mesh, row, folder), regions, track)
+            if row["id"] in TITAN_IDS and (folder / "titan.js").exists():
+                visible = titan_mesh(mesh, row["id"], folder)
+                regions = regiones(visible)
+            else:
+                visible = malla_visible(mesh, row, folder)
+                regions = base_regions
+            values = medir(visible, regions, track)
             for j, name in enumerate(regions):
                 # Umbrales de cribado de superficie. Un pliegue válido también puede superarlos.
                 severity = (values[:, j] / [0.30, 0.35]).max(1)
